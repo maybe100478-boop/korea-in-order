@@ -6,7 +6,7 @@ export type Side = "first" | "return";
 
 export type Store = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
-const KEYS = ["kv_lang", "kv_visits", "kv_last_visit_date", "kv_last_side", "kv_last_pos", "kv_trips", "kv_theme", "kv_arrival_dow"] as const;
+const KEYS = ["kv_lang", "kv_visits", "kv_last_visit_date", "kv_last_side", "kv_last_pos", "kv_trips", "kv_theme", "kv_arrival_dow", "kv_terminal"] as const;
 
 /** 저장한 일정 한 개 */
 export type Trip = { days: 3 | 5 | 7; arrivalDow: number | null; saved: string };
@@ -46,6 +46,10 @@ export function makeMemory(store: Store | null) {
     saveTrip(trip: Trip) {
       set("kv_trips", JSON.stringify([trip, ...this.trips().filter(x => x.days !== trip.days)].slice(0, 5)));
     },
+
+    /** 내리는 터미널: "t1" | "t2" | "unsure" | null */
+    terminal(): "t1" | "t2" | "unsure" | null { const v = get("kv_terminal"); return v === "t1" || v === "t2" || v === "unsure" ? v : null; },
+    setTerminal(v: "t1" | "t2" | "unsure") { set("kv_terminal", v); },
 
     /** 도착 요일 (0=일 … 6=토), 모르면 null */
     arrivalDow(): number | null { const n = Number(get("kv_arrival_dow")); return get("kv_arrival_dow") !== null && Number.isInteger(n) && n >= 0 && n <= 6 ? n : null; },

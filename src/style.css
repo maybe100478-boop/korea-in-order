@@ -201,3 +201,37 @@ h1, h2, p { margin: 0; }
 .day-nav { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; }
 .day-nav > :last-child { justify-self: end; }
 .sub-btn { padding: 10px 12px; border-radius: var(--r); border: 1px solid var(--line); background: var(--card); font-size: 14px; font-weight: 600; white-space: nowrap; }
+
+/* ---------- S6 공항 → 숙소 ---------- */
+.hint.left { text-align: left; margin-top: 0; }
+.box.small { font-size: 14px; }
+.areas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.area-btn { min-height: 52px; padding: 8px 12px; display: flex; align-items: center; border-radius: var(--r); border: 1px solid var(--line); background: var(--card); font-size: 15px; font-weight: 600; line-height: 1.3; }
+.area-btn:active { border-color: var(--red); }
+.sub-btn.center { align-self: center; text-align: center; margin-top: 4px; }
+.area-card { display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: var(--r); border: 1.5px solid var(--red); background: var(--card); }
+.area-card h2 { font-size: 20px; line-height: 1.3; }
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.steps li { display: flex; gap: 12px; }
+.num { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 15px; }
+.rows { margin: 4px 0 0; display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.rows .row { display: grid; grid-template-columns: 88px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.45; }
+.rows dt { font-weight: 700; color: var(--ink-soft); font-size: 13px; }
+.rows dd { margin: 0; }
+.rows .row.warn dt, .rows .row.warn dd { color: var(--red); font-weight: 600; }
+.area-card .cta { margin-top: 4px; }
+
+/* ---------- S7 첫걸음 ---------- */
+.first-steps { gap: 16px; }
+.fs-block { padding: 14px 16px; border-radius: var(--r); border: 1px solid var(--line); background: var(--card); display: flex; flex-direction: column; gap: 4px; font-size: 15px; line-height: 1.5; }
+.fs-block h2 { font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--red); }
+.tels { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0 6px; }
+.tel { display: flex; flex-direction: column; padding: 8px 10px; border-radius: var(--r); border: 1px solid var(--line); line-height: 1.3; }
+.tel b { font-size: 20px; color: var(--blue); }
+.tel span { font-size: 12px; color: var(--ink-soft); }
+.confirm { padding: 12px; border-radius: var(--r); border: 1px solid var(--red); background: #fbeeea; font-size: 14px; }
+.confirm-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.forget.danger { background: var(--red); color: #fff; border-color: var(--red); }
+.page-top { display: flex; flex-direction: column; gap: 8px; }
+.page.tight { justify-content: flex-start; }
+.rows .row { grid-template-columns: 96px 1fr; }

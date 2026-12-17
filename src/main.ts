@@ -2,6 +2,7 @@
 import "./style.css";
 import { DEPART_TABLE } from "./data/facts";
 import { dayFor, PLAN } from "./data/course";
+import { AREAS, areaById, naverUrl } from "./data/areas";
 import { codeOf, dowNames, enabledLangs, INTRO_IMAGE, pick, t, type Key, type Lang } from "./i18n";
 import { browserStore, makeMemory, todayStr, type Side } from "./memory";
 import { parse, sideOf, tabTarget, toHash, type Route } from "./routes";
@@ -293,12 +294,81 @@ function soon(lang: Lang, title: string, extra?: Node): HTMLElement {
     extra ?? null);
 }
 
-/** S7 첫걸음: 내용은 다음 단계, 「Forget me」는 지금부터 된다 */
+/* ---------- S6 공항 → 숙소 ---------- */
+
+function airport(lang: Lang, areaId?: string): HTMLElement {
+  const term = mem.terminal();
+  const chips = h("div", { class: "dows", role: "group", "aria-label": t(lang, "s6.terminal_q") });
+  for (const v of ["t1", "t2", "unsure"] as const) {
+    const on = term === v;
+    const btn = h("button", { type: "button", class: on ? "dow on" : "dow", "aria-pressed": on ? "true" : "false" }, t(lang, v === "unsure" ? "s6.unsure" : (`s6.${v}` as Key)));
+    btn.addEventListener("click", () => { mem.setTerminal(v); render(); });
+    chips.append(btn);
+  }
+  const termNote = term === "t2" ? h("p", { class: "box caution small" }, t(lang, "s6.t2_bus"))
+    : term === "unsure" ? h("p", { class: "hint left" }, t(lang, "s6.unsure_note")) : null;
+  const top = h("div", { class: "page-top" },
+    crumb(lang, t(lang, "page.airport")),
+    h("h1", {}, t(lang, "s6.title")),
+    h("p", { class: "label" }, t(lang, "s6.terminal_q")), chips, termNote);
+
+  const area = areaById(areaId);
+  if (!area) {
+    const grid = h("div", { class: "areas" });
+    for (const a of AREAS) grid.append(link(toHash({ screen: "airport", lang, area: a.id }), "area-btn", pick(lang, a.name)));
+    return h("main", { class: "page tight" }, top,
+      h("div", { class: "page-foot" }, h("p", { class: "label" }, t(lang, "s6.area_q")), h("p", { class: "hint left" }, t(lang, "s6.area_hint")), grid,
+        link(toHash({ screen: "day", lang, days: 7, day: 7 }), "sub-btn center", t(lang, "s6.to_airport"))));
+  }
+  const steps = h("ol", { class: "steps" });
+  area.steps.forEach((s, i) => steps.append(h("li", {}, h("span", { class: "num" }, String(i + 1)),
+    h("span", { class: "what" }, h("b", {}, pick(lang, s.title)), s.detail ? h("span", {}, pick(lang, s.detail)) : null))));
+  const rows = h("dl", { class: "rows" });
+  for (const r of area.rows) {
+    rows.append(h("div", { class: r.warn ? "row warn" : "row" },
+      h("dt", {}, r.label ? pick(lang, r.label) : t(lang, `s6.${r.kind}` as Key)),
+      h("dd", {}, pick(lang, r.text))));
+  }
+  return h("main", { class: "page tight" }, top,
+    h("section", { class: "area-card" },
+      h("h2", {}, t(lang, "s6.card_title", { area: pick(lang, area.name) })),
+      h("p", { class: "label" }, t(lang, "s6.fastest")),
+      steps, rows,
+      h("div", { class: "box next" }, h("b", {}, t(lang, "s5.next")), h("span", {}, pick(lang, area.next))),
+      h("a", { class: "cta wide", href: naverUrl(area.naver), target: "_blank", rel: "noopener" }, t(lang, "s6.open_map")),
+      h("p", { class: "hint left" }, t(lang, "s6.map_keyword", { kw: area.naver })),
+      h("p", { class: "fine dark" }, t(lang, "s6.planned")),
+      h("p", { class: "fine dark" }, t(lang, "s1.fares_note"))),
+    link(toHash({ screen: "airport", lang }), "sub-btn center", t(lang, "s6.other_area")));
+}
+
+/* ---------- S7 첫걸음 ---------- */
+
 function start(lang: Lang): HTMLElement {
+  const block = (title: Key, ...lines: Key[]) => h("section", { class: "fs-block" }, h("h2", {}, t(lang, title)), ...lines.map(k => h("p", {}, t(lang, k))));
+  const tel = (num: string, key: Key) => h("a", { class: "tel", href: `tel:${num}` }, h("b", {}, num), h("span", {}, t(lang, key)));
   const forget = h("button", { type: "button", class: "forget" }, t(lang, "s7.forget"));
-  forget.addEventListener("click", () => { mem.forget(); toast(t(lang, "s7.forgotten")); });
-  return soon(lang, t(lang, "page.start"), h("div", { class: "page-foot" }, h("p", { class: "fine dark" }, t(lang, "s7.privacy")), forget,
-    h("p", { class: "fine dark" }, INTRO_IMAGE.credit), h("p", { class: "fine dark" }, t(lang, "s1.fares_note"))));
+  forget.addEventListener("click", () => {
+    // 되돌릴 수 없으니 한 번 더 묻는다
+    const yes = h("button", { type: "button", class: "forget danger" }, t(lang, "s7.forget_yes"));
+    const no = h("button", { type: "button", class: "forget" }, t(lang, "s7.forget_no"));
+    const ask = h("div", { class: "confirm" }, h("p", {}, t(lang, "s7.forget_q")), h("div", { class: "confirm-row" }, no, yes));
+    yes.addEventListener("click", () => { mem.forget(); ask.remove(); toast(t(lang, "s7.forgotten")); });
+    no.addEventListener("click", () => ask.remove());
+    forget.after(ask);
+  });
+  return h("main", { class: "page first-steps" },
+    h("div", { class: "page-top" }, crumb(lang, t(lang, "page.start")), h("h1", {}, t(lang, "s7.title")), h("p", { class: "body" }, t(lang, "s7.sub"))),
+    block("s7.money_title", "s7.money_1", "s7.money_2"),
+    block("s7.card_title", "s7.card_1", "s7.card_2"),
+    block("s7.net_title", "s7.net_1", "s7.net_2"),
+    block("s7.hotel_title", "s7.hotel_1", "s7.hotel_2"),
+    h("section", { class: "fs-block" }, h("h2", {}, t(lang, "s7.help_title")),
+      h("div", { class: "tels" }, tel("1330", "s7.help_1330"), tel("1345", "s7.help_1345"), tel("112", "s7.help_112"), tel("119", "s7.help_119")),
+      h("p", {}, t(lang, "s7.pharmacy"))),
+    h("div", { class: "page-foot" },
+      h("p", { class: "fine dark" }, t(lang, "s7.privacy")), forget,
+      h("p", { class: "fine dark" }, INTRO_IMAGE.credit), h("p", { class: "fine dark" }, t(lang, "s1.fares_note"))));
 }
 
 /* ---------- 그리기 ---------- */
@@ -326,7 +396,7 @@ function render() {
     case "start": view = start(lang); break;
     case "route": view = soon(lang, t(lang, "page.route")); break;
     case "deeper": view = soon(lang, t(lang, "page.deeper")); break;
-    default: view = soon(lang, t(lang, "page.airport"));
+    default: view = airport(lang, r.area);
   }
   if (r.screen === "split") app.replaceChildren(view);
   else app.replaceChildren(tabBar({ ...r, lang }), view);

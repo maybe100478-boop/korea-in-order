@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { DAYS, dayFor, PLAN } from "../src/data/course";
 import { usd } from "../src/data/facts";
+import { AREAS, areaById, naverUrl } from "../src/data/areas";
 import { dowNames, enabledLangs, LANGS, t } from "../src/i18n";
 import { makeMemory, todayStr, type Store } from "../src/memory";
 import { parse, sideOf, tabTarget, toHash } from "../src/routes";
@@ -19,6 +20,8 @@ describe("주소와 화면", () => {
     expect(parse("#/en/first/7")).toEqual({ screen: "course", lang: "en", days: 7 });
     expect(parse("#/en/first/9")).toEqual({ screen: "length", lang: "en" });
     expect(parse("#/en/airport").screen).toBe("airport");
+    expect(parse("#/ko/airport/hongdae")).toEqual({ screen: "airport", lang: "ko", area: "hongdae" });
+    expect(toHash(parse("#/ko/airport/hongdae"))).toBe("#/ko/airport/hongdae");
     expect(parse("#/ko/first/7/2")).toEqual({ screen: "day", lang: "ko", days: 7, day: 2 });
     expect(parse("#/ko/first/3/5")).toEqual({ screen: "course", lang: "ko", days: 3 }); // 3일 코스에 5일차는 없다
     expect(parse("#/xx/route").screen).toBe("intro"); // 모르는 언어
@@ -113,4 +116,25 @@ describe("코스", () => {
     expect(dayFor(3, 1).swapped).toBe(false);
   });
   it("달러 환산은 정수", () => { expect(usd(13000)).toBe(10); });
+});
+
+describe("공항 → 숙소 권역 카드", () => {
+  it("10곳, 모두 한국어·영어 · 첫 단계 · 늦게 도착 줄 · 지도 검색어가 있다", () => {
+    expect(AREAS).toHaveLength(10);
+    for (const a of AREAS) {
+      expect(a.name.ko && a.name.en).toBeTruthy();
+      expect(a.steps.length).toBeGreaterThan(0);
+      expect(a.rows.some(r => r.kind === "late")).toBe(true);
+      expect(a.naver).toMatch(/[가-힣]/);
+      for (const r of a.rows) { expect(r.text.ko).toBeTruthy(); expect(r.text.en).toBeTruthy(); }
+    }
+  });
+  it("없는 노선을 만들지 않는다: 이태원은 6030 중단 안내, 홍대는 직통 금지 안내", () => {
+    expect(areaById("itaewon")!.rows.some(r => r.warn && r.text.ko.includes("6030"))).toBe(true);
+    expect(areaById("hongdae")!.rows.some(r => r.warn && r.text.ko.includes("직통"))).toBe(true);
+    expect(areaById("nowhere")).toBeNull();
+  });
+  it("네이버 지도 주소는 한국어 검색어를 인코딩한다", () => {
+    expect(naverUrl("명동역")).toBe("https://map.naver.com/p/search/%EB%AA%85%EB%8F%99%EC%97%AD");
+  });
 });
