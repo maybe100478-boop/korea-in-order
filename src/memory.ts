@@ -6,7 +6,10 @@ export type Side = "first" | "return";
 
 export type Store = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
-const KEYS = ["kv_lang", "kv_visits", "kv_last_visit_date", "kv_last_side", "kv_last_pos", "kv_trips", "kv_theme"] as const;
+const KEYS = ["kv_lang", "kv_visits", "kv_last_visit_date", "kv_last_side", "kv_last_pos", "kv_trips", "kv_theme", "kv_arrival_dow"] as const;
+
+/** 저장한 일정 한 개 */
+export type Trip = { days: 3 | 5 | 7; arrivalDow: number | null; saved: string };
 
 export function makeMemory(store: Store | null) {
   const get = (k: string) => { try { return store?.getItem(k) ?? null; } catch { return null; } };
@@ -35,7 +38,18 @@ export function makeMemory(store: Store | null) {
       set("kv_last_pos", JSON.stringify({ ...this.lastPos(), [side]: route }));
     },
 
-    trips(): unknown[] { const v = json<unknown>("kv_trips", []); return Array.isArray(v) ? v : []; },
+    trips(): Trip[] {
+      const v = json<unknown>("kv_trips", []);
+      return Array.isArray(v) ? v.filter((x): x is Trip => !!x && typeof x === "object" && [3, 5, 7].includes((x as Trip).days)) : [];
+    },
+    /** 같은 기간 코스는 하나만 (새로 저장하면 맨 앞으로) */
+    saveTrip(trip: Trip) {
+      set("kv_trips", JSON.stringify([trip, ...this.trips().filter(x => x.days !== trip.days)].slice(0, 5)));
+    },
+
+    /** 도착 요일 (0=일 … 6=토), 모르면 null */
+    arrivalDow(): number | null { const n = Number(get("kv_arrival_dow")); return get("kv_arrival_dow") !== null && Number.isInteger(n) && n >= 0 && n <= 6 ? n : null; },
+    setArrivalDow(d: number | null) { if (d === null) { try { store?.removeItem("kv_arrival_dow"); } catch { /* 무시 */ } } else set("kv_arrival_dow", String(d)); },
 
     /** 「Forget me」: kv_ 기록을 모두 지운다 */
     forget() { for (const k of KEYS) { try { store?.removeItem(k); } catch { /* 무시 */ } } }

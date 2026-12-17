@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { enabledLangs, LANGS, t } from "../src/i18n";
+import { DAYS, dayFor, PLAN } from "../src/data/course";
+import { usd } from "../src/data/facts";
+import { dowNames, enabledLangs, LANGS, t } from "../src/i18n";
 import { makeMemory, todayStr, type Store } from "../src/memory";
 import { parse, sideOf, tabTarget, toHash } from "../src/routes";
 
@@ -17,8 +19,10 @@ describe("주소와 화면", () => {
     expect(parse("#/en/first/7")).toEqual({ screen: "course", lang: "en", days: 7 });
     expect(parse("#/en/first/9")).toEqual({ screen: "length", lang: "en" });
     expect(parse("#/en/airport").screen).toBe("airport");
+    expect(parse("#/ko/first/7/2")).toEqual({ screen: "day", lang: "ko", days: 7, day: 2 });
+    expect(parse("#/ko/first/3/5")).toEqual({ screen: "course", lang: "ko", days: 3 }); // 3일 코스에 5일차는 없다
     expect(parse("#/xx/route").screen).toBe("intro"); // 모르는 언어
-    for (const h of ["#/en", "#/en/first", "#/en/first/5", "#/en/route", "#/en/start"]) expect(toHash(parse(h))).toBe(h);
+    for (const h of ["#/en", "#/en/first", "#/en/first/5", "#/en/first/5/3", "#/ko/route", "#/en/start"]) expect(toHash(parse(h))).toBe(h);
   });
 
   it("쪽 나누기: 첫 방문 · 재방문 · 공용", () => {
@@ -76,11 +80,37 @@ describe("기기 기록", () => {
 });
 
 describe("문구", () => {
-  it("버튼 순서는 EN·ES·ZH·JA, 1차는 영어만 켠다", () => {
-    expect(LANGS.map(l => l.code)).toEqual(["EN", "ES", "ZH", "JA"]);
-    expect(enabledLangs().map(l => l.id)).toEqual(["en"]);
+  it("버튼 순서는 EN·ES·ZH·JA (+ 검수용 KO), 지금은 영어·한국어만 켠다", () => {
+    expect(LANGS.map(l => l.code)).toEqual(["EN", "ES", "ZH", "JA", "KO"]);
+    expect(enabledLangs().map(l => l.id)).toEqual(["en", "ko"]);
+  });
+  it("한국어 문구는 영어 키를 빠짐없이 갖고, {n} 자리를 채운다", () => {
+    expect(t("ko", "s4.title", { n: 7 })).toBe("서울 7일");
+    expect(t("en", "s5.meta", { n: 2, total: 7 })).toBe("Day 2 of 7");
+    expect(dowNames("ko")).toHaveLength(7);
   });
   it("없는 언어 문구는 영어로", () => {
     expect(t("ja", "brand.name")).toBe("KOREA IN ORDER");
   });
+});
+
+describe("코스", () => {
+  it("7일 데이터에서 3·5·7일을 잘라 쓰고, 마지막 날은 늘 출국", () => {
+    expect(DAYS).toHaveLength(7);
+    for (const n of [3, 5, 7] as const) { expect(PLAN[n]).toHaveLength(n); expect(PLAN[n][n - 1]).toBe(7); }
+  });
+  it("모든 날·블록에 한국어와 영어가 다 있다", () => {
+    for (const d of DAYS) {
+      for (const tx of [d.title, d.tagline, d.next, d.cost]) { expect(tx.ko.length).toBeGreaterThan(0); expect(tx.en.length).toBeGreaterThan(0); }
+      for (const bl of d.blocks) { expect(bl.title.ko).toBeTruthy(); expect(bl.title.en).toBeTruthy(); }
+      expect(d.tips.ko.length).toBe(d.tips.en.length);
+    }
+  });
+  it("월요일 도착이면 2일차(화요일)는 덕수궁, 다른 요일은 그대로", () => {
+    expect(dayFor(2, 1).swapped).toBe(true);
+    expect(dayFor(2, 1).day.title.ko).toContain("덕수궁");
+    for (const d of [0, 2, 3, 4, 5, 6, null]) expect(dayFor(2, d).swapped).toBe(false);
+    expect(dayFor(3, 1).swapped).toBe(false);
+  });
+  it("달러 환산은 정수", () => { expect(usd(13000)).toBe(10); });
 });

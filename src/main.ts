@@ -1,8 +1,10 @@
 // 화면 그리기. 화면은 # 주소 하나로 정해지고, 주소가 바뀔 때마다 다시 그린다.
 import "./style.css";
-import { codeOf, enabledLangs, FARES_CHECKED, INTRO_IMAGE, t, type Key, type Lang } from "./i18n";
+import { DEPART_TABLE } from "./data/facts";
+import { dayFor, PLAN } from "./data/course";
+import { codeOf, dowNames, enabledLangs, INTRO_IMAGE, pick, t, type Key, type Lang } from "./i18n";
 import { browserStore, makeMemory, todayStr, type Side } from "./memory";
-import { parse, sideOf, tabTarget, toHash, type Route, type Screen } from "./routes";
+import { parse, sideOf, tabTarget, toHash, type Route } from "./routes";
 
 const mem = makeMemory(browserStore());
 const app = document.getElementById("app")!;
@@ -132,11 +134,6 @@ function split(lang: Lang): HTMLElement {
 
 /* ---------- 탭 바 (S3 이후 공통) ---------- */
 
-const SCREEN_TITLE: Record<Screen, string> = {
-  intro: "", split: "", length: "", course: "", route: "Build my route", saved: "My saved trips",
-  deeper: "Go deeper", airport: "Airport → your hotel", start: "First steps"
-};
-
 function tabBar(r: Route & { lang: Lang }) {
   const side = sideOf(r.screen);
   const shared = side === null;
@@ -165,9 +162,122 @@ function crumb(lang: Lang, title: string) {
 
 function length(lang: Lang): HTMLElement {
   const list = h("div", { class: "choices" });
-  for (const d of [3, 5, 7] as const) list.append(link(toHash({ screen: "course", lang, days: d }), "choice", t(lang, `s2.first.day${d}` as Key), h("span", { "aria-hidden": "true" }, "→")));
+  for (const d of [3, 5, 7] as const) {
+    list.append(link(toHash({ screen: "course", lang, days: d }), "choice",
+      h("span", { class: "choice-text" }, t(lang, `s2.first.day${d}` as Key), h("small", {}, t(lang, `s3.day${d}_note` as Key))),
+      h("span", { class: "arrow", "aria-hidden": "true" }, "→")));
+  }
   return h("main", { class: "page" },
     h("div", { class: "page-top" }, h("h1", {}, t(lang, "s3.title")), h("p", { class: "body" }, t(lang, "s3.body"))),
+    h("div", { class: "page-foot" }, list, h("p", { class: "hint" }, t(lang, "s3.hint"))));
+}
+
+/* ---------- S4 코스 일별 목록 ---------- */
+
+/** n번째 날의 요일 이름 (도착 요일을 모르면 빈 값) */
+const dowOf = (lang: Lang, n: number, arrival: number | null) => (arrival === null ? "" : dowNames(lang)[(arrival + n - 1) % 7]);
+
+function course(lang: Lang, days: 3 | 5 | 7): HTMLElement {
+  const arrival = mem.arrivalDow();
+  const ids = PLAN[days];
+  // 도착 요일: 고르면 2일차가 바뀌는지 바로 보인다
+  const names = dowNames(lang);
+  const order = [1, 2, 3, 4, 5, 6, 0];
+  const chips = h("div", { class: "dows", role: "group", "aria-label": t(lang, "s4.arrival") });
+  for (const d of [...order, null]) {
+    const on = arrival === d;
+    const btn = h("button", { type: "button", class: on ? "dow on" : "dow", "aria-pressed": on ? "true" : "false" }, d === null ? t(lang, "s4.arrival_skip") : names[d]);
+    btn.addEventListener("click", () => { mem.setArrivalDow(d); render(); });
+    chips.append(btn);
+  }
+  const list = h("ol", { class: "days-list" });
+  ids.forEach((id, i) => {
+    const n = i + 1;
+    const { day, swapped } = dayFor(id, arrival);
+    const dow = dowOf(lang, n, arrival);
+    list.append(h("li", {}, link(toHash({ screen: "day", lang, days, day: n }), "day-row",
+      h("span", { class: "day-n" }, t(lang, "s4.day", { n }), dow ? h("small", {}, dow) : null),
+      h("span", { class: "day-main" },
+        h("b", {}, pick(lang, day.title)),
+        h("span", { class: "day-tag" }, pick(lang, day.tagline)),
+        h("span", { class: "day-meta" }, t(lang, "s4.day_meta", { stops: day.stops, walk: day.walk })),
+        swapped ? h("span", { class: "badge" }, t(lang, "s4.swapped")) : null),
+      h("span", { class: "arrow", "aria-hidden": "true" }, "→"))));
+  });
+  const save = h("button", { type: "button", class: "secondary" }, t(lang, "ui.save_route"));
+  save.addEventListener("click", () => { mem.saveTrip({ days, arrivalDow: arrival, saved: todayStr() }); toast(t(lang, "ui.saved")); });
+  return h("main", { class: "page course" },
+    h("div", { class: "page-top" },
+      h("h1", {}, t(lang, "s4.title", { n: days })),
+      h("div", { class: "assumes" },
+        h("p", { class: "label" }, t(lang, "s4.assumes_title")),
+        h("p", {}, t(lang, "s4.assumes_1")),
+        h("p", {}, t(lang, "s4.assumes_2")),
+        h("p", { class: arrival === 1 ? "rule on" : "rule" }, t(lang, arrival === 1 ? "s4.rule_on" : "s4.rule_mon"))),
+      h("p", { class: "label" }, t(lang, "s4.arrival")),
+      chips),
+    list,
+    h("div", { class: "page-foot" },
+      link(toHash({ screen: "route", lang }), "cta wide", t(lang, "ui.start_from_hotel")),
+      save));
+}
+
+/* ---------- S5 하루 상세 ---------- */
+
+function dayPage(lang: Lang, days: 3 | 5 | 7, n: number): HTMLElement {
+  const arrival = mem.arrivalDow();
+  const ids = PLAN[days];
+  const { day, swapped } = dayFor(ids[n - 1], arrival);
+  const dow = dowOf(lang, n, arrival);
+  const blocks = h("ol", { class: "blocks" });
+  for (const bl of day.blocks) {
+    blocks.append(h("li", {},
+      h("span", { class: "time" }, bl.t),
+      h("span", { class: "what" }, h("b", {}, pick(lang, bl.title)), bl.detail ? h("span", {}, pick(lang, bl.detail)) : null)));
+  }
+  const box = (cls: string, label: string, text: string) => h("div", { class: `box ${cls}` }, h("b", {}, label), h("span", {}, text));
+  // 더 보기: 비용 · 알아 두면 좋은 것
+  const more = h("details", { class: "more-box" },
+    h("summary", {}, t(lang, "ui.more")),
+    h("p", { class: "label" }, t(lang, "s5.cost")), h("p", {}, pick(lang, day.cost)),
+    h("p", { class: "label" }, t(lang, "s5.tips")),
+    h("ul", {}, ...(lang === "ko" ? day.tips.ko : day.tips.en).map(x => h("li", {}, x))));
+  // 마지막 날: 비행기 시간 → 숙소 출발 시간
+  let table: HTMLElement | null = null;
+  if (day.departTable) {
+    table = h("table", { class: "depart" },
+      h("thead", {}, h("tr", {}, h("th", {}, t(lang, "s5.depart_flight")), h("th", {}, t(lang, "s5.depart_train")), h("th", {}, t(lang, "s5.depart_leave")))),
+      h("tbody", {}, ...DEPART_TABLE.map(r => h("tr", {}, h("td", {}, r.flight), h("td", {}, r.train ?? t(lang, "s5.depart_taxi")), h("td", {}, h("b", {}, r.leave))))));
+  }
+  const nav = h("nav", { class: "day-nav" },
+    n > 1 ? link(toHash({ screen: "day", lang, days, day: n - 1 }), "sub-btn", t(lang, "s5.prev_day", { n: n - 1 })) : h("span", {}),
+    link(toHash({ screen: "course", lang, days }), "sub-btn", t(lang, "s5.all_days")),
+    n < days ? link(toHash({ screen: "day", lang, days, day: n + 1 }), "sub-btn", t(lang, "s5.next_day", { n: n + 1 })) : h("span", {}));
+  return h("main", { class: "page dayp" },
+    h("div", {},
+      h("p", { class: "crumb" }, `${t(lang, "tab.first")} › ${t(lang, "s4.title", { n: days })} › ${t(lang, "s4.day", { n })}`),
+      h("p", { class: "meta" }, t(lang, "s5.meta", { n, total: days }) + (dow ? ` · ${dow}` : "")),
+      h("h1", {}, pick(lang, day.title)),
+      h("p", { class: "body" }, pick(lang, day.tagline)),
+      swapped ? h("p", { class: "badge" }, t(lang, "s4.swapped")) : null,
+      blocks,
+      box("next", t(lang, "s5.next"), pick(lang, day.next)),
+      day.caution ? box("caution", t(lang, "s5.caution"), pick(lang, day.caution)) : null,
+      table ? h("div", {}, h("p", { class: "label" }, t(lang, "s5.depart_title")), table) : null,
+      day.rain ? h("p", { class: "rain" }, "☂ " + t(lang, "s5.rain", { alt: pick(lang, day.rain) })) : null,
+      more),
+    nav);
+}
+
+/* ---------- 저장한 일정 ---------- */
+
+function saved(lang: Lang): HTMLElement {
+  const trips = mem.trips();
+  const list = h("div", { class: "choices" });
+  for (const tr of trips) list.append(link(toHash({ screen: "course", lang, days: tr.days }), "choice",
+    h("span", { class: "choice-text" }, t(lang, "saved.item", { n: tr.days, date: tr.saved })), h("span", { class: "arrow", "aria-hidden": "true" }, "→")));
+  return h("main", { class: "page" },
+    h("div", { class: "page-top" }, h("h1", {}, t(lang, "page.saved")), trips.length ? null : h("p", { class: "body" }, t(lang, "saved.none"))),
     list);
 }
 
@@ -187,8 +297,8 @@ function soon(lang: Lang, title: string, extra?: Node): HTMLElement {
 function start(lang: Lang): HTMLElement {
   const forget = h("button", { type: "button", class: "forget" }, t(lang, "s7.forget"));
   forget.addEventListener("click", () => { mem.forget(); toast(t(lang, "s7.forgotten")); });
-  return soon(lang, SCREEN_TITLE.start, h("div", { class: "page-foot" }, h("p", { class: "fine dark" }, t(lang, "s7.privacy")), forget,
-    h("p", { class: "fine dark" }, INTRO_IMAGE.credit), h("p", { class: "fine dark" }, `Fares checked ${FARES_CHECKED}`)));
+  return soon(lang, t(lang, "page.start"), h("div", { class: "page-foot" }, h("p", { class: "fine dark" }, t(lang, "s7.privacy")), forget,
+    h("p", { class: "fine dark" }, INTRO_IMAGE.credit), h("p", { class: "fine dark" }, t(lang, "s1.fares_note"))));
 }
 
 /* ---------- 그리기 ---------- */
@@ -196,7 +306,6 @@ function start(lang: Lang): HTMLElement {
 function render() {
   document.querySelectorAll(".sheet-wrap").forEach(n => n.remove());
   const r = parse(location.hash);
-  // 주소에 언어가 없는데 S1 이 아닌 곳이면 S1 로
   if (r.screen === "intro" || !r.lang) {
     mem.countVisit(todayStr());
     app.replaceChildren(intro());
@@ -211,9 +320,13 @@ function render() {
   switch (r.screen) {
     case "split": view = split(lang); break;
     case "length": view = length(lang); break;
-    case "course": view = soon(lang, `${r.days}-day plan`); break;
+    case "course": view = course(lang, r.days ?? 7); break;
+    case "day": view = dayPage(lang, r.days ?? 7, r.day ?? 1); break;
+    case "saved": view = saved(lang); break;
     case "start": view = start(lang); break;
-    default: view = soon(lang, SCREEN_TITLE[r.screen]);
+    case "route": view = soon(lang, t(lang, "page.route")); break;
+    case "deeper": view = soon(lang, t(lang, "page.deeper")); break;
+    default: view = soon(lang, t(lang, "page.airport"));
   }
   if (r.screen === "split") app.replaceChildren(view);
   else app.replaceChildren(tabBar({ ...r, lang }), view);

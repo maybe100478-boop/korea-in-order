@@ -3,6 +3,7 @@
 //   #/en          S2 분할 화면
 //   #/en/first    S3 기간 고르기        (첫 방문 쪽)
 //   #/en/first/7  S4 7일 코스           (첫 방문 쪽)
+//   #/en/first/7/2  S5 7일 코스의 2일차  (첫 방문 쪽)
 //   #/en/route    R3 내 동선 짜기       (재방문 쪽)
 //   #/en/saved    저장한 일정           (재방문 쪽)
 //   #/en/deeper   심화 코스             (재방문 쪽)
@@ -11,19 +12,21 @@
 import { isLang, type Lang } from "./i18n";
 import type { Side } from "./memory";
 
-export type Screen = "intro" | "split" | "length" | "course" | "route" | "saved" | "deeper" | "airport" | "start";
+export type Screen = "intro" | "split" | "length" | "course" | "day" | "route" | "saved" | "deeper" | "airport" | "start";
 
-export type Route = { screen: Screen; lang: Lang | null; days?: 3 | 5 | 7 };
+export type Route = { screen: Screen; lang: Lang | null; days?: 3 | 5 | 7; day?: number };
 
 export function parse(hash: string): Route {
   const parts = hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   const lang = parts[0];
   if (!isLang(lang)) return { screen: "intro", lang: null };
-  const [, a, b] = parts;
+  const [, a, b, c] = parts;
   if (!a) return { screen: "split", lang };
   if (a === "first") {
     const d = Number(b);
-    return d === 3 || d === 5 || d === 7 ? { screen: "course", lang, days: d } : { screen: "length", lang };
+    if (d !== 3 && d !== 5 && d !== 7) return { screen: "length", lang };
+    const n = Number(c);
+    return Number.isInteger(n) && n >= 1 && n <= d ? { screen: "day", lang, days: d, day: n } : { screen: "course", lang, days: d };
   }
   if (a === "route" || a === "saved" || a === "deeper" || a === "airport" || a === "start") return { screen: a, lang };
   return { screen: "split", lang };
@@ -34,12 +37,13 @@ export function toHash(r: Route): string {
   if (r.screen === "split") return `#/${r.lang}`;
   if (r.screen === "length") return `#/${r.lang}/first`;
   if (r.screen === "course") return `#/${r.lang}/first/${r.days ?? 7}`;
+  if (r.screen === "day") return `#/${r.lang}/first/${r.days ?? 7}/${r.day ?? 1}`;
   return `#/${r.lang}/${r.screen}`;
 }
 
 /** 이 화면은 어느 쪽인가 (공용 화면·첫 화면·분할 화면은 null) */
 export function sideOf(screen: Screen): Side | null {
-  if (screen === "length" || screen === "course") return "first";
+  if (screen === "length" || screen === "course" || screen === "day") return "first";
   if (screen === "route" || screen === "saved" || screen === "deeper") return "return";
   return null;
 }
