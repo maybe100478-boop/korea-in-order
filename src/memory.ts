@@ -9,7 +9,7 @@ export type Store = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 const KEYS = ["kv_lang", "kv_visits", "kv_last_visit_date", "kv_last_side", "kv_last_pos", "kv_trips", "kv_theme", "kv_arrival_dow", "kv_terminal"] as const;
 
 /** 저장한 일정 한 개 */
-export type Trip = { days: 3 | 5 | 7; arrivalDow: number | null; saved: string };
+export type Trip = { days: 3 | 5 | 7; arrivalDow: number | null; saved: string; plan?: string };
 
 export function makeMemory(store: Store | null) {
   const get = (k: string) => { try { return store?.getItem(k) ?? null; } catch { return null; } };
@@ -40,11 +40,12 @@ export function makeMemory(store: Store | null) {
 
     trips(): Trip[] {
       const v = json<unknown>("kv_trips", []);
-      return Array.isArray(v) ? v.filter((x): x is Trip => !!x && typeof x === "object" && [3, 5, 7].includes((x as Trip).days)) : [];
+      return Array.isArray(v) ? v.filter((x): x is Trip => !!x && typeof x === "object" && ([3, 5, 7].includes((x as Trip).days) || typeof (x as Trip).plan === "string")) : [];
     },
     /** 같은 기간 코스는 하나만 (새로 저장하면 맨 앞으로) */
     saveTrip(trip: Trip) {
-      set("kv_trips", JSON.stringify([trip, ...this.trips().filter(x => x.days !== trip.days)].slice(0, 5)));
+      const same = (x: Trip) => (trip.plan ? x.plan === trip.plan : !x.plan && x.days === trip.days);
+      set("kv_trips", JSON.stringify([trip, ...this.trips().filter(x => !same(x))].slice(0, 5)));
     },
 
     /** 내리는 터미널: "t1" | "t2" | "unsure" | null */

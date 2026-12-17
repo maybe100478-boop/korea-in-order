@@ -3,6 +3,8 @@ import "./style.css";
 import { DEPART_TABLE } from "./data/facts";
 import { dayFor, PLAN } from "./data/course";
 import { AREAS, areaById, naverUrl } from "./data/areas";
+import { SOMAEK } from "./data/deeper";
+import { buildPlan, fromQuery, MAX_TAGS, stayDays, swapDay, swapOptions, TAGS, toQuery, type PlanInput } from "./planner";
 import { codeOf, dowNames, enabledLangs, INTRO_IMAGE, pick, t, type Key, type Lang } from "./i18n";
 import { browserStore, makeMemory, todayStr, type Side } from "./memory";
 import { parse, sideOf, tabTarget, toHash, type Route } from "./routes";
@@ -270,28 +272,168 @@ function dayPage(lang: Lang, days: 3 | 5 | 7, n: number): HTMLElement {
     nav);
 }
 
+/* ---------- R3 내 동선 짜기 ---------- */
+
+const draft: PlanInput = { land: "", out: "", area: "", tags: [], walk: "normal" };
+
+/** 날짜 보여 주기: 4월 3일 (목) / Apr 3 (Thu) */
+function dateLabel(lang: Lang, isoDate: string) {
+  const [y, m, d] = isoDate.split("-").map(Number);
+  const dow = dowNames(lang)[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+  if (lang === "ko") return `${m}월 ${d}일 (${dow})`;
+  return `${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m - 1]} ${d} (${dow})`;
+}
+
+function routeBuilder(lang: Lang): HTMLElement {
+  const stepLabel = (n: number) => h("p", { class: "step-no" }, t(lang, "r3.step", { n }));
+  // 1) 날짜
+  const calc = h("p", { class: "hint left" });
+  const showCalc = () => { const n = stayDays(draft.land, draft.out); calc.textContent = n ? t(lang, "r3.days_calc", { n }) : ""; };
+  const dateInput = (key: "land" | "out") => {
+    const inp = h("input", { type: "date", class: "date", value: draft[key] });
+    inp.addEventListener("change", () => { draft[key] = inp.value; showCalc(); });
+    return inp;
+  };
+  showCalc();
+  // 2) 지역
+  const grid = h("div", { class: "areas" });
+  for (const a of AREAS) {
+    const b = h("button", { type: "button", class: draft.area === a.id ? "area-btn on" : "area-btn", "aria-pressed": draft.area === a.id ? "true" : "false" }, pick(lang, a.name));
+    b.addEventListener("click", () => { draft.area = a.id; render(); });
+    grid.append(b);
+  }
+  // 3) 관심사 (3개까지) · 걷기
+  const tags = h("div", { class: "dows" });
+  for (const tg of TAGS) {
+    const on = draft.tags.includes(tg);
+    const full = !on && draft.tags.length >= MAX_TAGS;
+    const b = h("button", { type: "button", class: on ? "dow on" : full ? "dow faded" : "dow", "aria-pressed": on ? "true" : "false" }, t(lang, `r3.tag_${tg}` as Key));
+    b.addEventListener("click", () => {
+      if (on) draft.tags = draft.tags.filter(x => x !== tg);
+      else if (draft.tags.length < MAX_TAGS) draft.tags = [...draft.tags, tg];
+      render();
+    });
+    tags.append(b);
+  }
+  const walks = h("div", { class: "dows" });
+  for (const w of ["less", "normal", "more"] as const) {
+    const b = h("button", { type: "button", class: draft.walk === w ? "dow on" : "dow" }, t(lang, `r3.walk_${w}` as Key));
+    b.addEventListener("click", () => { draft.walk = w; render(); });
+    walks.append(b);
+  }
+  const err = h("p", { class: "err", role: "alert" });
+  const cta = h("button", { type: "button", class: "cta wide" }, t(lang, "r3.cta"));
+  cta.addEventListener("click", () => {
+    if (!stayDays(draft.land, draft.out) || stayDays(draft.land, draft.out) < 2) { err.textContent = t(lang, "r3.need_dates"); return; }
+    if (!draft.area) { err.textContent = t(lang, "r3.need_area"); return; }
+    go(toHash({ screen: "plan", lang, query: toQuery({ ...draft, picks: undefined }) }));
+  });
+  return h("main", { class: "page tight builder" },
+    h("div", { class: "page-top" }, h("h1", {}, t(lang, "r3.title"))),
+    h("section", { class: "q" }, stepLabel(1), h("h2", {}, t(lang, "r3.date_q")),
+      h("div", { class: "dates" }, h("label", {}, h("span", {}, t(lang, "r3.land")), dateInput("land")), h("label", {}, h("span", {}, t(lang, "r3.out")), dateInput("out"))), calc),
+    h("section", { class: "q" }, stepLabel(2), h("h2", {}, t(lang, "r3.hotel_q")), h("p", { class: "hint left" }, t(lang, "r3.hotel_note")), grid),
+    h("section", { class: "q" }, stepLabel(3), h("h2", {}, t(lang, "r3.tags_q")), tags, h("p", { class: "label" }, t(lang, "r3.walk_q")), walks),
+    h("div", { class: "page-foot" }, err, cta));
+}
+
+/* ---------- R4 내 일정 결과 ---------- */
+
+function planPage(lang: Lang, query: string): HTMLElement {
+  const inp = fromQuery(query);
+  const plan = inp ? buildPlan(inp) : null;
+  const area = inp ? areaById(inp.area) : null;
+  if (!inp || !plan || !area) {
+    return h("main", { class: "page" }, h("div", { class: "page-top" }, h("h1", {}, t(lang, "r4.title")), h("p", { class: "body" }, t(lang, "r4.bad_link"))),
+      link(toHash({ screen: "route", lang }), "cta wide", t(lang, "r3.title")));
+  }
+  // 다음에 「내 동선 짜기」를 열면 이 값으로 채워 둔다
+  Object.assign(draft, { land: inp.land, out: inp.out, area: inp.area, tags: [...inp.tags], walk: inp.walk });
+  const list = h("div", { class: "plan-days" });
+  plan.days.forEach(pd => {
+    const d = pd.day;
+    const head = h("summary", {},
+      h("span", { class: "day-n" }, t(lang, "s4.day", { n: pd.n }), h("small", {}, dateLabel(lang, pd.date))),
+      h("span", { class: "day-main" },
+        h("b", {}, pd.kind === "arrive" ? t(lang, "r4.arrive") : pd.kind === "leave" ? t(lang, "r4.leave") : pick(lang, d.title)),
+        h("span", { class: "day-tag" }, pick(lang, d.tagline)),
+        pd.swapped ? h("span", { class: "badge" }, t(lang, "s4.swapped")) : null));
+    const body = h("div", { class: "plan-body" });
+    // 도착하는 날은 명동 기준 시간표 대신 내 숙소 지역 카드로
+    if (pd.kind === "arrive") body.append(link(toHash({ screen: "airport", lang, area: area.id }), "sub-btn", `${t(lang, "r4.airport_card")}: ${pick(lang, area.name)} →`));
+    else if (d.blocks.length) {
+      const ol = h("ol", { class: "blocks" });
+      for (const bl of d.blocks) ol.append(h("li", {}, h("span", { class: "time" }, bl.t),
+        h("span", { class: "what" }, h("b", {}, pick(lang, bl.title)), lang !== "ko" ? h("span", { class: "ko-name" }, bl.title.ko) : null)));
+      body.append(ol);
+    }
+    body.append(h("div", { class: "box next" }, h("b", {}, t(lang, "s5.next")), h("span", {}, pick(lang, d.next))));
+    if (d.caution) body.append(h("div", { class: "box caution" }, h("b", {}, t(lang, "s5.caution")), h("span", {}, pick(lang, d.caution))));
+    if (pd.kind === "main") {
+      const idx = plan.middle.indexOf(pd.dayId);
+      if (idx >= 0 && swapOptions(plan.middle).length) {
+        const sw = h("button", { type: "button", class: "secondary" }, t(lang, "r4.swap_btn"));
+        sw.addEventListener("click", () => go(toHash({ screen: "plan", lang, query: toQuery({ ...inp, picks: swapDay(plan.middle, idx) }) })));
+        body.append(sw);
+      }
+    }
+    if (pd.kind === "leave") body.append(link(toHash({ screen: "day", lang, days: 7, day: 7 }), "sub-btn", t(lang, "s5.depart_title") + " →"));
+    list.append(h("details", { class: "plan-day" }, head, body));
+  });
+  const here = location.href;
+  const save = h("button", { type: "button", class: "secondary" }, t(lang, "r4.save"));
+  save.addEventListener("click", () => { mem.saveTrip({ days: 7, arrivalDow: null, saved: todayStr(), plan: toQuery(inp) }); toast(t(lang, "r4.saved")); });
+  const share = h("button", { type: "button", class: "secondary" }, t(lang, "r4.share"));
+  share.addEventListener("click", async () => {
+    try {
+      if (navigator.share) { await navigator.share({ title: t(lang, "r4.title"), url: here }); return; }
+      await navigator.clipboard.writeText(here);
+      toast(t(lang, "r4.copied"));
+    } catch { /* 취소했거나 막혔다 */ }
+  });
+  const print = h("button", { type: "button", class: "secondary" }, t(lang, "r4.print"));
+  print.addEventListener("click", () => { document.querySelectorAll("details").forEach(d => d.setAttribute("open", "")); window.print(); });
+  return h("main", { class: "page tight plan" },
+    h("div", { class: "page-top" },
+      h("p", { class: "crumb" }, `${t(lang, "tab.return")} › ${t(lang, "r3.title")}`),
+      h("h1", {}, t(lang, "r4.title")),
+      h("p", { class: "body" }, `${dateLabel(lang, inp.land)} → ${dateLabel(lang, inp.out)} · ${t(lang, "r3.days_calc", { n: plan.total })}`),
+      link(toHash({ screen: "airport", lang, area: area.id }), "airport-link", h("b", {}, t(lang, "r4.airport_card")), h("span", {}, pick(lang, area.name)), h("span", { class: "arrow" }, "→")),
+      inp.walk === "less" ? h("p", { class: "box next small" }, t(lang, "r4.walk_less")) : null,
+      h("p", { class: "hint left" }, t(lang, "r4.swap"))),
+    list,
+    h("div", { class: "actions" }, save, share, print),
+    h("p", { class: "fine dark" }, t(lang, "r4.print_note")),
+    h("p", { class: "fine dark" }, t(lang, "s6.planned")));
+}
+
+/* ---------- 더 깊이 (소맥) ---------- */
+
+function deeper(lang: Lang): HTMLElement {
+  const steps = h("ol", { class: "steps" });
+  SOMAEK.steps.forEach((s, i) => steps.append(h("li", {}, h("span", { class: "num" }, String(i + 1)),
+    h("span", { class: "what" }, h("b", {}, pick(lang, s.title)), h("span", {}, pick(lang, s.body))))));
+  const day = (n: number, key: Key) => link(toHash({ screen: "day", lang, days: 7, day: n }), "choice", h("span", { class: "choice-text" }, t(lang, key)), h("span", { class: "arrow", "aria-hidden": "true" }, "→"));
+  return h("main", { class: "page tight" },
+    h("div", { class: "page-top" }, h("p", { class: "crumb" }, `${t(lang, "tab.return")} › ${t(lang, "page.deeper")}`), h("h1", {}, pick(lang, SOMAEK.title)), h("p", { class: "body" }, pick(lang, SOMAEK.sub))),
+    h("section", { class: "area-card" }, steps, h("p", { class: "hint left" }, pick(lang, SOMAEK.note))),
+    h("div", { class: "choices" }, day(2, "deeper.go_d2"), day(3, "deeper.go_d3"), day(6, "deeper.markets"), day(5, "deeper.daytrip")));
+}
+
 /* ---------- 저장한 일정 ---------- */
 
 function saved(lang: Lang): HTMLElement {
   const trips = mem.trips();
   const list = h("div", { class: "choices" });
-  for (const tr of trips) list.append(link(toHash({ screen: "course", lang, days: tr.days }), "choice",
-    h("span", { class: "choice-text" }, t(lang, "saved.item", { n: tr.days, date: tr.saved })), h("span", { class: "arrow", "aria-hidden": "true" }, "→")));
+  for (const tr of trips) {
+    const inp = tr.plan ? fromQuery(tr.plan) : null;
+    const href = tr.plan ? toHash({ screen: "plan", lang, query: tr.plan }) : toHash({ screen: "course", lang, days: tr.days });
+    const label = inp ? t(lang, "r4.saved_item", { in: dateLabel(lang, inp.land), out: dateLabel(lang, inp.out) }) : t(lang, "saved.item", { n: tr.days, date: tr.saved });
+    list.append(link(href, "choice", h("span", { class: "choice-text" }, label), h("span", { class: "arrow", "aria-hidden": "true" }, "→")));
+  }
   return h("main", { class: "page" },
-    h("div", { class: "page-top" }, h("h1", {}, t(lang, "page.saved")), trips.length ? null : h("p", { class: "body" }, t(lang, "saved.none"))),
+    h("div", { class: "page-top" }, h("h1", {}, t(lang, "page.saved")), trips.length ? null : h("p", { class: "body" }, t(lang, "r4.saved_empty"))),
     list);
-}
-
-/* ---------- 아직 안 쓴 화면 ---------- */
-
-function soon(lang: Lang, title: string, extra?: Node): HTMLElement {
-  return h("main", { class: "page" },
-    h("div", { class: "page-top" },
-      crumb(lang, title),
-      h("h1", {}, title),
-      h("p", { class: "soon" }, t(lang, "soon.title")),
-      h("p", { class: "body" }, t(lang, "soon.body"))),
-    extra ?? null);
 }
 
 /* ---------- S6 공항 → 숙소 ---------- */
@@ -394,8 +536,9 @@ function render() {
     case "day": view = dayPage(lang, r.days ?? 7, r.day ?? 1); break;
     case "saved": view = saved(lang); break;
     case "start": view = start(lang); break;
-    case "route": view = soon(lang, t(lang, "page.route")); break;
-    case "deeper": view = soon(lang, t(lang, "page.deeper")); break;
+    case "route": view = routeBuilder(lang); break;
+    case "plan": view = planPage(lang, r.query ?? ""); break;
+    case "deeper": view = deeper(lang); break;
     default: view = airport(lang, r.area);
   }
   if (r.screen === "split") app.replaceChildren(view);

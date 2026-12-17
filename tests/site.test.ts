@@ -138,3 +138,59 @@ describe("공항 → 숙소 권역 카드", () => {
     expect(naverUrl("명동역")).toBe("https://map.naver.com/p/search/%EB%AA%85%EB%8F%99%EC%97%AD");
   });
 });
+
+import { buildPlan, chooseMiddle, fromQuery, stayDays, swapDay, toQuery, type PlanInput } from "../src/planner";
+
+describe("내 동선 짜기 (규칙)", () => {
+  const base: PlanInput = { land: "2027-04-05", out: "2027-04-11", area: "hongdae", tags: [], walk: "normal" };
+
+  it("날짜 → 서울에서 지내는 날 수 (도착·출국 포함), 틀린 날짜는 0", () => {
+    expect(stayDays("2027-04-05", "2027-04-11")).toBe(7);
+    expect(stayDays("2027-04-05", "2027-04-05")).toBe(0);
+    expect(stayDays("2027-04-11", "2027-04-05")).toBe(0);
+    expect(stayDays("2027-02-30", "2027-03-02")).toBe(0);
+  });
+
+  it("첫날 도착 · 마지막 날 출국 · 가운데는 원래 순서", () => {
+    const p = buildPlan(base)!;
+    expect(p.total).toBe(7);
+    expect(p.days[0].kind).toBe("arrive");
+    expect(p.days[6].kind).toBe("leave");
+    expect(p.middle).toEqual([2, 3, 4, 5, 6]);
+    expect(buildPlan({ ...base, out: "2027-04-05" })).toBeNull();
+  });
+
+  it("관심사가 고르는 날을 바꾼다: 짧은 일정에 K-pop 이면 4일차(홍대)", () => {
+    expect(chooseMiddle(1, ["kpop"], "normal")).toEqual([4]);
+    expect(chooseMiddle(1, ["shopping"], "normal")).toEqual([6]);
+    expect(chooseMiddle(2, ["palace"], "normal")).not.toContain(5); // 짧으면 근교 빼기
+  });
+
+  it("경복궁 날이 화요일이면 덕수궁으로 (R1)", () => {
+    // 2027-04-05 는 월요일 → 둘째 날(화)이 2일차
+    const p = buildPlan({ ...base, tags: ["palace"] })!;
+    const tue = p.days.find(d => d.dow === 2)!;
+    expect(tue.dayId).toBe(2);
+    expect(tue.swapped).toBe(true);
+    // 하루 늦게 오면 경복궁 날이 수요일 → 그대로
+    const q = buildPlan({ ...base, land: "2027-04-06", out: "2027-04-12", tags: ["palace"] })!;
+    expect(q.days.find(d => d.dayId === 2)!.swapped).toBe(false);
+  });
+
+  it("오래 있으면 남는 날은 자유일, 하루 바꾸기는 안 쓰는 날로", () => {
+    const p = buildPlan({ ...base, out: "2027-04-14" })!;
+    expect(p.days.filter(d => d.kind === "free").length).toBe(p.total - 2 - 5);
+    const m = [2, 4];
+    const s = swapDay(m, 0);
+    expect(s[1]).toBe(4);
+    expect(m).not.toContain(s[0]);
+  });
+
+  it("공유 링크로 주고받아도 같은 일정", () => {
+    const inp: PlanInput = { ...base, tags: ["food", "night"], walk: "less", picks: [2, 3, 4, 6, 5].sort() };
+    const back = fromQuery(toQuery(inp))!;
+    expect(back).toEqual(inp);
+    expect(buildPlan(back)!.middle).toEqual(buildPlan(inp)!.middle);
+    expect(fromQuery("in=2027-01-01")).toBeNull();
+  });
+});

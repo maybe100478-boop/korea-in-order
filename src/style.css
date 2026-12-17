@@ -235,3 +235,38 @@ h1, h2, p { margin: 0; }
 .page-top { display: flex; flex-direction: column; gap: 8px; }
 .page.tight { justify-content: flex-start; }
 .rows .row { grid-template-columns: 96px 1fr; }
+
+/* ---------- R3 내 동선 짜기 ---------- */
+.builder { gap: 18px; }
+.q { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: var(--r); border: 1px solid var(--line); background: var(--card); }
+.q h2 { font-size: 18px; line-height: 1.35; }
+.step-no { font-size: 12px; font-weight: 700; color: var(--red); letter-spacing: 0.04em; }
+.dates { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.dates label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--ink-soft); font-weight: 600; }
+.date { min-height: 48px; padding: 0 10px; border-radius: var(--r); border: 1px solid var(--line); background: var(--paper); font: inherit; font-size: 16px; color: var(--ink); width: 100%; }
+.area-btn.on { border-color: var(--red); background: #fbeeea; color: var(--red); }
+button.area-btn { cursor: pointer; text-align: left; font: inherit; font-size: 15px; font-weight: 600; }
+.dow.faded { opacity: 0.4; }
+.err { color: var(--red); font-weight: 600; font-size: 14px; min-height: 1em; }
+
+/* ---------- R4 내 일정 ---------- */
+.plan { gap: 14px; }
+.airport-link { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-radius: var(--r); border: 1.5px solid var(--red); background: var(--card); }
+.airport-link b { color: var(--red); }
+.airport-link span:nth-child(2) { flex: 1; font-weight: 600; }
+.plan-days { display: flex; flex-direction: column; gap: 8px; }
+.plan-day { border-radius: var(--r); border: 1px solid var(--line); background: var(--card); }
+.plan-day summary { display: flex; gap: 12px; align-items: center; padding: 12px 14px; cursor: pointer; list-style: none; }
+.plan-day summary::-webkit-details-marker { display: none; }
+.plan-day .day-n { width: 72px; }
+.plan-body { display: flex; flex-direction: column; gap: 10px; padding: 4px 14px 14px; }
+.ko-name { font-size: 12px; color: var(--ink-soft); }
+.actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+@media print {
+  body { background: #fff; }
+  #app { box-shadow: none; max-width: none; }
+  .bar, .actions, .secondary, .toast, .sheet-wrap { display: none !important; }
+  .plan-day { break-inside: avoid; }
+  .ko-name { font-size: 14px; color: #000; }
+}

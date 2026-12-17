@@ -5,6 +5,7 @@
 //   #/en/first/7  S4 7일 코스           (첫 방문 쪽)
 //   #/en/first/7/2  S5 7일 코스의 2일차  (첫 방문 쪽)
 //   #/en/route    R3 내 동선 짜기       (재방문 쪽)
+//   #/en/plan?in=…&out=…&area=…  R4 내 일정 (재방문 쪽, 공유 링크)
 //   #/en/saved    저장한 일정           (재방문 쪽)
 //   #/en/deeper   심화 코스             (재방문 쪽)
 //   #/en/airport  S6 공항 → 숙소        (공용)
@@ -13,12 +14,13 @@
 import { isLang, type Lang } from "./i18n";
 import type { Side } from "./memory";
 
-export type Screen = "intro" | "split" | "length" | "course" | "day" | "route" | "saved" | "deeper" | "airport" | "start";
+export type Screen = "intro" | "split" | "length" | "course" | "day" | "route" | "plan" | "saved" | "deeper" | "airport" | "start";
 
-export type Route = { screen: Screen; lang: Lang | null; days?: 3 | 5 | 7; day?: number; area?: string };
+export type Route = { screen: Screen; lang: Lang | null; days?: 3 | 5 | 7; day?: number; area?: string; query?: string };
 
 export function parse(hash: string): Route {
-  const parts = hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+  const [path, query = ""] = hash.replace(/^#\/?/, "").split("?");
+  const parts = path.split("/").filter(Boolean);
   const lang = parts[0];
   if (!isLang(lang)) return { screen: "intro", lang: null };
   const [, a, b, c] = parts;
@@ -30,6 +32,7 @@ export function parse(hash: string): Route {
     return Number.isInteger(n) && n >= 1 && n <= d ? { screen: "day", lang, days: d, day: n } : { screen: "course", lang, days: d };
   }
   if (a === "airport") return b ? { screen: "airport", lang, area: b } : { screen: "airport", lang };
+  if (a === "plan") return { screen: "plan", lang, query };
   if (a === "route" || a === "saved" || a === "deeper" || a === "start") return { screen: a, lang };
   return { screen: "split", lang };
 }
@@ -40,6 +43,7 @@ export function toHash(r: Route): string {
   if (r.screen === "length") return `#/${r.lang}/first`;
   if (r.screen === "course") return `#/${r.lang}/first/${r.days ?? 7}`;
   if (r.screen === "airport" && r.area) return `#/${r.lang}/airport/${r.area}`;
+  if (r.screen === "plan") return `#/${r.lang}/plan?${r.query ?? ""}`;
   if (r.screen === "day") return `#/${r.lang}/first/${r.days ?? 7}/${r.day ?? 1}`;
   return `#/${r.lang}/${r.screen}`;
 }
@@ -47,7 +51,7 @@ export function toHash(r: Route): string {
 /** 이 화면은 어느 쪽인가 (공용 화면·첫 화면·분할 화면은 null) */
 export function sideOf(screen: Screen): Side | null {
   if (screen === "length" || screen === "course" || screen === "day") return "first";
-  if (screen === "route" || screen === "saved" || screen === "deeper") return "return";
+  if (screen === "route" || screen === "plan" || screen === "saved" || screen === "deeper") return "return";
   return null;
 }
 
