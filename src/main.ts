@@ -62,29 +62,39 @@ const homeBtn = (lang: Lang) => link(toHash({ screen: "split", lang }), "home", 
 /* ---------- S1 언어 고르기 ---------- */
 
 
+// 처음 온 사람: 언어 버튼들. 다시 온 사람: 전에 고른 언어로 「○○로 시작하기」 큰 버튼 하나 + 아래 「다른 언어」.
+// 저절로 넘어가지 않는다 — 버튼을 눌러야 다음 화면.
 function intro(): HTMLElement {
   const langs = enabledLangs();
-  const buttons = h("div", { class: langs.length === 1 ? "langs one" : "langs" });
-  // 전에 고른 언어는 버튼에 표시만 한다 (예전엔 0.8초 뒤 자동으로 넘겼는데, 화면이 휙 넘어가 불편해서 뺐다)
   const saved = mem.lang();
+  const back = saved && langs.some(l => l.id === saved) ? saved : null;
+  const choose = (id: Lang) => { mem.setLang(id); go(toHash({ screen: "split", lang: id })); };
+  const buttons = h("div", { class: langs.length === 1 ? "langs one" : "langs" });
   for (const l of langs) {
-    const b = h("button", { type: "button", class: l.id === saved ? "lang last" : "lang" }, l.label, h("small", {}, l.id === saved ? `${l.code} · ✓` : l.code));
-    b.addEventListener("click", () => { mem.setLang(l.id); go(toHash({ screen: "split", lang: l.id })); });
+    const b = h("button", { type: "button", class: "lang" }, l.label, h("small", {}, l.code));
+    b.addEventListener("click", () => choose(l.id));
     buttons.append(b);
   }
-  const en: Lang = "en";
-  const page = h("main", { class: "s1" },
+  const L: Lang = back ?? "en";
+  let choice: HTMLElement;
+  if (back) {
+    const start = h("button", { type: "button", class: "lang start" }, `${t(back, "s1.continue")} →`);
+    start.addEventListener("click", () => choose(back));
+    const more = h("details", { class: "more-langs" }, h("summary", {}, t(back, "s1.other_lang")), buttons);
+    choice = h("div", {}, start, more);
+  } else {
+    choice = h("div", {}, h("p", { class: "prompt" }, t(L, "s1.lang_prompt")), buttons);
+  }
+  return h("main", { class: "s1" },
     h("img", { class: "s1-bg", src: INTRO_IMAGE.src, alt: "Gwanghwamun Square at night, Seoul" }),
     h("div", { class: "s1-top" },
-      h("h1", { class: "brand" }, t(en, "brand.name")),
-      h("p", { class: "tagline" }, t(en, "brand.tagline")),
-      h("p", { class: "subcopy" }, t(en, "s1.subcopy"))),
+      h("h1", { class: "brand" }, t(L, "brand.name")),
+      h("p", { class: "tagline" }, t(L, "brand.tagline")),
+      h("p", { class: "subcopy" }, t(L, "s1.subcopy"))),
     h("div", { class: "s1-bottom" },
-      h("p", { class: "prompt" }, t(en, "s1.lang_prompt")),
-      buttons,
+      choice,
       h("p", { class: "fine" }, INTRO_IMAGE.credit),
-      h("p", { class: "fine" }, t(en, "s1.fares_note"))));
-  return page;
+      h("p", { class: "fine" }, t(L, "s1.fares_note"))));
 }
 
 /* ---------- S2 분할 화면 ---------- */

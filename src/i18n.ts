@@ -29,6 +29,8 @@ const en = {
   "brand.tagline": "Land. Follow. Leave.",
   "s1.subcopy": "From landing to takeoff, step by step.",
   "s1.lang_prompt": "Choose your language",
+  "s1.continue": "Start in English",
+  "s1.other_lang": "Other language",
   "s1.fares_note": `Fares checked ${FARES_CHECKED}`,
 
   "s2.pill": "either way · one tap",
@@ -219,6 +221,8 @@ const ko: Record<Key, string> = {
   "brand.tagline": "Land. Follow. Leave.",
   "s1.subcopy": "도착부터 출발까지, 순서대로 따라 하는 서울 여행.",
   "s1.lang_prompt": "언어를 고르세요",
+  "s1.continue": "한국어로 시작하기",
+  "s1.other_lang": "다른 언어",
   "s1.fares_note": `요금 확인일 ${FARES_CHECKED}`,
 
   "s2.pill": "어느 쪽이든 · 한 번의 탭",
