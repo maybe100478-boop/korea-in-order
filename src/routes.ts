@@ -16,7 +16,7 @@ import type { Side } from "./memory";
 
 export type Screen = "intro" | "split" | "length" | "course" | "day" | "route" | "plan" | "saved" | "deeper" | "airport" | "start";
 
-export type Route = { screen: Screen; lang: Lang | null; days?: 3 | 5 | 7; day?: number; area?: string; query?: string };
+export type Route = { screen: Screen; lang: Lang | null; days?: number; day?: number; area?: string; query?: string };
 
 export function parse(hash: string): Route {
   const [path, query = ""] = hash.replace(/^#\/?/, "").split("?");
@@ -27,7 +27,7 @@ export function parse(hash: string): Route {
   if (!a) return { screen: "split", lang };
   if (a === "first") {
     const d = Number(b);
-    if (d !== 3 && d !== 5 && d !== 7) return { screen: "length", lang };
+    if (!Number.isInteger(d) || d < 1 || d > 14) return { screen: "length", lang };
     const n = Number(c);
     return Number.isInteger(n) && n >= 1 && n <= d ? { screen: "day", lang, days: d, day: n } : { screen: "course", lang, days: d };
   }

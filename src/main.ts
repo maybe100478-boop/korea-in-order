@@ -1,7 +1,7 @@
 // 화면 그리기. 화면은 # 주소 하나로 정해지고, 주소가 바뀔 때마다 다시 그린다.
 import "./style.css";
 import { DEPART_TABLE } from "./data/facts";
-import { dayFor, PLAN } from "./data/course";
+import { dayFor, MAX_TRIP, MIN_TRIP, planIds } from "./data/course";
 import { AREAS, areaById, naverUrl } from "./data/areas";
 import { SOMAEK } from "./data/deeper";
 import { buildPlan, fromQuery, MAX_TAGS, stayDays, swapDay, swapOptions, TAGS, toQuery, type PlanInput } from "./planner";
@@ -99,19 +99,63 @@ function intro(): HTMLElement {
 
 /* ---------- S2 분할 화면 ---------- */
 
+/** 태극 무늬 (빨강·파랑 두 물결). 아주 연하게 깔기만 한다 */
+const TAEGEUK_SVG = `<svg class="taegeuk" viewBox="-100 -100 200 200"><circle r="100" fill="#cd2e3a"/><path d="M0-100A100 100 0 0 0 0 100A50 50 0 0 0 0 0A50 50 0 0 1 0-100" fill="#0047a0" transform="rotate(-56.3)"/></svg>`;
+
+/** 며칠 여행인지: 큰 숫자를 손가락으로 위로 밀면 늘고, 아래로 밀면 준다 (휠·화살표 키·위아래 버튼도 된다) */
+let pickedDays = 5;
+function dayPicker(lang: Lang, onChange: (n: number) => void): HTMLElement {
+  const unit = (n: number) => t(lang, n === 1 ? "s2.first.unit_one" : "s2.first.unit");
+  const prev = h("span", { class: "dp-ghost" });
+  const num = h("span", { class: "dp-num" });
+  const unitEl = h("span", { class: "dp-unit" });
+  const next = h("span", { class: "dp-ghost" });
+  const up = h("button", { type: "button", class: "dp-arrow", "aria-label": "+1" }, "▲");
+  const down = h("button", { type: "button", class: "dp-arrow", "aria-label": "−1" }, "▼");
+  const wheel = h("div", { class: "dp-wheel", role: "spinbutton", tabindex: "0", "aria-valuemin": String(MIN_TRIP), "aria-valuemax": String(MAX_TRIP), "aria-label": t(lang, "s2.first.body") },
+    next, h("span", { class: "dp-main" }, num, unitEl), prev);
+  const set = (n: number) => {
+    const v = Math.max(MIN_TRIP, Math.min(MAX_TRIP, n));
+    if (v === pickedDays && num.textContent) return;
+    pickedDays = v;
+    num.textContent = String(v); unitEl.textContent = unit(v);
+    next.textContent = v < MAX_TRIP ? String(v + 1) : "";
+    prev.textContent = v > MIN_TRIP ? String(v - 1) : "";
+    wheel.setAttribute("aria-valuenow", String(v));
+    wheel.classList.remove("bump"); void wheel.offsetWidth; wheel.classList.add("bump");
+    onChange(v);
+  };
+  // 손가락으로 끌기: 28px 마다 하루
+  let startY = 0, startV = 0, dragging = false;
+  wheel.addEventListener("pointerdown", e => { dragging = true; startY = e.clientY; startV = pickedDays; wheel.setPointerCapture(e.pointerId); wheel.classList.add("drag"); });
+  wheel.addEventListener("pointermove", e => { if (dragging) set(startV + Math.round((startY - e.clientY) / 28)); });
+  const end = () => { dragging = false; wheel.classList.remove("drag"); };
+  wheel.addEventListener("pointerup", end);
+  wheel.addEventListener("pointercancel", end);
+  wheel.addEventListener("wheel", e => { e.preventDefault(); set(pickedDays + (e.deltaY < 0 ? 1 : -1)); }, { passive: false });
+  wheel.addEventListener("keydown", e => {
+    if (e.key === "ArrowUp" || e.key === "ArrowRight") { e.preventDefault(); set(pickedDays + 1); }
+    if (e.key === "ArrowDown" || e.key === "ArrowLeft") { e.preventDefault(); set(pickedDays - 1); }
+  });
+  up.addEventListener("click", () => set(pickedDays + 1));
+  down.addEventListener("click", () => set(pickedDays - 1));
+  num.textContent = ""; set(pickedDays);
+  return h("div", { class: "dp" }, h("div", { class: "dp-row" }, wheel, h("div", { class: "dp-arrows" }, up, down)), h("p", { class: "dp-hint" }, t(lang, "s2.first.drag")));
+}
+
 function split(lang: Lang): HTMLElement {
   const L = (k: Key) => t(lang, k);
   const back = mem.isReturning();
-  const days = h("div", { class: "days" });
-  for (const d of [3, 5, 7] as const) days.append(link(toHash({ screen: "course", lang, days: d }), "day", L(`s2.first.day${d}` as Key)));
+  const see = link(toHash({ screen: "course", lang, days: pickedDays }), "cta", L("s2.first.see"), h("span", { "aria-hidden": "true" }, "→"));
+  const picker = dayPicker(lang, n => see.setAttribute("href", toHash({ screen: "course", lang, days: n })));
 
   const first = h("section", { class: back ? "panel dim" : "panel lead", "aria-labelledby": "p-first" },
-    h("p", { class: "eyebrow" }, h("b", {}, "01"), L("tab.first")),
+    h("p", { class: "eyebrow" }, h("b", {}, "01")),
     h("div", { class: "grow" }),
     h("h2", { id: "p-first" }, L("s2.first.title")),
     h("p", { class: "body" }, L("s2.first.body")),
-    h("p", { class: "label" }, L("s2.first.plans")),
-    days,
+    picker,
+    see,
     h("nav", { class: "more" },
       link(toHash({ screen: "airport", lang }), "sub", L("s2.first.airport")),
       link(toHash({ screen: "start", lang }), "sub", L("s2.first.steps_short"), h("small", {}, ` — ${L("s2.first.steps_full")}`))));
@@ -119,7 +163,7 @@ function split(lang: Lang): HTMLElement {
   first.addEventListener("click", () => mem.setSide("first"), { capture: true });
 
   const ret = h("section", { class: back ? "panel lead" : "panel dim", "aria-labelledby": "p-return" },
-    h("p", { class: "eyebrow" }, h("b", {}, "02"), L("tab.return")),
+    h("p", { class: "eyebrow" }, h("b", {}, "02")),
     h("div", { class: "grow" }),
     h("h2", { id: "p-return" }, L("s2.return.title")),
     h("p", { class: "body" }, L("s2.return.body")),
@@ -131,7 +175,11 @@ function split(lang: Lang): HTMLElement {
   const welcome = back ? h("div", { class: "welcome" }, h("span", {}, L("s2.welcome_back")),
     mem.trips().length ? link(toHash({ screen: "saved", lang }), "sub", `${L("s2.continue_trip")} →`) : null) : null;
 
-  return h("main", { class: "s2" },
+  // 뒤에 연하게: 광화문 사진 + 태극 무늬 (꾸밈이라 화면 읽기에서는 숨김)
+  const bg = h("div", { class: "s2-bg", "aria-hidden": "true" }, h("img", { src: INTRO_IMAGE.src, alt: "" }));
+  bg.insertAdjacentHTML("beforeend", TAEGEUK_SVG);
+  return h("main", { class: "s2 dark" },
+    bg,
     h("header", { class: "bar" }, langChip(lang), h("span", { class: "grow" }), h("span", { class: "home here", "aria-current": "page" }, "⌂")),
     welcome,
     first,
@@ -184,9 +232,9 @@ function length(lang: Lang): HTMLElement {
 /** n번째 날의 요일 이름 (도착 요일을 모르면 빈 값) */
 const dowOf = (lang: Lang, n: number, arrival: number | null) => (arrival === null ? "" : dowNames(lang)[(arrival + n - 1) % 7]);
 
-function course(lang: Lang, days: 3 | 5 | 7): HTMLElement {
+function course(lang: Lang, days: number): HTMLElement {
   const arrival = mem.arrivalDow();
-  const ids = PLAN[days];
+  const ids = planIds(days);
   // 도착 요일: 고르면 2일차가 바뀌는지 바로 보인다
   const names = dowNames(lang);
   const order = [1, 2, 3, 4, 5, 6, 0];
@@ -231,9 +279,9 @@ function course(lang: Lang, days: 3 | 5 | 7): HTMLElement {
 
 /* ---------- S5 하루 상세 ---------- */
 
-function dayPage(lang: Lang, days: 3 | 5 | 7, n: number): HTMLElement {
+function dayPage(lang: Lang, days: number, n: number): HTMLElement {
   const arrival = mem.arrivalDow();
-  const ids = PLAN[days];
+  const ids = planIds(days);
   const { day, swapped } = dayFor(ids[n - 1], arrival);
   const dow = dowOf(lang, n, arrival);
   const blocks = h("ol", { class: "blocks" });

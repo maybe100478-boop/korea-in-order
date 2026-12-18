@@ -9,7 +9,7 @@ export type Store = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 const KEYS = ["kv_lang", "kv_visits", "kv_last_visit_date", "kv_last_side", "kv_last_pos", "kv_trips", "kv_theme", "kv_arrival_dow", "kv_terminal"] as const;
 
 /** 저장한 일정 한 개 */
-export type Trip = { days: 3 | 5 | 7; arrivalDow: number | null; saved: string; plan?: string };
+export type Trip = { days: number; arrivalDow: number | null; saved: string; plan?: string };
 
 export function makeMemory(store: Store | null) {
   const get = (k: string) => { try { return store?.getItem(k) ?? null; } catch { return null; } };

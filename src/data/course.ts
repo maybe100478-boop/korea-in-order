@@ -222,15 +222,39 @@ const DAY7: Day = {
 
 export const DAYS: Day[] = [DAY1, DAY2, DAY3, DAY4, DAY5, DAY6, DAY7];
 
-/** 3·5·7일 코스: 7일 데이터에서 잘라 쓴다 (기획서 §9-1) */
-export const PLAN: Record<3 | 5 | 7, number[]> = {
-  3: [1, 2, 7],
-  5: [1, 2, 3, 4, 7],
-  7: [1, 2, 3, 4, 5, 6, 7]
+/** 쉬는 날 (8일 넘게 머물 때 가운데에 넣는다). id 0 */
+export const FREE_DAY: Day = {
+  id: 0,
+  title: { ko: "자유일", en: "Free day" },
+  tagline: { ko: "쉬거나, 마음에 든 곳을 한 번 더.", en: "Rest, or go back to the place you liked." },
+  stops: 0, walk: 0, blocks: [],
+  next: { ko: "내일 일정은 아래에 있습니다.", en: "Tomorrow is below." },
+  cost: { ko: "그날 쓰는 만큼.", en: "Whatever you spend." },
+  tips: { ko: [], en: [] }
 };
+
+/** 고를 수 있는 여행 일수 */
+export const MIN_TRIP = 1;
+export const MAX_TRIP = 14;
+
+/**
+ * n일 코스: 7일 데이터에서 잘라 쓴다 (기획서 §9-1). 첫날 = 도착, 마지막 날 = 출국(7일차).
+ * 8일 이상은 6일차 뒤에 자유일(0)을 넣는다.
+ */
+export function planIds(n: number): number[] {
+  const d = Math.max(MIN_TRIP, Math.min(MAX_TRIP, Math.round(n)));
+  if (d === 1) return [1];
+  if (d >= 7) return [1, 2, 3, 4, 5, 6, ...Array(d - 7).fill(0), 7];
+  // 2~6일: 도착 + 가운데 앞에서부터 + 출국
+  return [1, ...[2, 3, 4, 5, 6].slice(0, d - 2), 7];
+}
+
+/** 예전 3·5·7일 주소와 저장 일정이 그대로 열리게 */
+export const PLAN: Record<3 | 5 | 7, number[]> = { 3: planIds(3), 5: planIds(5), 7: planIds(7) };
 
 /** 도착 요일(0=일 … 6=토)에 맞춘 그날 코스. 월요일 도착이면 2일차(화)는 덕수궁 */
 export function dayFor(id: number, arrivalDow: number | null): { day: Day; swapped: boolean } {
+  if (id === 0) return { day: FREE_DAY, swapped: false };
   const base = DAYS[id - 1];
   if (id === 2 && arrivalDow === 1) return { day: DAY2_SWAP, swapped: true };
   return { day: base, swapped: false };

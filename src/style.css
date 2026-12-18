@@ -275,3 +275,51 @@ button.area-btn { cursor: pointer; text-align: left; font: inherit; font-size: 1
   .plan-day { break-inside: avoid; }
   .ko-name { font-size: 14px; color: #000; }
 }
+
+/* ---------- S2 어두운 화면 (광화문·태극을 연하게) ---------- */
+.s2.dark {
+  --d-bg: #0e1320; --d-card: rgba(255, 255, 255, 0.06); --d-line: rgba(255, 255, 255, 0.14);
+  --d-ink: #f3efe7; --d-soft: rgba(243, 239, 231, 0.66);
+  position: relative; isolation: isolate; background: var(--d-bg); color: var(--d-ink);
+}
+.s2-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.s2-bg img { width: 100%; height: 100%; object-fit: cover; opacity: 0.16; filter: grayscale(0.35) blur(1px); }
+.s2-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,19,32,0.55) 0%, rgba(14,19,32,0.82) 55%, #0e1320 100%); }
+.s2-bg .taegeuk { position: absolute; z-index: 1; width: 78vmin; height: 78vmin; right: -22vmin; top: 6vh; opacity: 0.07; }
+.s2.dark .bar { background: transparent; border-color: var(--d-line); color: var(--d-ink); }
+.s2.dark .bar a, .s2.dark .bar span, .s2.dark .bar button { color: var(--d-ink); }
+.s2.dark .welcome { color: var(--d-ink); }
+.s2.dark .welcome .sub { color: #8fb7ff; }
+.s2.dark .panel { background: var(--d-card); border-color: var(--d-line); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.s2.dark .panel.lead { background: rgba(255, 255, 255, 0.08); border: 1.5px solid rgba(205, 46, 58, 0.85); box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+.s2.dark .panel.dim { opacity: 0.72; }
+.s2.dark .panel h2 { color: #fff; font-size: 26px; letter-spacing: -0.01em; }
+.s2.dark .panel .body, .s2.dark .eyebrow, .s2.dark .label, .s2.dark .sub small { color: var(--d-soft); }
+.s2.dark .eyebrow b { color: #ff6b6b; }
+.s2.dark .sub { color: var(--d-ink); }
+.s2.dark .sub::before { color: #ff6b6b; }
+.s2.dark .cta { background: #cd2e3a; box-shadow: 0 6px 18px rgba(205, 46, 58, 0.35); }
+.s2.dark .divider { border-color: var(--d-line); opacity: 1; }
+.s2.dark .pill { background: var(--d-bg); border-color: var(--d-line); color: var(--d-soft); }
+
+/* 며칠 여행: 끌어서 바꾸는 큰 숫자 */
+.dp { margin: 4px 0 6px; }
+.dp-row { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.dp-wheel {
+  touch-action: none; user-select: none; cursor: ns-resize; outline: none;
+  display: flex; flex-direction: column; align-items: center; min-width: 150px; padding: 4px 18px; border-radius: 16px;
+}
+.dp-wheel:focus-visible { box-shadow: 0 0 0 2px #8fb7ff; }
+.dp-wheel.drag { background: rgba(255, 255, 255, 0.05); }
+.dp-ghost { height: 26px; font-size: 20px; font-weight: 600; opacity: 0.28; font-variant-numeric: tabular-nums; }
+.dp-main { display: flex; align-items: baseline; gap: 6px; line-height: 1; }
+.dp-num { font-size: 72px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.dp-unit { font-size: 20px; font-weight: 600; opacity: 0.8; }
+.dp-wheel.bump .dp-num { animation: dp-bump 0.18s ease-out; }
+@keyframes dp-bump { from { transform: scale(1.08); } to { transform: scale(1); } }
+.dp-arrows { display: flex; flex-direction: column; gap: 8px; }
+.dp-arrow { width: 40px; height: 40px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.06); color: inherit; font-size: 13px; cursor: pointer; }
+.dp-arrow:active { background: rgba(255,255,255,0.16); }
+.dp-hint { text-align: center; font-size: 12px; opacity: 0.55; margin-top: 2px; }
+@media (prefers-reduced-motion: reduce) { .dp-wheel.bump .dp-num { animation: none; } }
+.s2.dark .chip { background: rgba(255, 255, 255, 0.08); border-color: var(--d-line); color: var(--d-ink); }

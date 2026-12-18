@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DAYS, dayFor, PLAN } from "../src/data/course";
+import { DAYS, dayFor, PLAN, planIds } from "../src/data/course";
 import { usd } from "../src/data/facts";
 import { AREAS, areaById, naverUrl } from "../src/data/areas";
 import { dowNames, enabledLangs, LANGS, t } from "../src/i18n";
@@ -18,7 +18,9 @@ describe("주소와 화면", () => {
     expect(parse("#/en")).toEqual({ screen: "split", lang: "en" });
     expect(parse("#/en/first")).toEqual({ screen: "length", lang: "en" });
     expect(parse("#/en/first/7")).toEqual({ screen: "course", lang: "en", days: 7 });
-    expect(parse("#/en/first/9")).toEqual({ screen: "length", lang: "en" });
+    expect(parse("#/en/first/9")).toEqual({ screen: "course", lang: "en", days: 9 });
+    expect(parse("#/en/first/15")).toEqual({ screen: "length", lang: "en" });
+    expect(parse("#/en/first/0")).toEqual({ screen: "length", lang: "en" });
     expect(parse("#/en/airport").screen).toBe("airport");
     expect(parse("#/ko/airport/hongdae")).toEqual({ screen: "airport", lang: "ko", area: "hongdae" });
     expect(toHash(parse("#/ko/airport/hongdae"))).toBe("#/ko/airport/hongdae");
@@ -101,6 +103,10 @@ describe("코스", () => {
   it("7일 데이터에서 3·5·7일을 잘라 쓰고, 마지막 날은 늘 출국", () => {
     expect(DAYS).toHaveLength(7);
     for (const n of [3, 5, 7] as const) { expect(PLAN[n]).toHaveLength(n); expect(PLAN[n][n - 1]).toBe(7); }
+    for (let n = 2; n <= 14; n++) { const ids = planIds(n); expect(ids).toHaveLength(n); expect(ids[0]).toBe(1); expect(ids[n - 1]).toBe(7); }
+    expect(planIds(1)).toEqual([1]);
+    expect(planIds(9)).toEqual([1, 2, 3, 4, 5, 6, 0, 0, 7]);
+    expect(dayFor(0, null).day.title.ko).toBe("자유일");
   });
   it("모든 날·블록에 한국어와 영어가 다 있다", () => {
     for (const d of DAYS) {

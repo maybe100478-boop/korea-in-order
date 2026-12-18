@@ -1,7 +1,7 @@
 // 내 동선 짜기 (R3 → R4): 규칙으로 7일 코스를 다시 깐다 (기획서 §6-2). 실시간 경로 계산은 2차.
 //   첫날 = 도착(공항 → 내 숙소), 마지막 날 = 출국, 가운데 = 관심사에 맞는 날을 골라 원래 순서대로.
 //   2일차(경복궁)가 화요일에 걸리면 덕수궁으로 바꾼다 (R1). 머무는 날이 짧으면 근교(수원)는 뺀다 (R8).
-import { DAY2_SWAP, DAYS, type Day } from "./data/course";
+import { DAY2_SWAP, DAYS, FREE_DAY, type Day } from "./data/course";
 
 export const TAGS = ["food", "palace", "market", "kpop", "shopping", "night", "cafe", "nature", "photo"] as const;
 export type Tag = (typeof TAGS)[number];
@@ -29,16 +29,8 @@ export type PlanInput = { land: string; out: string; area: string; tags: Tag[]; 
 export type PlanDay = { n: number; date: string; dow: number; kind: "arrive" | "main" | "free" | "leave"; day: Day; swapped: boolean; dayId: number };
 export type Plan = { total: number; days: PlanDay[]; middle: number[] };
 
-/** 쉬는 날 (가운데 날이 다섯 날보다 많을 때) */
-export const FREE_DAY: Day = {
-  id: 0,
-  title: { ko: "자유일", en: "Free day" },
-  tagline: { ko: "쉬거나, 마음에 든 곳을 한 번 더.", en: "Rest, or go back to the place you liked." },
-  stops: 0, walk: 0, blocks: [],
-  next: { ko: "내일 일정은 아래에 있습니다.", en: "Tomorrow is below." },
-  cost: { ko: "그날 쓰는 만큼.", en: "Whatever you spend." },
-  tips: { ko: [], en: [] }
-};
+/** 쉬는 날 (가운데 날이 다섯 날보다 많을 때) — course.ts 에 있다 */
+export { FREE_DAY } from "./data/course";
 
 const parseDate = (s: string) => {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
