@@ -61,13 +61,14 @@ const homeBtn = (lang: Lang) => link(toHash({ screen: "split", lang }), "home", 
 
 /* ---------- S1 언어 고르기 ---------- */
 
-let autoSkipDone = false;
 
 function intro(): HTMLElement {
   const langs = enabledLangs();
   const buttons = h("div", { class: langs.length === 1 ? "langs one" : "langs" });
+  // 전에 고른 언어는 버튼에 표시만 한다 (예전엔 0.8초 뒤 자동으로 넘겼는데, 화면이 휙 넘어가 불편해서 뺐다)
+  const saved = mem.lang();
   for (const l of langs) {
-    const b = h("button", { type: "button", class: "lang" }, l.label, h("small", {}, l.code));
+    const b = h("button", { type: "button", class: l.id === saved ? "lang last" : "lang" }, l.label, h("small", {}, l.id === saved ? `${l.code} · ✓` : l.code));
     b.addEventListener("click", () => { mem.setLang(l.id); go(toHash({ screen: "split", lang: l.id })); });
     buttons.append(b);
   }
@@ -83,13 +84,6 @@ function intro(): HTMLElement {
       buttons,
       h("p", { class: "fine" }, INTRO_IMAGE.credit),
       h("p", { class: "fine" }, t(en, "s1.fares_note"))));
-  // 언어를 이미 골랐던 사람은 잠깐 보여 주고 분할 화면으로 (처음 열었을 때만)
-  const saved = mem.lang();
-  if (!autoSkipDone && saved && langs.some(l => l.id === saved)) {
-    autoSkipDone = true;
-    setTimeout(() => { if (parse(location.hash).screen === "intro") location.replace(toHash({ screen: "split", lang: saved })); }, 800);
-  }
-  autoSkipDone = true;
   return page;
 }
 

@@ -58,6 +58,8 @@ h1, h2, p { margin: 0; }
 }
 .lang small { position: absolute; top: 6px; right: 10px; font-size: 10px; font-weight: 500; opacity: 0.55; }
 .lang:active { background: #fff; transform: translateY(1px); }
+.lang.last { box-shadow: 0 0 0 2px var(--red) inset; }
+.lang.last small { opacity: 0.9; }
 .fine { font-size: 10px; line-height: 1.5; opacity: 0.6; margin-top: 6px; }
 .s1 .fine:first-of-type { margin-top: 14px; }
 .fine.dark { color: var(--ink); opacity: 0.6; }
