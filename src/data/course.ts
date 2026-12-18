@@ -55,8 +55,8 @@ const DAY1: Day = {
     en: `Express ${won(X.fare)} + subway ${won(SUBWAY_FARE)} = about ₩14,550 ($${usd(X.fare + SUBWAY_FARE)}). The card and top-up stay on your card.`
   },
   tips: {
-    ko: [`제2터미널(T2) 도착이면 공항버스는 승차권이 꼭 필요합니다 (T1만 현금·교통카드 가능).`, `짐이 크면 6015번 버스가 명동까지 갑니다 (${won(BUS.fare)}, T1 ${BUS.b6015.firstT1}~${BUS.b6015.lastT1}).`],
-    en: ["Landing at T2? Airport buses need a ticket there (only T1 takes cash or cards).", `Big bags? Bus 6015 stops in Myeong-dong (${won(BUS.fare)}, T1 ${BUS.b6015.firstT1}–${BUS.b6015.lastT1}).`]
+    ko: ["도착 전에 네이버 지도나 카카오맵을 깔아 두세요. 한국에선 구글 지도로 길 찾기가 잘 안 됩니다.", `제2터미널(T2) 도착이면 공항버스는 승차권이 꼭 필요합니다 (T1만 현금·교통카드 가능).`, `짐이 크면 6015번 버스가 명동까지 갑니다 (${won(BUS.fare)}, T1 ${BUS.b6015.firstT1}~${BUS.b6015.lastT1}).`],
+    en: ["Install Naver Map or KakaoMap before you land. Google Maps directions are weak in Korea.", "Landing at T2? Airport buses need a ticket there (only T1 takes cash or cards).", `Big bags? Bus 6015 stops in Myeong-dong (${won(BUS.fare)}, T1 ${BUS.b6015.firstT1}–${BUS.b6015.lastT1}).`]
   }
 };
 
@@ -74,7 +74,7 @@ const DAY2: Day = {
     b("11:30", "북촌 한옥마을까지 15분 걷기", "Walk 15 minutes to Bukchon Hanok Village", "사람이 사는 곳입니다. 조용히.", "People live here. Keep your voice down."),
     b("13:00", "인사동에서 점심", "Eat lunch in Insadong"),
     b("15:00", "익선동 골목에서 커피", "Drink coffee in the Ikseondong alleys"),
-    b("17:00", "광장시장에서 먹고 마시기", "Eat and drink at Gwangjang Market", "빈대떡과 마약김밥부터.", "Start with bindaetteok and mayak gimbap."),
+    b("17:00", "광장시장 분위기 즐기기", "Soak up Gwangjang Market", "빈대떡 한 장이면 충분해요. 비싸고 양이 적다는 후기가 많아, 한두 접시만 먹고 저녁은 종로 포차에서.", "One bindaetteok is enough. Many say the stalls are pricey for the size, so have a plate or two, then eat at a Jongno tent bar."),
     b("19:30", "걸어서, 또는 종로5가역 1호선으로 돌아오기", "Walk back, or take Line 1 from Jongno 5-ga")
   ],
   next: { ko: "첫 소맥은 여기서. 시장은 현금이 편합니다.", en: "Try your first somaek here. Cash is easier at the market." },
@@ -180,7 +180,7 @@ const DAY6: Day = {
   stops: 5, walk: 30,
   blocks: [
     b("10:00", "동대문에서 쇼핑", "Shop Dongdaemun", "세금 환급 창구에 여권이 필요합니다.", "Bring your passport for the tax refund desk."),
-    b("13:00", "광장시장에서 점심", "Eat lunch at Gwangjang Market", "줄이 짧은 곳에 앉으세요. 현금이 편합니다.", "Sit where the queue is short. Cash is easier."),
+    b("13:00", "백화점 지하 식품관에서 점심", "Lunch at a department store food hall", "명동 롯데, 회현 신세계 지하. 맛과 값이 안정적입니다.", "Lotte in Myeong-dong or Shinsegae at Hoehyeon, basement floor. Reliable food, fair prices."),
     b("15:00", "통인시장 엽전 도시락", "Ride to Tongin Market for the coin lunchbox", "엽전 열 개를 사서 반찬을 담으세요.", "Buy ten old-style coins and fill a tray."),
     b("16:30", "반포한강공원 걷기", "Walk Banpo Hangang Park", "무지개분수는 4~10월에만 합니다.", "The rainbow fountain runs April to October only."),
     b("19:00", "강가에서 치맥", "Chicken and beer by the river", "「치맥」 = 치킨 + 생맥주.", "Ask for \"chimaek\" — fried chicken and draft beer.")
@@ -188,7 +188,7 @@ const DAY6: Day = {
   next: { ko: "오늘 밤 짐을 싸세요. 7일차는 공항 길을 거꾸로 갑니다.", en: "Pack tonight. Day 7 reverses the airport route." },
   caution: { ko: "세금 환급은 여권과 영수증이 필요합니다. 매장을 나서기 전에 하세요.", en: "Tax refunds need your passport and the receipt. Do it before you leave the mall." },
   rain: { ko: "한강 대신 동대문 쇼핑몰과 DDP 야경", en: "The Dongdaemun malls and DDP at night" },
-  cost: { ko: "지하철 약 ₩4,650 + 점심 + 엽전 + 치맥 = 약 ₩40,000~45,000 (약 $30~33).", en: "Subway about ₩4,650 + lunch + coins + chimaek = about ₩40,000–45,000 ($30–33)." },
+  cost: { ko: "지하철 약 ₩4,650 + 식품관 점심 + 엽전 + 치맥 = 약 ₩45,000~55,000 (약 $33~41).", en: "Subway about ₩4,650 + food-hall lunch + coins + chimaek = about ₩45,000–55,000 ($33–41)." },
   tips: {
     ko: ["숙소에서 멀어졌다 돌아오는 동선이라 산 물건을 들고 다닐 일이 적습니다.", "환급 최소 금액·한도는 매장 안내를 따르세요."],
     en: ["The route loops back to your hotel, so you carry less.", "Follow the store's rules for refund minimums."]
@@ -214,8 +214,8 @@ const DAY7: Day = {
   },
   cost: { ko: `직통 ${won(X.fare)} / 일반 ${won(A.fareT1)}~${won(A.fareT2)} / 버스 ${won(BUS.fare)}.`, en: `Express ${won(X.fare)} / all-stop ${won(A.fareT1)}–${won(A.fareT2)} / bus ${won(BUS.fare)}.` },
   tips: {
-    ko: ["직통열차 표는 전날 미리 사 두면 아침에 줄을 안 섭니다.", "잘못된 터미널에 내리면 셔틀로 15~18분 걸립니다."],
-    en: ["Buy the express ticket the day before to skip the morning queue.", "Wrong terminal? The shuttle takes 15–18 minutes."]
+    ko: ["직통열차 표는 전날 미리 사 두면 아침에 줄을 안 섭니다.", "서울역 지하 도심공항터미널에서 탑승 수속·짐 부치기·출국 심사까지 미리 할 수 있어요 (직통열차 표, 당일 출발, 참여 항공사만, 출발 약 3시간 20분 전 마감).", "잘못된 터미널에 내리면 셔틀로 15~18분 걸립니다."],
+    en: ["Buy the express ticket the day before to skip the morning queue.", "The City Airport Terminal under Seoul Station lets you check in, drop bags and clear immigration before the train (express ticket, same-day flight, participating airlines; closes about 3h20m before departure).", "Wrong terminal? The shuttle takes 15–18 minutes."]
   },
   departTable: true
 };

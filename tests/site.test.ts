@@ -200,3 +200,15 @@ describe("내 동선 짜기 (규칙)", () => {
     expect(fromQuery("in=2027-01-01")).toBeNull();
   });
 });
+
+describe("여행자들은 이렇게 말해요", () => {
+  it("영어는 7일 모두 있고, 짧게(한 줄 300자 안), 출처·확인일이 있다. 한국어는 아직 없다", async () => {
+    const { VOICES } = await import("../src/data/voices");
+    const en = VOICES.en!;
+    for (let d = 1; d <= 7; d++) expect(en.days[d]?.length).toBeGreaterThan(0);
+    for (const line of [...Object.values(en.days).flat(), ...en.general]) expect(line.length).toBeLessThan(300);
+    expect(en.source).toMatch(/Reddit/);
+    expect(en.checked).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(VOICES.ko).toBeUndefined();
+  });
+});

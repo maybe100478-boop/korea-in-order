@@ -323,3 +323,8 @@ button.area-btn { cursor: pointer; text-align: left; font: inherit; font-size: 1
 .dp-hint { text-align: center; font-size: 12px; opacity: 0.55; margin-top: 2px; }
 @media (prefers-reduced-motion: reduce) { .dp-wheel.bump .dp-num { animation: none; } }
 .s2.dark .chip { background: rgba(255, 255, 255, 0.08); border-color: var(--d-line); color: var(--d-ink); }
+
+/* 여행자들은 이렇게 말해요 */
+.voices { margin-top: 14px; padding: 12px 14px; border-radius: var(--r); background: #eef3fb; border-left: 3px solid var(--blue); }
+.voices ul { margin: 6px 0 4px; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.45; }
+.voices .fine { font-size: 12px; color: var(--ink-soft); }

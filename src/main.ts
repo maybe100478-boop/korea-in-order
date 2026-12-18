@@ -2,6 +2,7 @@
 import "./style.css";
 import { DEPART_TABLE } from "./data/facts";
 import { dayFor, MAX_TRIP, MIN_TRIP, planIds } from "./data/course";
+import { VOICES } from "./data/voices";
 import { AREAS, areaById, naverUrl } from "./data/areas";
 import { SOMAEK } from "./data/deeper";
 import { buildPlan, fromQuery, MAX_TAGS, stayDays, swapDay, swapOptions, TAGS, toQuery, type PlanInput } from "./planner";
@@ -272,6 +273,10 @@ function course(lang: Lang, days: number): HTMLElement {
       h("p", { class: "label" }, t(lang, "s4.arrival")),
       chips),
     list,
+    VOICES[lang]?.general.length ? h("div", { class: "voices" },
+      h("p", { class: "label" }, "💬 " + t(lang, "s5.voices")),
+      h("ul", {}, ...VOICES[lang]!.general.map(x => h("li", {}, x))),
+      h("p", { class: "fine" }, t(lang, "s5.voices_src", { src: VOICES[lang]!.source, date: VOICES[lang]!.checked }))) : null,
     h("div", { class: "page-foot" },
       link(toHash({ screen: "route", lang }), "cta wide", t(lang, "ui.start_from_hotel")),
       save));
@@ -320,8 +325,20 @@ function dayPage(lang: Lang, days: number, n: number): HTMLElement {
       day.caution ? box("caution", t(lang, "s5.caution"), pick(lang, day.caution)) : null,
       table ? h("div", {}, h("p", { class: "label" }, t(lang, "s5.depart_title")), table) : null,
       day.rain ? h("p", { class: "rain" }, "☂ " + t(lang, "s5.rain", { alt: pick(lang, day.rain) })) : null,
+      voicesBox(lang, day.id),
       more),
     nav);
+}
+
+/** 「여행자들은 이렇게 말해요」: 그 언어 커뮤니티 후기에서 뽑은 말 (없으면 안 보인다) */
+function voicesBox(lang: Lang, dayId: number): HTMLElement | null {
+  const v = VOICES[lang];
+  const lines = v?.days[dayId];
+  if (!v || !lines?.length) return null;
+  return h("div", { class: "voices" },
+    h("p", { class: "label" }, "💬 " + t(lang, "s5.voices")),
+    h("ul", {}, ...lines.map(x => h("li", {}, x))),
+    h("p", { class: "fine" }, t(lang, "s5.voices_src", { src: v.source, date: v.checked })));
 }
 
 /* ---------- R3 내 동선 짜기 ---------- */
