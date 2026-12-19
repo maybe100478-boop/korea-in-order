@@ -111,8 +111,6 @@ function dayPicker(lang: Lang, onChange: (n: number) => void): HTMLElement {
   const num = h("span", { class: "dp-num" });
   const unitEl = h("span", { class: "dp-unit" });
   const next = h("span", { class: "dp-ghost" });
-  const up = h("button", { type: "button", class: "dp-arrow", "aria-label": "+1" }, "▲");
-  const down = h("button", { type: "button", class: "dp-arrow", "aria-label": "−1" }, "▼");
   const wheel = h("div", { class: "dp-wheel", role: "spinbutton", tabindex: "0", "aria-valuemin": String(MIN_TRIP), "aria-valuemax": String(MAX_TRIP), "aria-label": t(lang, "s2.first.body") },
     next, h("span", { class: "dp-main" }, num, unitEl), prev);
   const set = (n: number) => {
@@ -138,12 +136,15 @@ function dayPicker(lang: Lang, onChange: (n: number) => void): HTMLElement {
     if (e.key === "ArrowUp" || e.key === "ArrowRight") { e.preventDefault(); set(pickedDays + 1); }
     if (e.key === "ArrowDown" || e.key === "ArrowLeft") { e.preventDefault(); set(pickedDays - 1); }
   });
-  up.addEventListener("click", () => set(pickedDays + 1));
-  down.addEventListener("click", () => set(pickedDays - 1));
   num.textContent = ""; set(pickedDays);
-  // 글자 대신 손가락이 위아래로 움직이며 「밀어서 바꾸기」를 알려 준다
-  const finger = h("span", { class: "dp-finger", "aria-hidden": "true" }, "👆");
-  return h("div", { class: "dp" }, h("div", { class: "dp-row" }, finger, wheel, h("div", { class: "dp-arrows" }, up, down)));
+  return h("div", { class: "dp" }, h("div", { class: "dp-row" }, wheel));
+}
+
+/** 첫 화면과 같은 배경 (광화문 사진 + 태극, 아주 연하게) */
+function darkBg(): HTMLElement {
+  const bg = h("div", { class: "s2-bg", "aria-hidden": "true" }, h("img", { src: INTRO_IMAGE.src, alt: "" }));
+  bg.insertAdjacentHTML("beforeend", TAEGEUK_SVG);
+  return bg;
 }
 
 function split(lang: Lang): HTMLElement {
@@ -585,6 +586,7 @@ function render() {
   const r = parse(location.hash);
   if (r.screen === "intro" || !r.lang) {
     mem.countVisit(todayStr());
+    app.classList.remove("dark-app"); document.body.classList.remove("dark-body");
     app.replaceChildren(intro());
     document.documentElement.lang = "en";
     return;
@@ -606,8 +608,10 @@ function render() {
     case "deeper": view = deeper(lang); break;
     default: view = airport(lang, r.area);
   }
+  app.classList.add("dark-app");
+  document.body.classList.add("dark-body");
   if (r.screen === "split") app.replaceChildren(view);
-  else app.replaceChildren(tabBar({ ...r, lang }), view);
+  else app.replaceChildren(darkBg(), tabBar({ ...r, lang }), view);
   window.scrollTo(0, 0);
 }
 

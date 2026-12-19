@@ -294,7 +294,7 @@ button.area-btn { cursor: pointer; text-align: left; font: inherit; font-size: 1
 .s2.dark .panel { background: var(--d-card); border-color: var(--d-line); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 .s2.dark .panel.lead { background: rgba(255, 255, 255, 0.08); border: 1.5px solid rgba(205, 46, 58, 0.85); box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
 .s2.dark .panel.dim { opacity: 0.72; }
-.s2.dark .panel h2 { color: #fff; font-size: 26px; letter-spacing: -0.01em; }
+.s2.dark .panel h2 { color: #fff; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; opacity: 0.92; }
 .s2.dark .panel .body, .s2.dark .eyebrow, .s2.dark .label, .s2.dark .sub small { color: var(--d-soft); }
 .s2.dark .eyebrow b { color: #ff6b6b; }
 .s2.dark .sub { color: var(--d-ink); }
@@ -330,3 +330,19 @@ button.area-btn { cursor: pointer; text-align: left; font: inherit; font-size: 1
 .voices { margin-top: 14px; padding: 12px 14px; border-radius: var(--r); background: #eef3fb; border-left: 3px solid var(--blue); }
 .voices ul { margin: 6px 0 4px; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.45; }
 .voices .fine { font-size: 12px; color: var(--ink-soft); }
+
+/* ---------- 첫 화면 다음 페이지도 같은 어두운 느낌 ---------- */
+body.dark-body { background: #0e1320; background-image: none; }
+#app.dark-app {
+  --paper: #0e1320; --ink: #f3efe7; --ink-soft: rgba(243, 239, 231, 0.66); --line: rgba(255, 255, 255, 0.14);
+  --card: rgba(255, 255, 255, 0.06); --blue: #8fb7ff; --red: #cd2e3a;
+  position: relative; isolation: isolate; background: transparent; box-shadow: none; color: var(--ink);
+}
+#app.dark-app .bar, #app.dark-app .tabs { background: rgba(14, 19, 32, 0.82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+#app.dark-app .page h1 { color: #fff; font-weight: 600; }
+#app.dark-app .toast { background: #f3efe7; color: #0e1320; }
+#app.dark-app .dow.on { background: #f3efe7; color: #0e1320; border-color: #f3efe7; }
+#app.dark-app .box.caution, #app.dark-app .confirm, #app.dark-app .area-btn.on { background: rgba(205, 46, 58, 0.14); border-color: rgba(205, 46, 58, 0.5); }
+#app.dark-app .voices { background: rgba(143, 183, 255, 0.08); }
+#app.dark-app .cta { box-shadow: 0 6px 18px rgba(205, 46, 58, 0.35); }
+#app.dark-app .chip { background: rgba(255, 255, 255, 0.08); color: var(--ink); }
