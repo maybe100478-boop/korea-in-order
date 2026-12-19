@@ -141,7 +141,9 @@ function dayPicker(lang: Lang, onChange: (n: number) => void): HTMLElement {
   up.addEventListener("click", () => set(pickedDays + 1));
   down.addEventListener("click", () => set(pickedDays - 1));
   num.textContent = ""; set(pickedDays);
-  return h("div", { class: "dp" }, h("div", { class: "dp-row" }, wheel, h("div", { class: "dp-arrows" }, up, down)), h("p", { class: "dp-hint" }, t(lang, "s2.first.drag")));
+  // 글자 대신 손가락이 위아래로 움직이며 「밀어서 바꾸기」를 알려 준다
+  const finger = h("span", { class: "dp-finger", "aria-hidden": "true" }, "👆");
+  return h("div", { class: "dp" }, h("div", { class: "dp-row" }, finger, wheel, h("div", { class: "dp-arrows" }, up, down)));
 }
 
 function split(lang: Lang): HTMLElement {
@@ -151,15 +153,10 @@ function split(lang: Lang): HTMLElement {
   const picker = dayPicker(lang, n => see.setAttribute("href", toHash({ screen: "course", lang, days: n })));
 
   const first = h("section", { class: back ? "panel dim" : "panel lead", "aria-labelledby": "p-first" },
-    h("p", { class: "eyebrow" }, h("b", {}, "01")),
     h("div", { class: "grow" }),
     h("h2", { id: "p-first" }, L("s2.first.title")),
-    h("p", { class: "body" }, L("s2.first.body")),
     picker,
-    see,
-    h("nav", { class: "more" },
-      link(toHash({ screen: "airport", lang }), "sub", L("s2.first.airport")),
-      link(toHash({ screen: "start", lang }), "sub", L("s2.first.steps_short"), h("small", {}, ` — ${L("s2.first.steps_full")}`))));
+    see);
   // 위 패널에서 공용 화면으로 가면 「First visit ›」 로 표시
   first.addEventListener("click", () => mem.setSide("first"), { capture: true });
 

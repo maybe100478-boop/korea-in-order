@@ -311,17 +311,18 @@ button.area-btn { cursor: pointer; text-align: left; font: inherit; font-size: 1
 }
 .dp-wheel:focus-visible { box-shadow: 0 0 0 2px #8fb7ff; }
 .dp-wheel.drag { background: rgba(255, 255, 255, 0.05); }
-.dp-ghost { height: 26px; font-size: 20px; font-weight: 600; opacity: 0.28; font-variant-numeric: tabular-nums; }
+.dp-ghost { height: 34px; font-size: 26px; font-weight: 600; opacity: 0.28; font-variant-numeric: tabular-nums; }
 .dp-main { display: flex; align-items: baseline; gap: 6px; line-height: 1; }
-.dp-num { font-size: 72px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.dp-unit { font-size: 20px; font-weight: 600; opacity: 0.8; }
+.dp-num { font-size: 112px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.dp-unit { font-size: 28px; font-weight: 600; opacity: 0.8; }
 .dp-wheel.bump .dp-num { animation: dp-bump 0.18s ease-out; }
 @keyframes dp-bump { from { transform: scale(1.08); } to { transform: scale(1); } }
 .dp-arrows { display: flex; flex-direction: column; gap: 8px; }
 .dp-arrow { width: 40px; height: 40px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.06); color: inherit; font-size: 13px; cursor: pointer; }
 .dp-arrow:active { background: rgba(255,255,255,0.16); }
-.dp-hint { text-align: center; font-size: 12px; opacity: 0.55; margin-top: 2px; }
-@media (prefers-reduced-motion: reduce) { .dp-wheel.bump .dp-num { animation: none; } }
+.dp-finger { font-size: 30px; opacity: 0.8; animation: dp-finger 1.6s ease-in-out infinite; filter: drop-shadow(0 2px 6px rgba(0,0,0,.4)); }
+@keyframes dp-finger { 0%, 100% { transform: translateY(18px); opacity: .45; } 50% { transform: translateY(-18px); opacity: .95; } }
+@media (prefers-reduced-motion: reduce) { .dp-wheel.bump .dp-num, .dp-finger { animation: none; } }
 .s2.dark .chip { background: rgba(255, 255, 255, 0.08); border-color: var(--d-line); color: var(--d-ink); }
 
 /* 여행자들은 이렇게 말해요 */
