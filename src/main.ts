@@ -161,14 +161,13 @@ function split(lang: Lang): HTMLElement {
   first.addEventListener("click", () => mem.setSide("first"), { capture: true });
 
   const ret = h("section", { class: back ? "panel lead" : "panel dim", "aria-labelledby": "p-return" },
-    h("p", { class: "eyebrow" }, h("b", {}, "02")),
     h("div", { class: "grow" }),
     h("h2", { id: "p-return" }, L("s2.return.title")),
-    h("p", { class: "body" }, L("s2.return.body")),
     link(toHash({ screen: "route", lang }), "cta", L("s2.return.cta"), h("span", { "aria-hidden": "true" }, "→")),
-    h("nav", { class: "more" },
+    // 「더 깊이」는 여기서만 들어가니 링크는 남기고, 설명 글자만 뺀다 (한 줄에 둘)
+    h("nav", { class: "more more-row" },
       link(toHash({ screen: "saved", lang }), "sub", L("s2.return.saved")),
-      link(toHash({ screen: "deeper", lang }), "sub", L("s2.return.deeper_short"), h("small", {}, ` — ${L("s2.return.deeper_full")}`))));
+      link(toHash({ screen: "deeper", lang }), "sub", L("s2.return.deeper_short"))));
 
   const welcome = back ? h("div", { class: "welcome" }, h("span", {}, L("s2.welcome_back")),
     mem.trips().length ? link(toHash({ screen: "saved", lang }), "sub", `${L("s2.continue_trip")} →`) : null) : null;

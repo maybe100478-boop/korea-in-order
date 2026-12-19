@@ -105,6 +105,7 @@ h1, h2, p { margin: 0; }
 .eyebrow b { color: var(--red); font-weight: 700; }
 .day:active, .cta:active { filter: brightness(0.9); }
 .more { display: flex; flex-direction: column; margin-top: 2px; }
+.more-row { flex-direction: row; justify-content: center; gap: 18px; }
 .sub { display: block; padding: 7px 0; font-size: 15px; font-weight: 600; }
 .sub::before { content: "▸ "; color: var(--red); }
 .sub small { font-weight: 400; color: var(--ink-soft); font-size: 13px; }
