@@ -46,12 +46,14 @@ export const offer = (id: string, lang: "ko" | "en"): (Offer & { href: string })
 
 /**
  * 숙소 제휴 (지역별). 고른 숙소 지역 이름으로 아고다 검색을 열어 준다.
- * 아고다 파트너(partners.agoda.com) 가입 후 받은 cid(숫자) 를 아래에 넣으면 버튼이 나타난다. 비어 있으면 안 보임.
- * 수익: 숙소는 여행 지출 중 가장 커서 수수료 금액도 가장 크다.
+ * 아고다 제휴는 CJ(Commission Junction) 를 거친다. pid = CJ 에 등록한 사이트 번호(Korea in Order, 2026-12-20 등록),
+ * aid = 아고다 승인 뒤 CJ 「Links」에서 받는 광고 번호. aid 가 비어 있으면 버튼이 안 보인다.
+ * 수익: 숙소는 여행 지출 중 가장 커서 수수료 금액도 가장 크다 (완료된 예약의 약 5%).
  */
-export const HOTEL = { partner: "Agoda", cid: "" };
+export const HOTEL = { partner: "Agoda", pid: "101964761", aid: "" };
 export const hotelHref = (areaEn: string, lang: "ko" | "en"): string => {
-  if (!HOTEL.cid) return "";
-  const q = new URLSearchParams({ textToSearch: `${areaEn.split("/")[0].trim()}, Seoul`, cid: HOTEL.cid, locale: lang === "ko" ? "ko-kr" : "en-us" });
-  return `https://www.agoda.com/search?${q}`;
+  if (!HOTEL.pid || !HOTEL.aid) return "";
+  const q = new URLSearchParams({ textToSearch: `${areaEn.split("/")[0].trim()}, Seoul`, locale: lang === "ko" ? "ko-kr" : "en-us" });
+  const dest = `https://www.agoda.com/search?${q}`;
+  return `https://www.anrdoezrs.net/click-${HOTEL.pid}-${HOTEL.aid}?url=${encodeURIComponent(dest)}`;
 };
