@@ -385,3 +385,15 @@ body.dark-body { background: #0e1320; background-image: none; }
 .custom-length { margin-top: 18px; display: flex; flex-direction: column; gap: 8px; }
 .s2.dark .panel h2 { text-align: center; }
 .choice .badge { margin-left: 8px; vertical-align: middle; }
+
+/* 이 코스는 여기서 자세요 */
+.stay-box { margin: 18px 0 8px; display: flex; flex-direction: column; gap: 6px; }
+.stay-box h2 { font-size: 20px; line-height: 1.3; }
+.stay-list { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+.stay { display: flex; flex-direction: column; gap: 3px; padding: 14px; border-radius: var(--r); border: 1px solid var(--line); background: var(--card); }
+.stay.best { border-color: rgba(205, 46, 58, 0.85); }
+.stay-tier { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #ff6b6b; }
+.stay b { font-size: 17px; }
+.stay-why { color: var(--ink-soft); font-size: 14px; }
+.stay-price { font-size: 13px; color: var(--ink-soft); }
+.stay .offer-btn { margin-top: 8px; align-self: flex-start; }

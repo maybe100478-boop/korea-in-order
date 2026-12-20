@@ -6,6 +6,7 @@ import { VOICES } from "./data/voices";
 import { AREAS, areaById, naverUrl } from "./data/areas";
 import { codeOf, dowNames, enabledLangs, INTRO_IMAGE, pick, t, type Key, type Lang } from "./i18n";
 import { hotelHref, HOTEL, offer } from "./data/affiliates";
+import { STAY_AREA, STAY_CHECKED, STAY_PARTNER, STAYS, stayHref } from "./data/stay";
 import { browserStore, makeMemory, todayStr } from "./memory";
 import { dowOfDate, tripStatus } from "./trip";
 import { parse, sideOf, toHash, type Route } from "./routes";
@@ -272,6 +273,7 @@ function course(lang: Lang, days: number): HTMLElement {
       h("p", { class: "label" }, t(lang, "s4.arrival")),
       chips),
     list,
+    stayBox(lang),
     VOICES[lang]?.general.length ? h("div", { class: "voices" },
       h("p", { class: "label" }, "💬 " + t(lang, "s5.voices")),
       h("ul", {}, ...VOICES[lang]!.general.map(x => h("li", {}, x))),
@@ -366,10 +368,31 @@ function dayPage(lang: Lang, days: number, n: number): HTMLElement {
     nav);
 }
 
+/** 「이 코스는 여기서 자세요」 — 명동 3곳 (추천 · 알뜰 · 큰맘) */
+function stayBox(lang: Lang): HTMLElement {
+  const L2 = lang === "ko" ? "ko" : "en";
+  const anySponsored = STAYS.some(x => stayHref(x, L2).sponsored);
+  const cards = STAYS.map(x => {
+    const { href, sponsored } = stayHref(x, L2);
+    return h("article", { class: x.id === "l7" ? "stay best" : "stay" },
+      h("span", { class: "stay-tier" }, pick(lang, x.tier)),
+      h("b", {}, x.name),
+      h("span", { class: "stay-why" }, pick(lang, x.why)),
+      h("span", { class: "stay-price" }, pick(lang, x.price)),
+      h("a", { class: "offer-btn", href, target: "_blank", rel: sponsored ? "sponsored noopener" : "noopener" }, t(lang, "stay.cta", { partner: STAY_PARTNER }), " →"));
+  });
+  return h("section", { class: "stay-box" },
+    h("p", { class: "label" }, t(lang, "stay.label")),
+    h("h2", {}, t(lang, "stay.title", { area: pick(lang, STAY_AREA) })),
+    h("p", { class: "hint left" }, t(lang, "stay.why")),
+    h("div", { class: "stay-list" }, ...cards),
+    h("p", { class: "fine dark" }, t(lang, "stay.note", { date: STAY_CHECKED }) + (anySponsored ? " " + t(lang, "aff.disclosure") : "")));
+}
+
 /** 그날 실제로 필요한 것만 제휴 카드로 (링크가 없으면 안 보인다).
  *  1일차: 도착 — eSIM · 공항철도 표 · 교통카드 · 명동 숙소 (코스가 명동 숙소 기준). 2일차: 궁궐(한복 투어). */
 function dayOffers(lang: Lang, dayId: number): (HTMLElement | null)[] {
-  if (dayId === 1) return [offerCard(lang, "esim"), offerCard(lang, "arex"), offerCard(lang, "card"), hotelCard(lang, AREAS[0])];
+  if (dayId === 1) return [offerCard(lang, "esim"), offerCard(lang, "arex"), offerCard(lang, "card"), stayBox(lang)];
   if (dayId === 2) return [offerCard(lang, "tour")];
   return [];
 }
