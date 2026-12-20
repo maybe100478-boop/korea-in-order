@@ -4,7 +4,8 @@
 // 언어: 영어(주소 그대로)와 일본어(ja/ 아래 같은 구조). 서로 hreflang 으로 짝지어 구글이 언어별로 보여 주게.
 // 수익: 검색으로 들어온 여행자 → 앱 · 제휴 카드(숙소 등)로 이어진다.
 import { AREAS, naverUrl, type Area } from "../data/areas";
-import { DAYS, type Day } from "../data/course";
+import { DAYS, planIds, type Day } from "../data/course";
+import { STAYS, STAY_CHECKED, stayHref } from "../data/stay";
 import { CHECKED, DEPART_TABLE } from "../data/facts";
 import { t, type Key } from "../i18n";
 import { hotelHref, HOTEL, offer } from "../data/affiliates";
@@ -196,7 +197,8 @@ function guidePage(L: PL): Page {
 <h2>${X(L, "Quick answers", "よくある質問", "常见问题")}</h2><ul class="links"><li><a href="../first-time-korea-faq/">${X(L, "First time in Korea: 10 questions, straight answers", "はじめての韓国：よくある質問10", "第一次去韩国：10个问题")}</a></li></ul>
 <h2>${X(L, "Before you fly", "出発前に", "出发前")}</h2><ul class="links"><li><a href="../before-you-fly-korea/">${X(L, "e-Arrival Card, K-ETA, eSIM, apps", "e-Arrival Card・K-ETA・eSIM・アプリ", "e-Arrival Card、K-ETA、eSIM、应用")}</a></li></ul>
 <h2>${X(L, "Your first day", "到着した日", "到达那天")}</h2><ul class="links"><li><a href="../first-day-in-korea/">${X(L, "First day in Korea: money, T-money, eSIM, help", "韓国旅行の初日：お金・T-money・eSIM・困ったとき", "韩国旅行第一天：钱、T-money、eSIM、求助")}</a></li></ul>
-<h2>${X(L, "What to do each day", "毎日の予定", "每天的行程")}</h2><ul class="links"><li><a href="../seoul-itinerary/">${X(L, "7-day Seoul itinerary for first-timers", "はじめてのソウル7日間プラン", "首次首尔7日游")}</a></li></ul>
+<h2>${X(L, "What to do each day", "毎日の予定", "每天的行程")}</h2><ul class="links"><li><a href="../seoul-itinerary/">${X(L, "7-day Seoul itinerary for first-timers", "はじめてのソウル7日間プラン", "首次首尔7日游")}</a></li><li><a href="../seoul-itinerary-5-days/">${X(L, "Only 5 days", "5日間だけ", "只有5天")}</a> · <a href="../seoul-itinerary-3-days/">${X(L, "Only 3 days", "3日間だけ", "只有3天")}</a></li></ul>
+<h2>${X(L, "Where to sleep", "どこに泊まる", "住哪里")}</h2><ul class="links"><li><a href="../where-to-stay-seoul-first-time/">${X(L, "Myeongdong, and these three hotels", "明洞、この3つのホテル", "明洞，这三家酒店")}</a></li></ul>
 <h2>${X(L, "Going home", "帰国の日", "回国那天")}</h2><ul class="links"><li><a href="../seoul-to-incheon-airport/">${X(L, "When to leave Seoul for Incheon Airport", "ソウルから仁川空港へ何時に出るか", "从首尔几点出发去仁川机场")}</a></li></ul>
 <a class="btn wide" href="${up(pre(L) + key)}#/${L}">${X(L, "Open Korea in Order →", "Korea in Orderを開く →", "打开Korea in Order →")}</a>`);
 }
@@ -238,8 +240,51 @@ ${body}
 <a class="btn wide" href="${up(pre(L) + key)}#/${L}">${X(L, "Show me the 7-day plan →", "7日間のプランを見る →", "查看7天行程 →")}</a>`);
 }
 
+/** 3일·5일 코스: 7일 코스에서 덜어낸 순서(planIds) 그대로. 날마다 7일 코스의 그날 상세로 연결 */
+function shortTripPage(L: PL, n: 3 | 5): Page {
+  const key = `seoul-itinerary-${n}-days/`;
+  const path = pre(L) + key;
+  const ids = planIds(n);
+  const items = ids.map((id, i) => {
+    const d = DAYS.find(x => x.id === id)!;
+    const hero = spotsFor(d, false)[0];
+    const img = hero ? `<img src="${up(path)}${spotImg(hero.id)}" alt="${tx(L, hero.name)}" loading="lazy" width="1200" height="700" style="width:100%;height:auto;border-radius:6px;margin-bottom:8px">` : "";
+    return `<li><a href="../seoul-itinerary/day-${id}/">${img}<b>${X(L, `Day ${i + 1}`, `${i + 1}日目`, `第${i + 1}天`)}: ${tx(L, d.title)}</b><span>${tx(L, d.tagline)}</span></a></li>`;
+  }).join("");
+  const n7 = X(L, "First time in Korea? We still say 7 days. This is the cut-down version when you really cannot stay longer.", "はじめての韓国なら、やっぱり7日がおすすめ。これは、どうしても長くいられない人のための短縮版です。", "第一次来韩国？我们还是建议7天。这是实在待不久时的缩短版。");
+  return page(L, key,
+    X(L, `Seoul in ${n} days: the first-timer plan, day by day`, `ソウル${n}日間：はじめての人のプランを1日ずつ`, `首尔${n}日游：第一次来的行程，一天一天写好`),
+    X(L, `A ${n}-day first trip to Seoul, already decided: arrive, the must-sees in order, fly out. Times, transit and costs for each day.`, `はじめてのソウル${n}日間はもう決めてあります。到着、外せない場所を順番に、そして帰国。毎日の時間・移動・費用つき。`, `第一次去首尔玩${n}天，行程已经定好：到达、必去的地方按顺序走、回国。每天的时间、交通和花费都写好了。`),
+    `${crumb(L, "../")}
+<h1>${X(L, `Seoul in ${n} days`, `ソウル${n}日間`, `首尔${n}日游`)}</h1>
+<p class="lead">${X(L, "Do these days in this order. Nothing to choose.", "この順番で回ってください。選ぶことはありません。", "按这个顺序走，什么都不用选。")}</p>
+<ol class="days">${items}</ol>
+<p class="box"><b>${tt(L, "s3.recommended")}</b> ${n7} <a href="../seoul-itinerary/">${X(L, "7-day plan →", "7日間プラン →", "7天行程 →")}</a></p>
+<a class="btn wide" href="${up(path)}#/${L}/first/${n}">${X(L, `Open the ${n}-day plan in the app →`, `アプリで${n}日間プランを開く →`, `在应用中打开${n}天行程 →`)}</a>
+<p class="fine">${X(L, `Fares checked ${CHECKED}.`, `運賃確認日 ${CHECKED}。`, `票价核对日期 ${CHECKED}。`)}</p>`);
+}
+
+/** 첫 방문 숙소: 명동 3곳. 「왜 명동인가」는 앱과 같은 문구 */
+function stayPage(L: PL): Page {
+  const key = "where-to-stay-seoul-first-time/";
+  const cards = STAYS.map(x => {
+    const { href, sponsored } = stayHref(x, L);
+    return `<div class="offer"><p class="offer-label">${tx(L, x.tier)}</p><b>${esc(x.name)}</b><span>${tx(L, x.why)}</span><span>${tx(L, x.price)}</span><a class="btn" href="${esc(href)}" target="_blank" rel="${sponsored ? "sponsored noopener" : "noopener"}">${esc(t(L, "stay.cta", { partner: HOTEL.partner }))} →</a>${sponsored ? `<small>${tt(L, "aff.disclosure")}</small>` : ""}</div>`;
+  }).join("");
+  const area = L === "en" ? "Myeongdong" : DICT[L]?.["Myeongdong"] ?? "Myeongdong";
+  return page(L, key,
+    X(L, "Where to stay in Seoul on your first trip: Myeongdong, and these three hotels", "はじめてのソウル、どこに泊まる？明洞、この3つのホテルから", "第一次去首尔住哪里？明洞，从这三家酒店里选"),
+    X(L, "First time in Seoul? Stay in Myeongdong. Two subway lines, the airport bus, Seoul Station one stop away. Our pick, a value option and a splurge.", "はじめてのソウルなら明洞に。地下鉄2路線、空港バス、ソウル駅まで1駅。おすすめ・お手頃・ちょっと贅沢の3つ。", "第一次去首尔就住明洞。两条地铁线、机场巴士，到首尔站只有一站。推荐、实惠、奢侈各一家。"),
+    `${crumb(L, "../")}
+<h1>${esc(t(L, "stay.title", { area }))}</h1>
+<p class="lead">${tt(L, "stay.why")}</p>
+${cards}
+<p class="fine">${esc(t(L, "stay.note", { date: STAY_CHECKED }))}</p>
+<h2>${tt(L, "s5.next")}</h2><ul class="links"><li><a href="../airport/myeongdong/">${X(L, "Incheon Airport to Myeongdong", "仁川空港から明洞へ", "仁川机场到明洞")}</a></li><li><a href="../seoul-itinerary/">${X(L, "7-day Seoul itinerary", "ソウル7日間プラン", "首尔7日游")}</a></li></ul>`);
+}
+
 export function seoPages(): Page[] {
-  return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), ...DAYS.map(d => dayPage(L, d)), departPage(L)]);
+  return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), shortTripPage(L, 5), shortTripPage(L, 3), stayPage(L), ...DAYS.map(d => dayPage(L, d)), departPage(L)]);
 }
 
 const CSS = `:root{--bg:#0e1320;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);--ink:#f3efe7;--soft:rgba(243,239,231,.66);--accent:#8fb7ff;--red:#cd2e3a}
