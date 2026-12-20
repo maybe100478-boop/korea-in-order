@@ -4,7 +4,7 @@ import { DEPART_TABLE } from "./data/facts";
 import { dayFor, MAX_TRIP, MIN_TRIP, planIds } from "./data/course";
 import { VOICES } from "./data/voices";
 import { AREAS, areaById, naverUrl } from "./data/areas";
-import { codeOf, dowNames, enabledLangs, INTRO_IMAGE, pick, t, type Key, type Lang } from "./i18n";
+import { codeOf, dowNames, enabledLangs, INTRO_IMAGE, pick, pickList, t, type Key, type Lang } from "./i18n";
 import { hotelHref, HOTEL, offer } from "./data/affiliates";
 import { creditOf, spotImg, spotsFor, type Spot } from "./data/spots";
 import { STAY_AREA, STAY_CHECKED, STAY_PARTNER, STAYS, stayHref } from "./data/stay";
@@ -340,7 +340,7 @@ function dayPage(lang: Lang, days: number, n: number): HTMLElement {
     h("summary", {}, t(lang, "ui.more")),
     h("p", { class: "label" }, t(lang, "s5.cost")), h("p", {}, pick(lang, day.cost)),
     h("p", { class: "label" }, t(lang, "s5.tips")),
-    h("ul", {}, ...(lang === "ko" ? day.tips.ko : day.tips.en).map(x => h("li", {}, x))));
+    h("ul", {}, ...pickList(lang, day.tips).map(x => h("li", {}, x))));
   // 마지막 날: 비행기 시간 → 숙소 출발 시간
   let table: HTMLElement | null = null;
   if (day.departTable) {
@@ -389,7 +389,7 @@ function mustSee(lang: Lang, spots: Spot[]): HTMLElement | null {
 
 /** 「이 코스는 여기서 자세요」 — 명동 3곳 (추천 · 알뜰 · 큰맘) */
 function stayBox(lang: Lang): HTMLElement {
-  const L2 = lang === "ko" ? "ko" : "en";
+  const L2 = lang === "ko" ? "ko" : lang === "ja" ? "ja" : "en";
   const anySponsored = STAYS.some(x => stayHref(x, L2).sponsored);
   const cards = STAYS.map(x => {
     const { href, sponsored } = stayHref(x, L2);
@@ -482,7 +482,7 @@ function airport(lang: Lang, areaId?: string): HTMLElement {
 
 /** 숙소 제휴 카드: 고른 지역 근처 숙소 검색 (cid 가 있을 때만) */
 function hotelCard(lang: Lang, area: { name: { ko: string; en: string } }): HTMLElement | null {
-  const href = hotelHref(area.name.en, lang === "ko" ? "ko" : "en");
+  const href = hotelHref(area.name.en, lang === "ko" ? "ko" : lang === "ja" ? "ja" : "en");
   if (!href) return null;
   return h("aside", { class: "offer" },
     h("p", { class: "offer-label" }, t(lang, "aff.label")),

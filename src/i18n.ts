@@ -1,5 +1,7 @@
 // 화면 문구. 키 이름은 기획 문구표(4개언어-문구 · 나머지화면)와 1:1.
 // 영어 = 화면용 기본, 한국어 = 검수용 원문(사이트 주인이 읽고 확인). 나머지 3개 언어는 나중에.
+import { ja } from "./i18n-ja";
+import { JA } from "./data/ja-content";
 export type Lang = "en" | "ko" | "es" | "zh" | "ja";
 
 /** 첫 화면 버튼 순서. enabled 가 false 면 숨긴다. 한국어는 검수용 — 숨기려면 enabled 만 false 로 */
@@ -7,7 +9,7 @@ export const LANGS: { id: Lang; label: string; code: string; enabled: boolean }[
   { id: "en", label: "English", code: "EN", enabled: true },
   { id: "es", label: "Español", code: "ES", enabled: false },
   { id: "zh", label: "中文", code: "ZH", enabled: false },
-  { id: "ja", label: "日本語", code: "JA", enabled: false },
+  { id: "ja", label: "日本語", code: "JA", enabled: true },
   { id: "ko", label: "한국어", code: "KO", enabled: true }
 ];
 
@@ -506,7 +508,7 @@ const ko: Record<Key, string> = {
   "dow": "일,월,화,수,목,금,토"
 };
 
-const TABLE: Record<Lang, Partial<Record<Key, string>>> = { en, ko, es: {}, zh: {}, ja: {} };
+const TABLE: Record<Lang, Partial<Record<Key, string>>> = { en, ko, es: {}, zh: {}, ja: { ...ja, "s1.fares_note": `運賃確認日：${FARES_CHECKED}` } };
 
 /** 문구 꺼내기. 그 언어에 없으면 영어. vars 로 {n} 같은 자리를 채운다 */
 export function t(lang: Lang, key: Key, vars?: Record<string, string | number>) {
@@ -516,5 +518,7 @@ export function t(lang: Lang, key: Key, vars?: Record<string, string | number>) 
 export const codeOf = (lang: Lang) => LANGS.find(l => l.id === lang)!.code;
 export const dowNames = (lang: Lang) => t(lang, "dow").split(",");
 
-/** 코스 데이터의 {ko, en} 고르기 (그 밖의 언어는 영어) */
-export const pick = (lang: Lang, tx: { ko: string; en: string }) => (lang === "ko" ? tx.ko : tx.en);
+/** 코스 데이터의 {ko, en, ja?} 고르기 (그 언어가 없으면 영어) */
+export const pick = (lang: Lang, tx: { ko: string; en: string; ja?: string }) => (lang === "ko" ? tx.ko : lang === "ja" ? tx.ja ?? JA[tx.en] ?? tx.en : tx.en);
+/** 문장 목록(팁 등)도 같은 방식으로 */
+export const pickList = (lang: Lang, l: { ko: string[]; en: string[] }) => (lang === "ko" ? l.ko : lang === "ja" ? l.en.map(x => JA[x] ?? x) : l.en);

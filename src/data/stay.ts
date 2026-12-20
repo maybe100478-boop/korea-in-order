@@ -22,10 +22,10 @@ export const STAYS: Stay[] = [
 ];
 
 /** 예약 버튼 주소: 제휴가 켜지면 제휴(CJ→아고다), 아니면 아고다 일반 검색 */
-export function stayHref(s: Stay, lang: "ko" | "en"): { href: string; sponsored: boolean } {
+export function stayHref(s: Stay, lang: "ko" | "en" | "ja"): { href: string; sponsored: boolean } {
   const aff = hotelHref(s.name, lang);
   if (aff) return { href: aff, sponsored: true };
-  const q = new URLSearchParams({ textToSearch: s.name, locale: lang === "ko" ? "ko-kr" : "en-us" });
+  const q = new URLSearchParams({ textToSearch: s.name, locale: lang === "ko" ? "ko-kr" : lang === "ja" ? "ja-jp" : "en-us" });
   return { href: `https://www.agoda.com/search?${q}`, sponsored: false };
 }
 export const STAY_PARTNER = HOTEL.partner;

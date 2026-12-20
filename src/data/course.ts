@@ -2,7 +2,7 @@
 // 한국어는 검수·한국어판용, 영어는 화면용. 요금·시각은 facts.ts 에서 가져온다.
 import { AREX, BUS, NIGHT_BUS, PALACE, SUBWAY_FARE, UNVERIFIED, usd, won } from "./facts";
 
-export type Tx = { ko: string; en: string };
+export type Tx = { ko: string; en: string; ja?: string };
 export type Block = { t: string; title: Tx; detail?: Tx };
 export type Day = {
   id: number;
