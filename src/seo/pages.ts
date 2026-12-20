@@ -189,6 +189,7 @@ function guidePage(L: PL): Page {
     `<h1>${X(L, "Seoul guides", "ソウル旅行ガイド", "首尔旅行指南")}</h1>
 <p class="lead">${X(L, "For a first trip to Korea. Everything in the order you will need it.", "はじめての韓国旅行のために。必要になる順番に並べました。", "为第一次去韩国的你准备。按需要的顺序排好了。")}</p>
 <h2>${X(L, "Incheon Airport to your hotel", "仁川空港からホテルへ", "从仁川机场到酒店")}</h2><ul class="links">${areas}</ul>
+<h2>${X(L, "Quick answers", "よくある質問", "常见问题")}</h2><ul class="links"><li><a href="../first-time-korea-faq/">${X(L, "First time in Korea: 10 questions, straight answers", "はじめての韓国：よくある質問10", "第一次去韩国：10个问题")}</a></li></ul>
 <h2>${X(L, "Before you fly", "出発前に", "出发前")}</h2><ul class="links"><li><a href="../before-you-fly-korea/">${X(L, "e-Arrival Card, K-ETA, eSIM, apps", "e-Arrival Card・K-ETA・eSIM・アプリ", "e-Arrival Card、K-ETA、eSIM、应用")}</a></li></ul>
 <h2>${X(L, "Your first day", "到着した日", "到达那天")}</h2><ul class="links"><li><a href="../first-day-in-korea/">${X(L, "First day in Korea: money, T-money, eSIM, help", "韓国旅行の初日：お金・T-money・eSIM・困ったとき", "韩国旅行第一天：钱、T-money、eSIM、求助")}</a></li></ul>
 <h2>${X(L, "What to do each day", "毎日の予定", "每天的行程")}</h2><ul class="links"><li><a href="../seoul-itinerary/">${X(L, "7-day Seoul itinerary for first-timers", "はじめてのソウル7日間プラン", "首次首尔7日游")}</a></li></ul>
@@ -196,8 +197,45 @@ function guidePage(L: PL): Page {
 <a class="btn wide" href="${up(pre(L) + key)}#/${L}">${X(L, "Open Korea in Order →", "Korea in Orderを開く →", "打开Korea in Order →")}</a>`);
 }
 
+/** 처음 한국 FAQ — 답은 사이트에 이미 있는 사실(i18n 문구·코스 데이터)로만. FAQPage 구조화 데이터로 구글에 질문·답 펼침 */
+type QA = { q: [string, string, string]; a: string; link?: [string, string, string, string] };
+function faqItems(L: PL): QA[] {
+  const T = (k: Key) => t(L, k);
+  const C = (en: string) => DICT[L]?.[en] ?? en;
+  return [
+    { q: ["How many days should a first trip to Korea be?", "はじめての韓国旅行は何日がいい？", "第一次去韩国玩几天合适？"], a: `${X(L, "7 days.", "7日です。", "7天。")} ${T("s2.first.why")}`, link: ["seoul-itinerary/", "7-day Seoul itinerary", "ソウル7日間プラン", "首尔7日游"] },
+    { q: ["Where should I stay in Seoul on my first trip?", "はじめてのソウル、どこに泊まる？", "第一次去首尔住哪里？"], a: `${X(L, "Myeongdong.", "明洞です。", "明洞。")} ${T("stay.why")}`, link: ["airport/myeongdong/", "Incheon Airport to Myeongdong", "仁川空港から明洞へ", "仁川机场到明洞"] },
+    { q: ["How do I get from Incheon Airport to Myeongdong?", "仁川空港から明洞への行き方は？", "从仁川机场怎么去明洞？"], a: `${C("Take the AREX express to Seoul Station")}. ${C("Change to Line 4. Two stops to Myeongdong")}. ${C("Express ₩13,000 + subway ₩1,550 = about ₩14,550 ($11). The card and top-up stay on your card.")}`, link: ["airport/myeongdong/", "All the ways, step by step", "すべての行き方を順番に", "所有走法，按步骤"] },
+    { q: ["Does Google Maps work in Korea?", "韓国でGoogleマップは使える？", "在韩国能用谷歌地图吗？"], a: T("s7.app_naver") },
+    { q: ["Do I need cash in Korea?", "韓国で現金は必要？", "在韩国需要现金吗？"], a: `${T("s7.money_1")} ${T("s7.money_2")}` },
+    { q: ["Do I need an e-Arrival Card?", "e-Arrival Cardは必要？", "需要电子入境卡吗？"], a: T("s7.before_arrival"), link: ["before-you-fly-korea/", "Before you fly", "出発前に", "出发前"] },
+    { q: ["Where do I buy a T-money card?", "T-moneyカードはどこで買う？", "T-money卡在哪买？"], a: `${T("s7.card_1")} ${T("s7.card_2")}`, link: ["first-day-in-korea/", "First day in Korea", "韓国旅行の初日", "韩国旅行第一天"] },
+    { q: ["Can I pay by card in Korean taxis?", "韓国のタクシーはカードで払える？", "韩国出租车能刷卡吗？"], a: `${T("s7.taxi_2")} ${T("s7.taxi_1")}` },
+    { q: ["Is Gyeongbokgung Palace open on Tuesday?", "景福宮は火曜日も開いている？", "景福宫星期二开吗？"], a: `${C("₩3,000 · last entry 16:00 in winter · closed Tuesdays.")} ${C("Tuesday? The palace is closed. We move Day 2 to Deoksugung for you.")}` },
+    { q: ["When should I leave Seoul for Incheon Airport?", "ソウルから仁川空港へは何時に出る？", "从首尔几点去仁川机场？"], a: C("Arrive three hours before an international flight"), link: ["seoul-to-incheon-airport/", "Find your flight time", "フライト時間で探す", "按航班时间查"] }
+  ];
+}
+const FAQ_LD = new Map<string, object>();
+function faqPage(L: PL): Page {
+  const key = "first-time-korea-faq/";
+  const items = faqItems(L);
+  const Q = (q: QA["q"]) => (L === "ja" ? q[1] : L === "zh" ? q[2] : q[0]);
+  FAQ_LD.set(pre(L) + key, { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: HL[L], mainEntity: items.map(x => ({ "@type": "Question", name: Q(x.q), acceptedAnswer: { "@type": "Answer", text: x.a } })) });
+  const body = items.map(x => `<h2>${esc(Q(x.q))}</h2><p>${esc(x.a)}</p>${x.link ? `<p><a href="../${x.link[0]}">${esc(L === "ja" ? x.link[2] : L === "zh" ? x.link[3] : x.link[1])} →</a></p>` : ""}`).join("\n");
+  return page(L, key,
+    X(L, "First time in Korea: 10 questions, straight answers", "はじめての韓国：よくある質問10、はっきり答えます", "第一次去韩国：10个问题，直接回答"),
+    X(L, "How many days, where to stay, airport to hotel, Google Maps, cash, e-Arrival Card, T-money, taxis, palace closing days and when to leave for the airport. Straight answers for a first trip to Korea.",
+      "何日いるか、どこに泊まるか、空港からホテル、Googleマップ、現金、e-Arrival Card、T-money、タクシー、宮殿の休み、空港へ出る時間。はじめての韓国旅行の質問にはっきり答えます。",
+      "玩几天、住哪里、机场到酒店、谷歌地图、现金、电子入境卡、T-money、出租车、宫殿休息日、几点去机场。第一次去韩国的问题，直接回答。"),
+    `${crumb(L, "../")}
+<h1>${X(L, "First time in Korea: straight answers", "はじめての韓国：はっきり答えます", "第一次去韩国：直接回答")}</h1>
+<p class="lead">${X(L, "No \"it depends\". One answer each. The full plan is in the app.", "「場合による」はなし。答えはひとつ。全部のプランはアプリに。", "不说「看情况」，每个问题一个答案。完整行程在应用里。")}</p>
+${body}
+<a class="btn wide" href="${up(pre(L) + key)}#/${L}">${X(L, "Show me the 7-day plan →", "7日間のプランを見る →", "查看7天行程 →")}</a>`);
+}
+
 export function seoPages(): Page[] {
-  return PAGE_LANGS.flatMap(L => [guidePage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), ...DAYS.map(d => dayPage(L, d)), departPage(L)]);
+  return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), ...DAYS.map(d => dayPage(L, d)), departPage(L)]);
 }
 
 const CSS = `:root{--bg:#0e1320;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);--ink:#f3efe7;--soft:rgba(243,239,231,.66);--accent:#8fb7ff;--red:#cd2e3a}
@@ -232,7 +270,7 @@ export function renderPage(p: Page): string {
 <link rel="canonical" href="${url}">${alt}
 <meta property="og:type" content="article"><meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.description)}"><meta property="og:url" content="${url}">
 <meta name="theme-color" content="#0e1320"><link rel="icon" href="${root}icon.svg" type="image/svg+xml">
-<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>${FAQ_LD.has(p.path) ? `<script type="application/ld+json">${JSON.stringify(FAQ_LD.get(p.path)).replace(/</g, "\\u003c")}</script>` : ""}
 <style>${CSS}</style>
 </head><body><main>
 <div class="topbar"><a class="top" href="${root}#/${p.lang}"><img src="${root}icon.svg" alt="">Korea in Order</a>${other}</div>

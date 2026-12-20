@@ -6,7 +6,7 @@ import { DAYS } from "../src/data/course";
 describe("구글 검색용 정적 페이지", () => {
   const pages = seoPages();
   it("안내 1 + 출발 전 1 + 첫날 1 + 공항→지역 10 + 일정 1 + 날짜별 7 + 공항 가는 시간 1", () => {
-    expect(pages.length).toBe(3 * (1 + 1 + 1 + AREAS.length + 1 + DAYS.length + 1)); // 영어 + 일본어 + 중국어
+    expect(pages.length).toBe(3 * (1 + 1 + 1 + 1 + AREAS.length + 1 + DAYS.length + 1)); // 영어 + 일본어 + 중국어
     expect(new Set(pages.map(p => p.path)).size).toBe(pages.length);
   });
   it("모든 페이지에 제목·설명·canonical·h1, 설명은 160자 안팎", () => {
