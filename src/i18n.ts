@@ -57,6 +57,9 @@ const en = {
   "s2.continue_trip": "Continue your trip",
 
   "tab.first": "First visit",
+  "tab.course": "Course",
+  "tab.airport": "Airport",
+  "tab.start": "Essentials",
   "tab.return": "Been here",
   "tab.home_a11y": "Back to both",
   "tab.lang_a11y": "Change language",
@@ -260,6 +263,9 @@ const ko: Record<Key, string> = {
   "s2.continue_trip": "여행 이어 가기",
 
   "tab.first": "첫 방문",
+  "tab.course": "코스",
+  "tab.airport": "공항",
+  "tab.start": "첫걸음",
   "tab.return": "재방문",
   "tab.home_a11y": "양쪽 다 보기",
   "tab.lang_a11y": "언어 바꾸기",
