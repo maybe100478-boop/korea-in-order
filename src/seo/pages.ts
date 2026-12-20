@@ -268,7 +268,7 @@ export function renderPage(p: Page): string {
 <title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.description)}">
 <link rel="canonical" href="${url}">${alt}
-<meta property="og:type" content="article"><meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.description)}"><meta property="og:url" content="${url}">
+<meta property="og:type" content="article"><meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.description)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}og.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0e1320"><link rel="icon" href="${root}icon.svg" type="image/svg+xml">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>${FAQ_LD.has(p.path) ? `<script type="application/ld+json">${JSON.stringify(FAQ_LD.get(p.path)).replace(/</g, "\\u003c")}</script>` : ""}
 <style>${CSS}</style>
