@@ -423,6 +423,7 @@ function start(lang: Lang): HTMLElement {
     h("div", { class: "page-top" }, crumb(lang, t(lang, "page.start")), h("h1", {}, t(lang, "s7.title")), h("p", { class: "body" }, t(lang, "s7.sub"))),
     // 출발 전에 (2026-: 전자입국신고서 의무) · 미리 깔 앱 — 다른 여행 앱들이 꼭 말하는 것
     h("section", { class: "fs-block" }, h("h2", {}, t(lang, "s7.before_title")),
+      h("p", { class: "box next small" }, "📶 " + t(lang, "s7.offline")),
       h("p", {}, t(lang, "s7.before_arrival")),
       h("a", { class: "sub", href: "https://www.e-arrivalcard.go.kr", target: "_blank", rel: "noopener" }, t(lang, "s7.before_arrival_link")),
       h("p", {}, t(lang, "s7.before_keta")),
@@ -480,3 +481,8 @@ function render() {
 
 window.addEventListener("hashchange", render);
 render();
+
+// 오프라인 저장 (빌드한 사이트에서만; 개발 서버에서는 안 씀)
+if ("serviceWorker" in navigator && import.meta.env.PROD) {
+  window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").catch(() => {}); });
+}
