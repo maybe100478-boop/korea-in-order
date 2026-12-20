@@ -354,3 +354,8 @@ body.dark-body { background: #0e1320; background-image: none; }
 .offer-note { font-size: 14px; color: var(--ink-soft); }
 .offer-btn { align-self: flex-start; margin-top: 6px; padding: 8px 14px; border-radius: 999px; background: var(--red); color: #fff; font-weight: 700; font-size: 14px; }
 .offer-fine { font-size: 11px; color: var(--ink-soft); opacity: .8; }
+
+/* 2026-12-20 첫 방문 집중: 재방문은 맨 아래 작은 링크 한 줄 */
+.return-link { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 18px; padding: 14px var(--gutter) 24px; opacity: 0.8; }
+.return-link .sub { font-size: 14px; font-weight: 500; }
+.s2.dark .return-link .sub { color: var(--d-soft); }

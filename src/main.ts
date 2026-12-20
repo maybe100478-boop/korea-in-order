@@ -154,25 +154,25 @@ function split(lang: Lang): HTMLElement {
   const see = link(toHash({ screen: "course", lang, days: pickedDays }), "cta", L("s2.first.see"), h("span", { "aria-hidden": "true" }, "→"));
   const picker = dayPicker(lang, n => see.setAttribute("href", toHash({ screen: "course", lang, days: n })));
 
-  const first = h("section", { class: back ? "panel dim" : "panel lead", "aria-labelledby": "p-first" },
+  // 2026-12-20: 첫 방문자 전용으로 집중 (수익 전환이 가장 높은 쪽). 첫 방문 패널이 늘 주인공.
+  const first = h("section", { class: "panel lead", "aria-labelledby": "p-first" },
     h("div", { class: "grow" }),
     h("h2", { id: "p-first" }, L("s2.first.title")),
     picker,
-    see);
+    see,
+    h("nav", { class: "more more-row" },
+      link(toHash({ screen: "airport", lang }), "sub", L("s2.first.airport")),
+      link(toHash({ screen: "start", lang }), "sub", L("s2.first.steps_short"))));
   // 위 패널에서 공용 화면으로 가면 「First visit ›」 로 표시
   first.addEventListener("click", () => mem.setSide("first"), { capture: true });
 
-  const ret = h("section", { class: back ? "panel lead" : "panel dim", "aria-labelledby": "p-return" },
-    h("div", { class: "grow" }),
-    h("h2", { id: "p-return" }, L("s2.return.title")),
-    link(toHash({ screen: "route", lang }), "cta", L("s2.return.cta"), h("span", { "aria-hidden": "true" }, "→")),
-    // 「더 깊이」는 여기서만 들어가니 링크는 남기고, 설명 글자만 뺀다 (한 줄에 둘)
-    h("nav", { class: "more more-row" },
-      link(toHash({ screen: "saved", lang }), "sub", L("s2.return.saved")),
-      link(toHash({ screen: "deeper", lang }), "sub", L("s2.return.deeper_short"))));
+  // 재방문자 기능은 지우지 않고 맨 아래 작은 링크로만 (이미 만든 「내 동선 짜기」 · 저장한 일정)
+  const ret = h("nav", { class: "return-link" },
+    link(toHash({ screen: "route", lang }), "sub", `${L("s2.return.title")} · ${L("s2.return.cta")} →`),
+    mem.trips().length ? link(toHash({ screen: "saved", lang }), "sub", L("s2.return.saved")) : null);
 
-  const welcome = back ? h("div", { class: "welcome" }, h("span", {}, L("s2.welcome_back")),
-    mem.trips().length ? link(toHash({ screen: "saved", lang }), "sub", `${L("s2.continue_trip")} →`) : null) : null;
+  const welcome = back && mem.trips().length ? h("div", { class: "welcome" }, h("span", {}, L("s2.welcome_back")),
+    link(toHash({ screen: "saved", lang }), "sub", `${L("s2.continue_trip")} →`)) : null;
 
   // 뒤에 연하게: 광화문 사진 + 태극 무늬 (꾸밈이라 화면 읽기에서는 숨김)
   const bg = h("div", { class: "s2-bg", "aria-hidden": "true" }, h("img", { src: INTRO_IMAGE.src, alt: "" }));
@@ -182,7 +182,6 @@ function split(lang: Lang): HTMLElement {
     h("header", { class: "bar" }, langChip(lang), h("span", { class: "grow" }), h("span", { class: "home here", "aria-current": "page" }, "⌂")),
     welcome,
     first,
-    h("div", { class: "divider", "aria-hidden": "true" }, h("span", { class: "pill" }, L("s2.pill"))),
     ret);
 }
 
@@ -324,8 +323,17 @@ function dayPage(lang: Lang, days: number, n: number): HTMLElement {
       table ? h("div", {}, h("p", { class: "label" }, t(lang, "s5.depart_title")), table) : null,
       day.rain ? h("p", { class: "rain" }, "☂ " + t(lang, "s5.rain", { alt: pick(lang, day.rain) })) : null,
       voicesBox(lang, day.id),
+      ...dayOffers(lang, day.id),
       more),
     nav);
+}
+
+/** 그날 실제로 필요한 것만 제휴 카드로 (링크가 없으면 안 보인다).
+ *  1일차: 도착 — eSIM · 공항철도 표 · 교통카드 · 명동 숙소 (코스가 명동 숙소 기준). 2일차: 궁궐(한복 투어). */
+function dayOffers(lang: Lang, dayId: number): (HTMLElement | null)[] {
+  if (dayId === 1) return [offerCard(lang, "esim"), offerCard(lang, "arex"), offerCard(lang, "card"), hotelCard(lang, AREAS[0])];
+  if (dayId === 2) return [offerCard(lang, "tour")];
+  return [];
 }
 
 /** 「여행자들은 이렇게 말해요」: 그 언어 커뮤니티 후기에서 뽑은 말 (없으면 안 보인다) */
