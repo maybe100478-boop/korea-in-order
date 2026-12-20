@@ -6,7 +6,7 @@ import { DAYS } from "../src/data/course";
 describe("구글 검색용 정적 페이지", () => {
   const pages = seoPages();
   it("안내 1 + 출발 전 1 + 첫날 1 + 공항→지역 10 + 일정 1 + 날짜별 7 + 공항 가는 시간 1", () => {
-    expect(pages.length).toBe(1 + 1 + 1 + AREAS.length + 1 + DAYS.length + 1);
+    expect(pages.length).toBe(2 * (1 + 1 + 1 + AREAS.length + 1 + DAYS.length + 1)); // 영어 + 일본어
     expect(new Set(pages.map(p => p.path)).size).toBe(pages.length);
   });
   it("모든 페이지에 제목·설명·canonical·h1, 설명은 160자 안팎", () => {
@@ -23,6 +23,13 @@ describe("구글 검색용 정적 페이지", () => {
     const h = renderPage(pages.find(p => p.path === "airport/hongdae/")!);
     expect(h).toContain("Incheon Airport to Hongdae");
     expect(h).toContain('href="../../#/en/airport/hongdae"');
+  });
+  it("일본어 페이지: ja/ 아래, lang=ja, 영어와 hreflang 으로 짝", () => {
+    const h = renderPage(pages.find(p => p.path === "ja/airport/hongdae/")!);
+    expect(h).toContain('<html lang="ja">');
+    expect(h).toContain("仁川空港 → 弘大・合井");
+    expect(h).toContain(`hreflang="en" href="${SITE}airport/hongdae/"`);
+    expect(h).toContain('href="../../../#/ja/airport/hongdae"');
   });
   it("사이트맵에 모든 페이지", () => {
     const s = sitemap(pages);
