@@ -7,10 +7,12 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "gen:tw": "node tools/gen-zhtw.mjs"
   },
   "devDependencies": {
     "@types/node": "24.19.2",
+    "opencc-js": "^1.4.2",
     "typescript": "7.0.2",
     "vite": "8.3.8",
     "vitest": "5.1.0"

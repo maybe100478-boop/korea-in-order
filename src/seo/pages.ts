@@ -11,20 +11,24 @@ import { hotelHref, HOTEL, offer } from "../data/affiliates";
 import { creditOf, spotImg, spotsFor } from "../data/spots";
 import { JA } from "../data/ja-content";
 import { ZH } from "../data/zh-content";
+import { TW } from "../data/tw-content";
+import OpenCC from "opencc-js";
+/** 번체(대만식): 페이지 제목·안내 문구는 간체를 빌드할 때 바꾼다 */
+const toTW = OpenCC.Converter({ from: "cn", to: "twp" });
 
 export const SITE = "https://maybe100478-boop.github.io/korea-in-order/";
-export type PL = "en" | "ja" | "zh";
-export const PAGE_LANGS: PL[] = ["en", "ja", "zh"];
-const DICT: Partial<Record<PL, Record<string, string>>> = { ja: JA, zh: ZH };
+export type PL = "en" | "ja" | "zh" | "tw";
+export const PAGE_LANGS: PL[] = ["en", "ja", "zh", "tw"];
+const DICT: Partial<Record<PL, Record<string, string>>> = { ja: JA, zh: ZH, tw: TW };
 /** hreflang 표기 */
-const HL: Record<PL, string> = { en: "en", ja: "ja", zh: "zh-Hans" };
+const HL: Record<PL, string> = { en: "en", ja: "ja", zh: "zh-Hans", tw: "zh-Hant" };
 /** key = 언어 앞머리를 뺀 주소 (영어·일본어 짝을 찾는 데 씀) */
 export type Page = { path: string; key: string; lang: PL; title: string; description: string; body: string };
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const tx = (L: PL, o: { en: string }) => esc(DICT[L]?.[o.en] ?? o.en);
 const list = (L: PL, a: string[]) => a.map(x => esc(DICT[L]?.[x] ?? x));
-const X = (L: PL, en: string, ja: string, zh: string) => (L === "ja" ? ja : L === "zh" ? zh : en);
+const X = (L: PL, en: string, ja: string, zh: string) => (L === "ja" ? ja : L === "zh" ? zh : L === "tw" ? toTW(zh) : en);
 const short = (L: PL, a: Area) => (L === "en" ? esc(a.name.en.split("/")[0].trim()) : esc(DICT[L]?.[a.name.en] ?? a.name.en));
 const tt = (L: PL, k: Key) => esc(t(L, k));
 const ROW: Record<string, Key> = { fastest: "s6.fastest", cheapest: "s6.cheapest", door: "s6.door", taxi: "s6.taxi", late: "s6.late", note: "s6.note" };
@@ -219,9 +223,9 @@ const FAQ_LD = new Map<string, object>();
 function faqPage(L: PL): Page {
   const key = "first-time-korea-faq/";
   const items = faqItems(L);
-  const Q = (q: QA["q"]) => (L === "ja" ? q[1] : L === "zh" ? q[2] : q[0]);
+  const Q = (q: QA["q"]) => (L === "ja" ? q[1] : L === "zh" ? q[2] : L === "tw" ? toTW(q[2]) : q[0]);
   FAQ_LD.set(pre(L) + key, { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: HL[L], mainEntity: items.map(x => ({ "@type": "Question", name: Q(x.q), acceptedAnswer: { "@type": "Answer", text: x.a } })) });
-  const body = items.map(x => `<h2>${esc(Q(x.q))}</h2><p>${esc(x.a)}</p>${x.link ? `<p><a href="../${x.link[0]}">${esc(L === "ja" ? x.link[2] : L === "zh" ? x.link[3] : x.link[1])} →</a></p>` : ""}`).join("\n");
+  const body = items.map(x => `<h2>${esc(Q(x.q))}</h2><p>${esc(x.a)}</p>${x.link ? `<p><a href="../${x.link[0]}">${esc(L === "ja" ? x.link[2] : L === "zh" ? x.link[3] : L === "tw" ? toTW(x.link[3]) : x.link[1])} →</a></p>` : ""}`).join("\n");
   return page(L, key,
     X(L, "First time in Korea: 10 questions, straight answers", "はじめての韓国：よくある質問10、はっきり答えます", "第一次去韩国：10个问题，直接回答"),
     X(L, "How many days, where to stay, airport to hotel, Google Maps, cash, e-Arrival Card, T-money, taxis, palace closing days and when to leave for the airport. Straight answers for a first trip to Korea.",
@@ -259,7 +263,7 @@ export function renderPage(p: Page): string {
   const root = up(p.path);
   const url = SITE + p.path;
   const alt = PAGE_LANGS.map(L => `<link rel="alternate" hreflang="${HL[L]}" href="${SITE}${pre(L)}${p.key}">`).join("") + `<link rel="alternate" hreflang="x-default" href="${SITE}${p.key}">`;
-  const NAMES: Record<PL, string> = { en: "English", ja: "日本語", zh: "中文" };
+  const NAMES: Record<PL, string> = { en: "English", ja: "日本語", zh: "简体中文", tw: "繁體中文" };
   const other = `<span class="lang">${PAGE_LANGS.filter(L => L !== p.lang).map(L => `<a href="${root}${pre(L)}${p.key}">${NAMES[L]}</a>`).join(" · ")}</span>`;
   const ld = { "@context": "https://schema.org", "@type": "Article", headline: p.title.replace(BRAND, ""), description: p.description, dateModified: CHECKED, inLanguage: p.lang, mainEntityOfPage: url, publisher: { "@type": "Organization", name: "Korea in Order" } };
   return `<!doctype html>

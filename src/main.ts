@@ -4,7 +4,7 @@ import { DEPART_TABLE } from "./data/facts";
 import { dayFor, MAX_TRIP, MIN_TRIP, planIds } from "./data/course";
 import { VOICES } from "./data/voices";
 import { AREAS, areaById, naverUrl } from "./data/areas";
-import { codeOf, dowNames, enabledLangs, INTRO_IMAGE, pick, pickList, t, type Key, type Lang } from "./i18n";
+import { codeOf, dowNames, enabledLangs, htmlLang, INTRO_IMAGE, pick, pickList, t, type Key, type Lang } from "./i18n";
 import { hotelHref, HOTEL, offer } from "./data/affiliates";
 import { creditOf, spotImg, spotsFor, type Spot } from "./data/spots";
 import { STAY_AREA, STAY_CHECKED, STAY_PARTNER, STAYS, stayHref } from "./data/stay";
@@ -389,7 +389,7 @@ function mustSee(lang: Lang, spots: Spot[]): HTMLElement | null {
 
 /** 「이 코스는 여기서 자세요」 — 명동 3곳 (추천 · 알뜰 · 큰맘) */
 function stayBox(lang: Lang): HTMLElement {
-  const L2 = lang === "ko" || lang === "ja" || lang === "zh" ? lang : "en";
+  const L2 = lang === "ko" || lang === "ja" || lang === "zh" || lang === "tw" ? lang : "en";
   const anySponsored = STAYS.some(x => stayHref(x, L2).sponsored);
   const cards = STAYS.map(x => {
     const { href, sponsored } = stayHref(x, L2);
@@ -483,7 +483,7 @@ function airport(lang: Lang, areaId?: string): HTMLElement {
 
 /** 숙소 제휴 카드: 고른 지역 근처 숙소 검색 (cid 가 있을 때만) */
 function hotelCard(lang: Lang, area: { name: { ko: string; en: string } }): HTMLElement | null {
-  const href = hotelHref(area.name.en, lang === "ko" || lang === "ja" || lang === "zh" ? lang : "en");
+  const href = hotelHref(area.name.en, lang === "ko" || lang === "ja" || lang === "zh" || lang === "tw" ? lang : "en");
   if (!href) return null;
   return h("aside", { class: "offer" },
     h("p", { class: "offer-label" }, t(lang, "aff.label")),
@@ -557,7 +557,7 @@ function render() {
     return;
   }
   const lang = r.lang;
-  document.documentElement.lang = lang;
+  document.documentElement.lang = htmlLang(lang);
   // 재방문 화면(내 동선 짜기 · 일정 · 저장 · 더 깊이)은 뺐다 → 옛 주소로 오면 첫 방문 코스로
   if (r.screen === "route" || r.screen === "plan" || r.screen === "saved" || r.screen === "deeper") { location.replace(toHash({ screen: "length", lang })); return; }
   const side = sideOf(r.screen);

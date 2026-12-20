@@ -63,9 +63,9 @@ export const offer = (id: string, lang: "ko" | "en"): (Offer & { href: string })
  * 수익: 숙소는 여행 지출 중 가장 커서 수수료 금액도 가장 크다 (완료된 예약의 약 5%).
  */
 export const HOTEL = { partner: "Agoda", pid: "101964761", aid: "" };
-export const hotelHref = (areaEn: string, lang: "ko" | "en" | "ja" | "zh"): string => {
+export const hotelHref = (areaEn: string, lang: "ko" | "en" | "ja" | "zh" | "tw"): string => {
   if (!HOTEL.pid || !HOTEL.aid) return "";
-  const q = new URLSearchParams({ textToSearch: `${areaEn.split("/")[0].trim()}, Seoul`, locale: lang === "ko" ? "ko-kr" : lang === "ja" ? "ja-jp" : lang === "zh" ? "zh-cn" : "en-us" });
+  const q = new URLSearchParams({ textToSearch: `${areaEn.split("/")[0].trim()}, Seoul`, locale: lang === "ko" ? "ko-kr" : lang === "ja" ? "ja-jp" : lang === "zh" ? "zh-cn" : lang === "tw" ? "zh-tw" : "en-us" });
   const dest = `https://www.agoda.com/search?${q}`;
   return `https://www.anrdoezrs.net/click-${HOTEL.pid}-${HOTEL.aid}?url=${encodeURIComponent(dest)}`;
 };

@@ -4,13 +4,16 @@ import { ja } from "./i18n-ja";
 import { JA } from "./data/ja-content";
 import { zh } from "./i18n-zh";
 import { ZH } from "./data/zh-content";
-export type Lang = "en" | "ko" | "es" | "zh" | "ja";
+import { tw } from "./i18n-tw";
+import { TW } from "./data/tw-content";
+export type Lang = "en" | "ko" | "es" | "zh" | "tw" | "ja";
 
 /** 첫 화면 버튼 순서. enabled 가 false 면 숨긴다. 한국어는 검수용 — 숨기려면 enabled 만 false 로 */
 export const LANGS: { id: Lang; label: string; code: string; enabled: boolean }[] = [
   { id: "en", label: "English", code: "EN", enabled: true },
   { id: "es", label: "Español", code: "ES", enabled: false },
-  { id: "zh", label: "中文", code: "ZH", enabled: true },
+  { id: "zh", label: "简体中文", code: "ZH", enabled: true },
+  { id: "tw", label: "繁體中文", code: "TW", enabled: true },
   { id: "ja", label: "日本語", code: "JA", enabled: true },
   { id: "ko", label: "한국어", code: "KO", enabled: true }
 ];
@@ -510,7 +513,7 @@ const ko: Record<Key, string> = {
   "dow": "일,월,화,수,목,금,토"
 };
 
-const TABLE: Record<Lang, Partial<Record<Key, string>>> = { en, ko, es: {}, zh: { ...zh, "s1.fares_note": `票价核对日期：${FARES_CHECKED}` }, ja: { ...ja, "s1.fares_note": `運賃確認日：${FARES_CHECKED}` } };
+const TABLE: Record<Lang, Partial<Record<Key, string>>> = { en, ko, es: {}, zh: { ...zh, "s1.fares_note": `票价核对日期：${FARES_CHECKED}` }, tw: { ...tw, "s1.fares_note": `票價核對日期：${FARES_CHECKED}` }, ja: { ...ja, "s1.fares_note": `運賃確認日：${FARES_CHECKED}` } };
 
 /** 문구 꺼내기. 그 언어에 없으면 영어. vars 로 {n} 같은 자리를 채운다 */
 export function t(lang: Lang, key: Key, vars?: Record<string, string | number>) {
@@ -521,7 +524,9 @@ export const codeOf = (lang: Lang) => LANGS.find(l => l.id === lang)!.code;
 export const dowNames = (lang: Lang) => t(lang, "dow").split(",");
 
 /** 코스 데이터의 {ko, en, ja?} 고르기 (그 언어가 없으면 영어) */
-const CONTENT: Partial<Record<Lang, Record<string, string>>> = { ja: JA, zh: ZH };
+const CONTENT: Partial<Record<Lang, Record<string, string>>> = { ja: JA, zh: ZH, tw: TW };
+/** html lang 속성 */
+export const htmlLang = (l: Lang) => (l === "zh" ? "zh-Hans" : l === "tw" ? "zh-Hant" : l);
 export const pick = (lang: Lang, tx: { ko: string; en: string; ja?: string }) => (lang === "ko" ? tx.ko : lang === "ja" && tx.ja ? tx.ja : CONTENT[lang]?.[tx.en] ?? tx.en);
 /** 문장 목록(팁 등)도 같은 방식으로 */
 export const pickList = (lang: Lang, l: { ko: string[]; en: string[] }) => (lang === "ko" ? l.ko : l.en.map(x => CONTENT[lang]?.[x] ?? x));
