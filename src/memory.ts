@@ -1,12 +1,13 @@
 // 이 기기에만 남기는 기록 (서버로 보내지 않는다). 키 이름은 기획서 §4-5 그대로.
 // 사생활 보호 모드 등으로 저장소가 막혀도 사이트는 그대로 돌아가야 한다.
 import { isLang, type Lang } from "./i18n";
+import { isIsoDate, type TripDate } from "./trip";
 
 export type Side = "first" | "return";
 
 export type Store = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
-const KEYS = ["kv_lang", "kv_visits", "kv_last_visit_date", "kv_last_side", "kv_last_pos", "kv_trips", "kv_theme", "kv_arrival_dow", "kv_terminal"] as const;
+const KEYS = ["kv_lang", "kv_visits", "kv_last_visit_date", "kv_last_side", "kv_last_pos", "kv_trips", "kv_theme", "kv_arrival_dow", "kv_terminal", "kv_trip"] as const;
 
 /** 저장한 일정 한 개 */
 export type Trip = { days: number; arrivalDow: number | null; saved: string; plan?: string };
@@ -55,6 +56,13 @@ export function makeMemory(store: Store | null) {
     /** 도착 요일 (0=일 … 6=토), 모르면 null */
     arrivalDow(): number | null { const n = Number(get("kv_arrival_dow")); return get("kv_arrival_dow") !== null && Number.isInteger(n) && n >= 0 && n <= 6 ? n : null; },
     setArrivalDow(d: number | null) { if (d === null) { try { store?.removeItem("kv_arrival_dow"); } catch { /* 무시 */ } } else set("kv_arrival_dow", String(d)); },
+
+    /** 여행 날짜 (도착일 + 며칠). 「오늘 n일차」를 보여 주는 데 쓴다 */
+    tripDate(): TripDate | null {
+      const v = json<Partial<TripDate> | null>("kv_trip", null);
+      return v && isIsoDate(v.land) && Number.isInteger(v.days) && v.days! >= 1 && v.days! <= 14 ? { land: v.land, days: v.days! } : null;
+    },
+    setTripDate(t: TripDate | null) { if (t === null) { try { store?.removeItem("kv_trip"); } catch { /* 무시 */ } } else set("kv_trip", JSON.stringify(t)); },
 
     /** 「Forget me」: kv_ 기록을 모두 지운다 */
     forget() { for (const k of KEYS) { try { store?.removeItem(k); } catch { /* 무시 */ } } }

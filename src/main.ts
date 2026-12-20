@@ -7,6 +7,7 @@ import { AREAS, areaById, naverUrl } from "./data/areas";
 import { codeOf, dowNames, enabledLangs, INTRO_IMAGE, pick, t, type Key, type Lang } from "./i18n";
 import { hotelHref, HOTEL, offer } from "./data/affiliates";
 import { browserStore, makeMemory, todayStr } from "./memory";
+import { dowOfDate, tripStatus } from "./trip";
 import { parse, sideOf, toHash, type Route } from "./routes";
 
 const mem = makeMemory(browserStore());
@@ -169,6 +170,7 @@ function split(lang: Lang): HTMLElement {
   return h("main", { class: "s2 dark" },
     bg,
     h("header", { class: "bar" }, langChip(lang), h("span", { class: "grow" }), h("span", { class: "home here", "aria-current": "page" }, "⌂")),
+    tripBanner(lang),
     first);
 }
 
@@ -250,6 +252,7 @@ function course(lang: Lang, days: number): HTMLElement {
         h("p", {}, t(lang, "s4.assumes_1")),
         h("p", {}, t(lang, "s4.assumes_2")),
         h("p", { class: arrival === 1 ? "rule on" : "rule" }, t(lang, arrival === 1 ? "s4.rule_on" : "s4.rule_mon"))),
+      landBox(lang, days),
       h("p", { class: "label" }, t(lang, "s4.arrival")),
       chips),
     list,
@@ -259,6 +262,42 @@ function course(lang: Lang, days: number): HTMLElement {
       h("p", { class: "fine" }, t(lang, "s5.voices_src", { src: VOICES[lang]!.source, date: VOICES[lang]!.checked }))) : null,
     h("div", { class: "page-foot" },
       link(toHash({ screen: "airport", lang }), "cta wide", `${t(lang, "page.airport")} →`)));
+}
+
+/** 도착일 넣기: 넣으면 요일도 맞춰지고, 여행 중엔 첫 화면에 「오늘 n일차」 */
+function landBox(lang: Lang, days: number): HTMLElement {
+  const cur = mem.tripDate();
+  const input = h("input", { type: "date", class: "land-input", "aria-label": t(lang, "s4.land_date") });
+  if (cur) input.value = cur.land;
+  input.addEventListener("change", () => {
+    if (!input.value) return;
+    mem.setTripDate({ land: input.value, days });
+    mem.setArrivalDow(dowOfDate(input.value));
+    render();
+  });
+  const clear = h("button", { type: "button", class: "land-clear" }, t(lang, "s4.land_clear"));
+  clear.addEventListener("click", () => { mem.setTripDate(null); render(); });
+  // 이미 넣은 날짜가 있고 기간이 바뀌었으면 기간만 맞춘다
+  if (cur && cur.days !== days) mem.setTripDate({ land: cur.land, days });
+  return h("div", { class: "land-box" },
+    h("p", { class: "label" }, t(lang, "s4.land_date")),
+    h("div", { class: "land-row" }, input, cur ? clear : null),
+    h("p", { class: "hint left" }, t(lang, "s4.land_hint")));
+}
+
+/** 첫 화면 맨 위: 출발 전이면 D-몇, 여행 중이면 「오늘 n일차」 */
+function tripBanner(lang: Lang): HTMLElement | null {
+  const trip = mem.tripDate();
+  const st = tripStatus(trip, todayStr());
+  if (!trip || !st || st.phase === "after") return null;
+  if (st.phase === "before") {
+    return h("div", { class: "trip-banner" },
+      h("b", {}, st.daysLeft === 1 ? t(lang, "home.before_one") : t(lang, "home.before", { n: st.daysLeft })),
+      link(toHash({ screen: "start", lang }), "sub", t(lang, "home.before_cta")));
+  }
+  return h("div", { class: "trip-banner now" },
+    h("b", {}, t(lang, "home.today", { n: st.day })),
+    link(toHash({ screen: "day", lang, days: trip.days, day: st.day }), "sub", t(lang, "home.today_cta")));
 }
 
 /* ---------- S5 하루 상세 ---------- */
@@ -295,7 +334,8 @@ function dayPage(lang: Lang, days: number, n: number): HTMLElement {
   return h("main", { class: "page dayp" },
     h("div", {},
       h("p", { class: "crumb" }, `${t(lang, "tab.first")} › ${t(lang, "s4.title", { n: days })} › ${t(lang, "s4.day", { n })}`),
-      h("p", { class: "meta" }, t(lang, "s5.meta", { n, total: days }) + (dow ? ` · ${dow}` : "")),
+      h("p", { class: "meta" }, t(lang, "s5.meta", { n, total: days }) + (dow ? ` · ${dow}` : ""),
+        (() => { const st = tripStatus(mem.tripDate(), todayStr()); return st?.phase === "during" && st.day === n ? h("span", { class: "badge today" }, t(lang, "s5.today")) : null; })()),
       h("h1", {}, pick(lang, day.title)),
       h("p", { class: "body" }, pick(lang, day.tagline)),
       swapped ? h("p", { class: "badge" }, t(lang, "s4.swapped")) : null,

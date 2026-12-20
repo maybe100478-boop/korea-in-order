@@ -363,3 +363,14 @@ body.dark-body { background: #0e1320; background-image: none; }
 /* 택시 기사님께 보여 줄 큰 한국어 이름 */
 .show-driver { margin: 14px 0 4px; padding: 14px; border: 1px dashed var(--line); border-radius: var(--r); text-align: center; }
 .show-driver .big-ko { margin: 6px 0 0; font-size: 34px; font-weight: 800; line-height: 1.2; color: var(--ink); }
+
+/* 여행 날짜 · 오늘 n일차 (2026-12-20) */
+.land-box { margin-top: 10px; }
+.land-row { display: flex; gap: 8px; align-items: center; }
+.land-input { min-height: 44px; padding: 0 12px; border-radius: var(--r); border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; color-scheme: dark; }
+.land-clear { min-height: 44px; padding: 0 12px; border-radius: var(--r); border: 1px solid var(--line); background: none; color: var(--ink-soft); font: inherit; }
+.trip-banner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; margin: 10px 12px 0; padding: 12px 14px; border-radius: var(--r); border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.07); color: #f3efe7; }
+.trip-banner.now { border-color: rgba(205, 46, 58, 0.85); background: rgba(205, 46, 58, 0.16); }
+.trip-banner .sub { color: #8fb7ff; padding: 0; }
+.trip-banner .sub::before { content: ""; }
+.badge.today { margin-left: 8px; background: #cd2e3a; color: #fff; }
