@@ -4,8 +4,9 @@
 // 수익: 검색으로 들어온 여행자 → 앱 · 제휴 카드(숙소 등)로 이어진다.
 import { AREAS, naverUrl, type Area } from "../data/areas";
 import { DAYS, type Day } from "../data/course";
-import { CHECKED } from "../data/facts";
-import { hotelHref, HOTEL } from "../data/affiliates";
+import { CHECKED, DEPART_TABLE } from "../data/facts";
+import { t } from "../i18n";
+import { hotelHref, HOTEL, offer } from "../data/affiliates";
 
 export const SITE = "https://maybe100478-boop.github.io/korea-in-order/";
 export type Page = { path: string; title: string; description: string; body: string };
@@ -93,6 +94,56 @@ function itineraryPage(): Page {
   };
 }
 
+/** 제휴 카드 (링크가 있을 때만) */
+function offerBox(id: string): string {
+  const o = offer(id, "en");
+  if (!o) return "";
+  return `<aside class="offer"><p class="offer-label">Book ahead</p><b>${esc(o.title.en)}</b><span>${esc(o.note.en)}</span>
+<a class="btn" href="${esc(o.href)}" target="_blank" rel="sponsored noopener">See on ${esc(o.partner)} →</a>
+<small>Affiliate link: we may earn a small commission at no extra cost to you.</small></aside>`;
+}
+
+function departPage(): Page {
+  const rows = DEPART_TABLE.map(r => `<tr><td>${r.flight}</td><td><b>${r.leave}</b></td><td>${r.train ?? "Taxi"}</td><td>${r.arrive}</td></tr>`).join("");
+  const last = DAYS[DAYS.length - 1];
+  return {
+    path: "seoul-to-incheon-airport/",
+    title: "When to leave Seoul for Incheon Airport, by flight time | Korea in Order",
+    description: "Find your flight time and see when to leave your Seoul hotel, which AREX express train to take from Seoul Station, and when you reach Terminal 1 or 2.",
+    body: `<p class="crumb"><a href="../guide/">Seoul guides</a></p>
+<h1>When to leave Seoul for Incheon Airport</h1>
+<p class="lead">For international flights, be at the airport 3 hours before departure. This table works backwards from your flight, assuming a hotel in central Seoul (Myeongdong, about 35 minutes to Seoul Station) and the AREX express train.</p>
+<table class="tbl"><thead><tr><th>Flight</th><th>Leave hotel</th><th>Express from Seoul Station</th><th>Arrive T1 / T2</th></tr></thead><tbody>${rows}</tbody></table>
+<p class="box"><b>Early flight?</b> The first express train is too late for a 9:00 flight. Take a taxi, or stay near the airport the night before.</p>
+${last.caution ? `<p class="box warn"><b>Careful</b> ${esc(last.caution.en)}</p>` : ""}
+<a class="btn wide" href="../#/en/first/7/${last.id}">Open your last day in the app →</a>
+<p class="fine">Planned times. Check the AREX timetable on the day. Checked ${CHECKED}.</p>
+<h2>Arriving instead?</h2><ul class="links">${AREAS.slice(0, 5).map(a => `<li><a href="../airport/${a.id}/">Incheon Airport to ${esc(short(a))}</a></li>`).join("")}<li><a href="../guide/">All 10 hotel areas</a></li></ul>`
+  };
+}
+
+function firstStepsPage(): Page {
+  const en = (k: Parameters<typeof t>[1]) => esc(t("en", k));
+  const sec = (title: Parameters<typeof t>[1], ...lines: Parameters<typeof t>[1][]) => `<h2>${en(title)}</h2>${lines.map(l => `<p>${en(l)}</p>`).join("")}`;
+  return {
+    path: "first-day-in-korea/",
+    title: "First day in Korea: money, T-money card, eSIM and help numbers | Korea in Order",
+    description: "What to sort out on your first day in Korea: cards vs cash, buying a T-money transit card, getting online with an eSIM, hotel check-in, and the numbers to call for help.",
+    body: `<p class="crumb"><a href="../guide/">Seoul guides</a></p>
+<h1>First day in Korea: the short list</h1>
+<p class="lead">${en("s7.sub")}</p>
+${sec("s7.money_title", "s7.money_1", "s7.money_2")}
+${sec("s7.card_title", "s7.card_1", "s7.card_2")}${offerBox("card")}
+${sec("s7.net_title", "s7.net_1", "s7.net_2")}${offerBox("esim")}
+${sec("s7.hotel_title", "s7.hotel_1", "s7.hotel_2")}
+<h2>${en("s7.help_title")}</h2>
+<ul class="links"><li><a href="tel:1330"><b>1330</b></a> ${en("s7.help_1330")}</li><li><a href="tel:1345"><b>1345</b></a> ${en("s7.help_1345")}</li><li><a href="tel:112"><b>112</b></a> ${en("s7.help_112")}</li><li><a href="tel:119"><b>119</b></a> ${en("s7.help_119")}</li></ul>
+<p>${en("s7.pharmacy")}</p>
+<a class="btn wide" href="../#/en/start">Open First steps in the app →</a>
+<h2>Next</h2><ul class="links"><li><a href="../airport/myeongdong/">Incheon Airport to your hotel</a></li><li><a href="../seoul-itinerary/">7-day Seoul itinerary</a></li></ul>`
+  };
+}
+
 function guidePage(): Page {
   const areas = AREAS.map(a => `<li><a href="../airport/${a.id}/">Incheon Airport to ${esc(short(a))}</a></li>`).join("");
   return {
@@ -102,13 +153,15 @@ function guidePage(): Page {
     body: `<h1>Seoul guides</h1>
 <p class="lead">For a first trip to Korea. Everything in the order you will need it.</p>
 <h2>Incheon Airport to your hotel</h2><ul class="links">${areas}</ul>
+<h2>Your first day</h2><ul class="links"><li><a href="../first-day-in-korea/">First day in Korea: money, T-money, eSIM, help</a></li></ul>
 <h2>What to do each day</h2><ul class="links"><li><a href="../seoul-itinerary/">7-day Seoul itinerary for first-timers</a></li></ul>
+<h2>Going home</h2><ul class="links"><li><a href="../seoul-to-incheon-airport/">When to leave Seoul for Incheon Airport</a></li></ul>
 <a class="btn wide" href="../#/en">Open Korea in Order →</a>`
   };
 }
 
 export function seoPages(): Page[] {
-  return [guidePage(), ...AREAS.map(airportPage), itineraryPage(), ...DAYS.map(dayPage)];
+  return [guidePage(), firstStepsPage(), ...AREAS.map(airportPage), itineraryPage(), ...DAYS.map(dayPage), departPage()];
 }
 
 const CSS = `:root{--bg:#0e1320;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);--ink:#f3efe7;--soft:rgba(243,239,231,.66);--accent:#8fb7ff;--red:#cd2e3a}
@@ -122,6 +175,7 @@ main{max-width:680px;margin:0 auto;padding:20px 16px 56px}a{color:var(--accent)}
 .box{padding:12px;border-left:3px solid var(--accent);background:var(--card);border-radius:4px}.box.warn{border-color:var(--red)}.box b{margin-right:6px}
 .btn{display:inline-block;margin:14px 0 0;padding:12px 16px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}.btn.wide{display:block;text-align:center}
 .links{padding-left:18px}.links li{margin:6px 0}.days li a{display:block;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--card);margin:8px 0;text-decoration:none;color:var(--ink)}.days span{display:block;color:var(--soft);font-size:14px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th,.tbl td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}.tbl th{color:var(--soft);font-weight:600}
 .pager{display:flex;justify-content:space-between;margin-top:20px}
 .offer{display:block;margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--card)}.offer>*{display:block}.offer-label{margin:0;font-size:12px;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}.offer span{color:var(--soft);margin:4px 0}.offer small{color:var(--soft);margin-top:8px}`;
 
