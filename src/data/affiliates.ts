@@ -43,3 +43,15 @@ export const offer = (id: string, lang: "ko" | "en"): (Offer & { href: string })
   const href = o && (lang === "ko" ? o.url.ko || o.url.en : o.url.en || o.url.ko);
   return o && href ? { ...o, href } : null;
 };
+
+/**
+ * 숙소 제휴 (지역별). 고른 숙소 지역 이름으로 아고다 검색을 열어 준다.
+ * 아고다 파트너(partners.agoda.com) 가입 후 받은 cid(숫자) 를 아래에 넣으면 버튼이 나타난다. 비어 있으면 안 보임.
+ * 수익: 숙소는 여행 지출 중 가장 커서 수수료 금액도 가장 크다.
+ */
+export const HOTEL = { partner: "Agoda", cid: "" };
+export const hotelHref = (areaEn: string, lang: "ko" | "en"): string => {
+  if (!HOTEL.cid) return "";
+  const q = new URLSearchParams({ textToSearch: `${areaEn.split("/")[0].trim()}, Seoul`, cid: HOTEL.cid, locale: lang === "ko" ? "ko-kr" : "en-us" });
+  return `https://www.agoda.com/search?${q}`;
+};

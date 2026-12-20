@@ -7,7 +7,7 @@ import { AREAS, areaById, naverUrl } from "./data/areas";
 import { SOMAEK } from "./data/deeper";
 import { buildPlan, fromQuery, MAX_TAGS, stayDays, swapDay, swapOptions, TAGS, toQuery, type PlanInput } from "./planner";
 import { codeOf, dowNames, enabledLangs, INTRO_IMAGE, pick, t, type Key, type Lang } from "./i18n";
-import { offer } from "./data/affiliates";
+import { hotelHref, HOTEL, offer } from "./data/affiliates";
 import { browserStore, makeMemory, todayStr, type Side } from "./memory";
 import { parse, sideOf, tabTarget, toHash, type Route } from "./routes";
 
@@ -467,6 +467,7 @@ function planPage(lang: Lang, query: string): HTMLElement {
       h("p", { class: "body" }, `${dateLabel(lang, inp.land)} → ${dateLabel(lang, inp.out)} · ${t(lang, "r3.days_calc", { n: plan.total })}`),
       link(toHash({ screen: "airport", lang, area: area.id }), "airport-link", h("b", {}, t(lang, "r4.airport_card")), h("span", {}, pick(lang, area.name)), h("span", { class: "arrow" }, "→")),
       inp.walk === "less" ? h("p", { class: "box next small" }, t(lang, "r4.walk_less")) : null,
+      hotelCard(lang, area),
       h("p", { class: "hint left" }, t(lang, "r4.swap"))),
     list,
     h("div", { class: "actions" }, save, share, print),
@@ -545,6 +546,7 @@ function airport(lang: Lang, areaId?: string): HTMLElement {
       steps, rows,
       offerCard(lang, "arex"),
       h("div", { class: "box next" }, h("b", {}, t(lang, "s5.next")), h("span", {}, pick(lang, area.next))),
+      hotelCard(lang, area),
       h("a", { class: "cta wide", href: naverUrl(area.naver), target: "_blank", rel: "noopener" }, t(lang, "s6.open_map")),
       h("p", { class: "hint left" }, t(lang, "s6.map_keyword", { kw: area.naver })),
       h("p", { class: "fine dark" }, t(lang, "s6.planned")),
@@ -553,6 +555,18 @@ function airport(lang: Lang, areaId?: string): HTMLElement {
 }
 
 /* ---------- S7 첫걸음 ---------- */
+
+/** 숙소 제휴 카드: 고른 지역 근처 숙소 검색 (cid 가 있을 때만) */
+function hotelCard(lang: Lang, area: { name: { ko: string; en: string } }): HTMLElement | null {
+  const href = hotelHref(area.name.en, lang === "ko" ? "ko" : "en");
+  if (!href) return null;
+  return h("aside", { class: "offer" },
+    h("p", { class: "offer-label" }, t(lang, "aff.label")),
+    h("b", {}, t(lang, "aff.hotel_title", { area: pick(lang, area.name) })),
+    h("span", { class: "offer-note" }, t(lang, "aff.hotel_note")),
+    h("a", { class: "offer-btn", href, target: "_blank", rel: "sponsored noopener" }, t(lang, "aff.cta", { partner: HOTEL.partner }), " →"),
+    h("small", { class: "offer-fine" }, t(lang, "aff.disclosure")));
+}
 
 /** 제휴 카드 (링크가 있을 때만). 수익: 여행자가 어차피 사는 것을 미리 사게 돕는다 */
 function offerCard(lang: Lang, id: string): HTMLElement | null {
