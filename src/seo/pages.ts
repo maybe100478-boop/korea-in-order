@@ -136,11 +136,33 @@ ${sec("s7.money_title", "s7.money_1", "s7.money_2")}
 ${sec("s7.card_title", "s7.card_1", "s7.card_2")}${offerBox("card")}
 ${sec("s7.net_title", "s7.net_1", "s7.net_2")}${offerBox("esim")}
 ${sec("s7.hotel_title", "s7.hotel_1", "s7.hotel_2")}
+${sec("s7.taxi_title", "s7.taxi_1", "s7.taxi_2")}
 <h2>${en("s7.help_title")}</h2>
 <ul class="links"><li><a href="tel:1330"><b>1330</b></a> ${en("s7.help_1330")}</li><li><a href="tel:1345"><b>1345</b></a> ${en("s7.help_1345")}</li><li><a href="tel:112"><b>112</b></a> ${en("s7.help_112")}</li><li><a href="tel:119"><b>119</b></a> ${en("s7.help_119")}</li></ul>
 <p>${en("s7.pharmacy")}</p>
 <a class="btn wide" href="../#/en/start">Open First steps in the app →</a>
-<h2>Next</h2><ul class="links"><li><a href="../airport/myeongdong/">Incheon Airport to your hotel</a></li><li><a href="../seoul-itinerary/">7-day Seoul itinerary</a></li></ul>`
+<h2>Next</h2><ul class="links"><li><a href="../before-you-fly-korea/">Before you fly: e-Arrival Card, K-ETA, apps</a></li><li><a href="../airport/myeongdong/">Incheon Airport to your hotel</a></li><li><a href="../seoul-itinerary/">7-day Seoul itinerary</a></li></ul>`
+  };
+}
+
+function beforePage(): Page {
+  const en = (k: Parameters<typeof t>[1]) => esc(t("en", k));
+  return {
+    path: "before-you-fly-korea/",
+    title: "Before you fly to Korea: e-Arrival Card, K-ETA, eSIM and apps | Korea in Order",
+    description: "The short checklist before a first trip to Korea: submit the free e-Arrival Card in the 3 days before landing, check K-ETA, get an eSIM, and install Naver Map, Papago and Kakao T.",
+    body: `<p class="crumb"><a href="../guide/">Seoul guides</a></p>
+<h1>Before you fly to Korea</h1>
+<p class="lead">Four things to do at home. Each takes a few minutes.</p>
+<h2>1. e-Arrival Card</h2><p>${en("s7.before_arrival")}</p>
+<p><a href="https://www.e-arrivalcard.go.kr" target="_blank" rel="noopener">${en("s7.before_arrival_link")}</a></p>
+<h2>2. K-ETA</h2><p>${en("s7.before_keta")}</p>
+<p><a href="https://www.k-eta.go.kr" target="_blank" rel="noopener">${en("s7.before_keta_link")}</a></p>
+<h2>3. Internet</h2><p>${en("s7.net_1")} ${en("s7.net_2")}</p>${offerBox("esim")}
+<h2>4. ${en("s7.apps_title")}</h2><ul><li>${en("s7.app_naver")}</li><li>${en("s7.app_papago")}</li><li>${en("s7.app_kakaot")}</li></ul>
+<a class="btn wide" href="../#/en/start">Open Essentials in the app →</a>
+<p class="fine">Entry rules change. Always check the official sites above before you travel. Checked 2026-12-20.</p>
+<h2>Next</h2><ul class="links"><li><a href="../first-day-in-korea/">First day in Korea</a></li><li><a href="../airport/myeongdong/">Incheon Airport to your hotel</a></li><li><a href="../seoul-itinerary/">7-day Seoul itinerary</a></li></ul>`
   };
 }
 
@@ -153,6 +175,7 @@ function guidePage(): Page {
     body: `<h1>Seoul guides</h1>
 <p class="lead">For a first trip to Korea. Everything in the order you will need it.</p>
 <h2>Incheon Airport to your hotel</h2><ul class="links">${areas}</ul>
+<h2>Before you fly</h2><ul class="links"><li><a href="../before-you-fly-korea/">e-Arrival Card, K-ETA, eSIM, apps</a></li></ul>
 <h2>Your first day</h2><ul class="links"><li><a href="../first-day-in-korea/">First day in Korea: money, T-money, eSIM, help</a></li></ul>
 <h2>What to do each day</h2><ul class="links"><li><a href="../seoul-itinerary/">7-day Seoul itinerary for first-timers</a></li></ul>
 <h2>Going home</h2><ul class="links"><li><a href="../seoul-to-incheon-airport/">When to leave Seoul for Incheon Airport</a></li></ul>
@@ -161,7 +184,7 @@ function guidePage(): Page {
 }
 
 export function seoPages(): Page[] {
-  return [guidePage(), firstStepsPage(), ...AREAS.map(airportPage), itineraryPage(), ...DAYS.map(dayPage), departPage()];
+  return [guidePage(), beforePage(), firstStepsPage(), ...AREAS.map(airportPage), itineraryPage(), ...DAYS.map(dayPage), departPage()];
 }
 
 const CSS = `:root{--bg:#0e1320;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);--ink:#f3efe7;--soft:rgba(243,239,231,.66);--accent:#8fb7ff;--red:#cd2e3a}

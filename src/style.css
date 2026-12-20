@@ -359,3 +359,7 @@ body.dark-body { background: #0e1320; background-image: none; }
 .return-link { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 18px; padding: 14px var(--gutter) 24px; opacity: 0.8; }
 .return-link .sub { font-size: 14px; font-weight: 500; }
 .s2.dark .return-link .sub { color: var(--d-soft); }
+
+/* 택시 기사님께 보여 줄 큰 한국어 이름 */
+.show-driver { margin: 14px 0 4px; padding: 14px; border: 1px dashed var(--line); border-radius: var(--r); text-align: center; }
+.show-driver .big-ko { margin: 6px 0 0; font-size: 34px; font-weight: 800; line-height: 1.2; color: var(--ink); }
