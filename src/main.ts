@@ -104,7 +104,7 @@ function intro(): HTMLElement {
 const TAEGEUK_SVG = `<svg class="taegeuk" viewBox="-100 -100 200 200"><circle r="100" fill="#cd2e3a"/><path d="M0-100A100 100 0 0 0 0 100A50 50 0 0 0 0 0A50 50 0 0 1 0-100" fill="#0047a0" transform="rotate(-56.3)"/></svg>`;
 
 /** 며칠 여행인지: 큰 숫자를 손가락으로 위로 밀면 늘고, 아래로 밀면 준다 (휠·화살표 키·위아래 버튼도 된다) */
-let pickedDays = 5;
+let pickedDays = 7;
 function dayPicker(lang: Lang, onChange: (n: number) => void): HTMLElement {
   const unit = (n: number) => t(lang, n === 1 ? "s2.first.unit_one" : "s2.first.unit");
   const prev = h("span", { class: "dp-ghost" });
@@ -149,16 +149,24 @@ function darkBg(): HTMLElement {
 
 function split(lang: Lang): HTMLElement {
   const L = (k: Key) => t(lang, k);
-  const see = link(toHash({ screen: "course", lang, days: pickedDays }), "cta", L("s2.first.see"), h("span", { "aria-hidden": "true" }, "→"));
-  const picker = dayPicker(lang, n => see.setAttribute("href", toHash({ screen: "course", lang, days: n })));
+  // 2026-12-20 유진님: 「며칠?」도 묻지 않는다. 한국 처음이면 7일(6박 7일). 답을 먼저 내민다.
+  const see = link(toHash({ screen: "course", lang, days: 7 }), "cta", L("s2.first.see7"), h("span", { "aria-hidden": "true" }, "→"));
+  const answer = h("div", { class: "dp answer" }, h("div", { class: "dp-row" },
+    h("span", { class: "dp-main" }, h("span", { class: "dp-num" }, "7"), h("span", { class: "dp-unit" }, L("s2.first.unit")))));
+  const shorter = h("nav", { class: "shorter" },
+    h("span", {}, L("s2.first.less")),
+    link(toHash({ screen: "course", lang, days: 5 }), "sub", L("s2.first.day5")),
+    link(toHash({ screen: "course", lang, days: 3 }), "sub", L("s2.first.day3")),
+    link(toHash({ screen: "length", lang }), "sub", L("s2.first.other")));
 
-  // 2026-12-20: 첫 방문자 전용 사이트 (재방문 기능은 뺌). 수익 전환이 가장 높은 쪽.
   const first = h("section", { class: "panel lead", "aria-labelledby": "p-first" },
     h("div", { class: "grow" }),
     h("h2", { id: "p-first" }, L("s2.first.title")),
-    h("p", { class: "body pitch" }, L("s2.first.pitch")),
-    picker,
+    h("p", { class: "body pitch" }, L("s2.first.verdict")),
+    answer,
+    h("p", { class: "body why" }, L("s2.first.why")),
     see,
+    shorter,
     h("nav", { class: "more more-row" },
       link(toHash({ screen: "airport", lang }), "sub", L("s2.first.airport")),
       link(toHash({ screen: "start", lang }), "sub", L("s2.first.steps_short"))));
@@ -188,7 +196,7 @@ function tabBar(r: Route & { lang: Lang }) {
   const home = homeBtn(r.lang);
   home.setAttribute("aria-label", t(r.lang, "tab.home_a11y"));
   return h("header", { class: "bar tabs" },
-    tab("first", toHash({ screen: "length", lang: r.lang }), t(r.lang, "tab.course")),
+    tab("first", toHash({ screen: "course", lang: r.lang, days: r.screen === "course" || r.screen === "day" ? r.days ?? 7 : 7 }), t(r.lang, "tab.course")),
     tab("airport", toHash({ screen: "airport", lang: r.lang }), t(r.lang, "tab.airport")),
     tab("start", toHash({ screen: "start", lang: r.lang }), t(r.lang, "tab.start")),
     h("span", { class: "grow" }), home, langChip(r.lang));
@@ -203,14 +211,21 @@ function crumb(_lang: Lang, _title: string): HTMLElement | null {
 
 function length(lang: Lang): HTMLElement {
   const list = h("div", { class: "choices" });
-  for (const d of [3, 5, 7] as const) {
-    list.append(link(toHash({ screen: "course", lang, days: d }), "choice",
-      h("span", { class: "choice-text" }, t(lang, `s2.first.day${d}` as Key), h("small", {}, t(lang, `s3.day${d}_note` as Key))),
+  for (const d of [7, 5, 3] as const) {
+    list.append(link(toHash({ screen: "course", lang, days: d }), d === 7 ? "choice best" : "choice",
+      h("span", { class: "choice-text" }, t(lang, `s2.first.day${d}` as Key), d === 7 ? h("span", { class: "badge" }, t(lang, "s3.recommended")) : null, h("small", {}, t(lang, `s3.day${d}_note` as Key))),
       h("span", { class: "arrow", "aria-hidden": "true" }, "→")));
   }
   return h("main", { class: "page" },
     h("div", { class: "page-top" }, h("h1", {}, t(lang, "s3.title")), h("p", { class: "body" }, t(lang, "s3.body"))),
-    h("div", { class: "page-foot" }, list, h("p", { class: "hint" }, t(lang, "s3.hint"))));
+    h("div", { class: "page-foot" }, list, h("p", { class: "hint" }, t(lang, "s3.hint")), customLength(lang)));
+}
+
+/** 3·5·7 말고 다른 날수 (1~14): 큰 숫자를 밀어서 고른다 */
+function customLength(lang: Lang): HTMLElement {
+  const go = link(toHash({ screen: "course", lang, days: pickedDays }), "cta wide", t(lang, "s2.first.see"), h("span", { "aria-hidden": "true" }, "→"));
+  const picker = dayPicker(lang, n => go.setAttribute("href", toHash({ screen: "course", lang, days: n })));
+  return h("div", { class: "custom-length" }, h("p", { class: "label" }, t(lang, "s2.first.other")), picker, go);
 }
 
 /* ---------- S4 코스 일별 목록 ---------- */

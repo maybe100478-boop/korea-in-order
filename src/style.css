@@ -375,3 +375,13 @@ body.dark-body { background: #0e1320; background-image: none; }
 .trip-banner .sub::before { content: ""; }
 .badge.today { margin-left: 8px; background: #cd2e3a; color: #fff; }
 .s2.dark .panel .pitch { margin: -2px 0 2px; font-size: 15px; color: var(--d-soft); }
+
+/* 첫 화면: 답을 먼저 내민다 「Come for 7 days」 */
+.s2.dark .panel .why { margin: 0 0 6px; font-size: 14px; color: var(--d-soft); text-align: center; }
+.s2.dark .panel .pitch { text-align: center; font-size: 16px; color: var(--d-ink); }
+.dp.answer .dp-main { pointer-events: none; }
+.shorter { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 14px; font-size: 14px; color: var(--d-soft); }
+.shorter .sub { font-size: 14px; padding: 4px 0; }
+.custom-length { margin-top: 18px; display: flex; flex-direction: column; gap: 8px; }
+.s2.dark .panel h2 { text-align: center; }
+.choice .badge { margin-left: 8px; vertical-align: middle; }
