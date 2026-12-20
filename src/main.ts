@@ -409,10 +409,11 @@ function stayBox(lang: Lang): HTMLElement {
 }
 
 /** 그날 실제로 필요한 것만 제휴 카드로 (링크가 없으면 안 보인다).
- *  1일차: 도착 — eSIM · 공항철도 표 · 교통카드 · 명동 숙소 (코스가 명동 숙소 기준). 2일차: 궁궐(한복 투어). */
+ *  1일차: 도착 — eSIM · 공항철도 표 · 교통카드 · 명동 숙소 (코스가 명동 숙소 기준). 2일차: 한복 대여·투어(DMZ 등). 6일차: 한강 유람선. */
 function dayOffers(lang: Lang, dayId: number): (HTMLElement | null)[] {
   if (dayId === 1) return [offerCard(lang, "esim"), offerCard(lang, "arex"), offerCard(lang, "card"), stayBox(lang)];
-  if (dayId === 2) return [offerCard(lang, "tour")];
+  if (dayId === 2) return [offerCard(lang, "hanbok"), offerCard(lang, "tour")];
+  if (dayId === 6) return [offerCard(lang, "cruise")];
   return [];
 }
 

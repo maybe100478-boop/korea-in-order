@@ -29,6 +29,18 @@ export const OFFERS: Record<string, Offer> = {
     title: { ko: "교통카드 · 충전식 여행카드", en: "Transit card / prepaid travel card" },
     note: { ko: "공항에서 받아 지하철·버스·편의점에 바로.", en: "Pick it up at the airport, use it on subway, bus and stores." }
   },
+  hanbok: {
+    id: "hanbok", partner: "Klook",
+    url: { ko: "", en: "" },
+    title: { ko: "경복궁 앞 한복 대여", en: "Hanbok rental by Gyeongbokgung" },
+    note: { ko: "한복을 입으면 궁궐 입장이 무료. 오전에 빌려 궁궐부터.", en: "Wear hanbok and palace entry is free. Rent in the morning, palace first." }
+  },
+  cruise: {
+    id: "cruise", partner: "Klook",
+    url: { ko: "", en: "" },
+    title: { ko: "한강 유람선 (저녁)", en: "Han River evening cruise" },
+    note: { ko: "강 위에서 보는 서울의 밤. 6일차 강가 저녁과 잘 맞아요.", en: "Seoul at night from the water. Pairs with Day 6 by the river." }
+  },
   tour: {
     id: "tour", partner: "Klook",
     url: { ko: "", en: "" },

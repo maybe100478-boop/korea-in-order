@@ -277,6 +277,10 @@ export const JA: Record<string, string> = {
   [`Usually a little cheaper than at the counter. Board with the QR on your phone.`]: `たいてい窓口より少し安め。スマホのQRで乗車できます。`,
   [`Transit card / prepaid travel card`]: `交通カード・プリペイド旅行カード`,
   [`Pick it up at the airport, use it on subway, bus and stores.`]: `空港で受け取って、地下鉄・バス・お店で使えます。`,
+  [`Hanbok rental by Gyeongbokgung`]: `景福宮前の韓服レンタル`,
+  [`Wear hanbok and palace entry is free. Rent in the morning, palace first.`]: `韓服を着れば宮殿の入場が無料。朝に借りて、まず宮殿へ。`,
+  [`Han River evening cruise`]: `漢江の夜のクルーズ`,
+  [`Seoul at night from the water. Pairs with Day 6 by the river.`]: `水の上から見るソウルの夜。6日目の川辺の夜にぴったり。`,
   [`Popular tours (DMZ · palace hanbok)`]: `人気ツアー（DMZ・韓服で宮殿）`,
   [`Weekends and peak season sell out early.`]: `週末と繁忙期は早めに売り切れます。`
 };
