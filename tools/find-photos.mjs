@@ -1,22 +1,13 @@
 // 위키미디어 공용에서 자유 라이선스 사진 후보 찾기 (CC BY / CC BY-SA / CC0 / 퍼블릭 도메인).
 // 결과: tools/photo-candidates.json — 사람이 보고 고른 뒤 public/img/spots/ 로 내려받는다.
-import { writeFileSync } from "node:fs";
-const SPOTS = {
-  myeongdong: "Myeongdong",
-  cheonggyecheon: "Cheonggyecheon",
-  gyeongbokgung: "Gyeongbokgung Geunjeongjeon",
-  guard: "Gwanghwamun royal guard changing ceremony",
-  bukchon: "Bukchon",
-  gwangjang: "Gwangjang Market",
+import { readFileSync, writeFileSync } from "node:fs";
+const SPOTS = JSON.parse(process.env.SPOTS || "null") || {
+  myeongdong: "Myeong-dong Seoul",
+  namsan: "Namsan Seoul Tower",
   ddp: "Dongdaemun Design Plaza",
-  seongsu: "Seongsu-dong",
-  hongdae: "Hongdae",
-  yeonnam: "Gyeongui Line Forest Park",
-  hwaseong: "Hwaseong Fortress",
-  namsan: "N Seoul Tower",
-  banpo: "Banpo Bridge",
-  deoksugung: "Deoksugung",
-  hangang: "Hangang Park"
+  seongsu: "Seoul Forest",
+  airport: "Incheon International Airport Terminal",
+  hangang: "Han River Seoul night"
 };
 const OK = /^(CC BY(-SA)? [0-9.]+|CC0|Public domain|PD)/i;
 const UA = { "User-Agent": "KoreaInOrderPhotoPicker/1.0 (static travel site)" };
@@ -35,4 +26,6 @@ for (const [id, q] of Object.entries(SPOTS)) {
   console.log(id, out[id].length);
   await new Promise(r => setTimeout(r, 6000));
 }
-writeFileSync(new URL("./photo-candidates.json", import.meta.url), JSON.stringify(out, null, 1));
+const f = new URL("./photo-candidates.json", import.meta.url);
+let prev = {}; try { prev = JSON.parse(readFileSync(f)); } catch {}
+writeFileSync(f, JSON.stringify({ ...prev, ...Object.fromEntries(Object.entries(out).filter(([, v]) => v.length)) }, null, 1));

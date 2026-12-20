@@ -3,3 +3,5 @@ dist
 *.log
 plan/
 tools/find-photos.log
+tools/cand/
+tools/cand2/

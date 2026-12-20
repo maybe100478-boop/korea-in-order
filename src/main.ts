@@ -6,6 +6,7 @@ import { VOICES } from "./data/voices";
 import { AREAS, areaById, naverUrl } from "./data/areas";
 import { codeOf, dowNames, enabledLangs, INTRO_IMAGE, pick, t, type Key, type Lang } from "./i18n";
 import { hotelHref, HOTEL, offer } from "./data/affiliates";
+import { creditOf, spotImg, spotsFor, type Spot } from "./data/spots";
 import { STAY_AREA, STAY_CHECKED, STAY_PARTNER, STAYS, stayHref } from "./data/stay";
 import { browserStore, makeMemory, todayStr } from "./memory";
 import { dowOfDate, tripStatus } from "./trip";
@@ -252,7 +253,9 @@ function course(lang: Lang, days: number): HTMLElement {
     const n = i + 1;
     const { day, swapped } = dayFor(id, arrival);
     const dow = dowOf(lang, n, arrival);
-    list.append(h("li", {}, link(toHash({ screen: "day", lang, days, day: n }), "day-row",
+    const hero = spotsFor(day, swapped)[0];
+    list.append(h("li", { class: hero ? "has-photo" : "" }, link(toHash({ screen: "day", lang, days, day: n }), "day-row",
+      hero ? h("span", { class: "day-photo" }, h("img", { src: spotImg(hero.id), alt: pick(lang, hero.name), loading: "lazy" }), h("span", { class: "day-photo-name" }, pick(lang, hero.name))) : null,
       h("span", { class: "day-n" }, t(lang, "s4.day", { n }), dow ? h("small", {}, dow) : null),
       h("span", { class: "day-main" },
         h("b", {}, pick(lang, day.title)),
@@ -357,6 +360,7 @@ function dayPage(lang: Lang, days: number, n: number): HTMLElement {
       h("h1", {}, pick(lang, day.title)),
       h("p", { class: "body" }, pick(lang, day.tagline)),
       swapped ? h("p", { class: "badge" }, t(lang, "s4.swapped")) : null,
+      mustSee(lang, spotsFor(day, swapped)),
       blocks,
       box("next", t(lang, "s5.next"), pick(lang, day.next)),
       day.caution ? box("caution", t(lang, "s5.caution"), pick(lang, day.caution)) : null,
@@ -366,6 +370,21 @@ function dayPage(lang: Lang, days: number, n: number): HTMLElement {
       ...dayOffers(lang, day.id),
       more),
     nav);
+}
+
+/** 「여기는 꼭」: 그날의 꼭 볼 곳 사진 (진짜 사진, 출처 표기) */
+function mustSee(lang: Lang, spots: Spot[]): HTMLElement | null {
+  if (!spots.length) return null;
+  const card = (x: Spot) => {
+    const c = creditOf(x.id);
+    return h("figure", { class: "spot" },
+      h("img", { src: spotImg(x.id), alt: pick(lang, x.name), loading: "lazy" }),
+      h("figcaption", {},
+        h("b", {}, pick(lang, x.name)),
+        h("span", {}, pick(lang, x.line)),
+        c ? h("a", { class: "credit", href: c.page, target: "_blank", rel: "noopener" }, `Photo: ${c.artist || "Wikimedia Commons"} · ${c.license}`) : null));
+  };
+  return h("section", { class: "must-see" }, h("p", { class: "label" }, t(lang, "s5.must_see")), ...spots.map(card));
 }
 
 /** 「이 코스는 여기서 자세요」 — 명동 3곳 (추천 · 알뜰 · 큰맘) */

@@ -397,3 +397,16 @@ body.dark-body { background: #0e1320; background-image: none; }
 .stay-why { color: var(--ink-soft); font-size: 14px; }
 .stay-price { font-size: 13px; color: var(--ink-soft); }
 .stay .offer-btn { margin-top: 8px; align-self: flex-start; }
+
+/* 꼭 볼 곳 사진 */
+.days-list li.has-photo .day-row { display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto auto; padding-top: 0; overflow: hidden; }
+.days-list li.has-photo .day-photo { grid-column: 1 / -1; margin: 0 -14px 10px; position: relative; display: block; height: 150px; }
+.day-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.day-photo-name { position: absolute; left: 12px; bottom: 8px; padding: 2px 8px; border-radius: 4px; background: rgba(0,0,0,0.55); color: #fff; font-size: 12px; font-weight: 700; }
+.must-see { display: flex; flex-direction: column; gap: 14px; margin: 14px 0; }
+.spot { margin: 0; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); background: var(--card); }
+.spot img { width: 100%; aspect-ratio: 12 / 7; object-fit: cover; display: block; }
+.spot figcaption { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px 12px; }
+.spot figcaption b { font-size: 17px; }
+.spot figcaption span { color: var(--ink-soft); font-size: 14px; }
+.spot .credit { margin-top: 4px; font-size: 11px; color: var(--ink-soft); opacity: 0.8; text-decoration: none; }

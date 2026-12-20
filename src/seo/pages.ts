@@ -7,6 +7,7 @@ import { DAYS, type Day } from "../data/course";
 import { CHECKED, DEPART_TABLE } from "../data/facts";
 import { t } from "../i18n";
 import { hotelHref, HOTEL, offer } from "../data/affiliates";
+import { creditOf, spotImg, spotsFor } from "../data/spots";
 
 export const SITE = "https://maybe100478-boop.github.io/korea-in-order/";
 export type Page = { path: string; title: string; description: string; body: string };
@@ -60,6 +61,7 @@ function dayBody(d: Day, path: string): string {
 <h1>Day ${d.id}: ${esc(d.title.en)}</h1>
 <p class="lead">${esc(d.tagline.en)}</p>
 <p class="meta">${d.stops} stops · about ${d.walk} min of walking · ${esc(d.cost.en)}</p>
+${spotsFor(d, false).map(x => { const c = creditOf(x.id); return `<figure class="spot"><img src="${up(path)}${spotImg(x.id)}" alt="${esc(x.name.en)}" loading="lazy" width="1200" height="700"><figcaption><b>${esc(x.name.en)}</b> ${esc(x.line.en)}${c ? `<small><a href="${esc(c.page)}" rel="noopener">Photo: ${esc(c.artist || "Wikimedia Commons")} · ${esc(c.license)}</a></small>` : ""}</figcaption></figure>`; }).join("")}
 <ol class="steps time">${blocks}</ol>
 <p class="box"><b>Next</b> ${esc(d.next.en)}</p>
 ${d.caution ? `<p class="box warn"><b>Careful</b> ${esc(d.caution.en)}</p>` : ""}
@@ -199,6 +201,7 @@ main{max-width:680px;margin:0 auto;padding:20px 16px 56px}a{color:var(--accent)}
 .btn{display:inline-block;margin:14px 0 0;padding:12px 16px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}.btn.wide{display:block;text-align:center}
 .links{padding-left:18px}.links li{margin:6px 0}.days li a{display:block;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--card);margin:8px 0;text-decoration:none;color:var(--ink)}.days span{display:block;color:var(--soft);font-size:14px}
 .tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th,.tbl td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}.tbl th{color:var(--soft);font-weight:600}
+.spot{margin:14px 0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}.spot img{width:100%;height:auto;display:block}.spot figcaption{padding:10px 12px;color:var(--soft)}.spot figcaption b{color:var(--ink);display:block}.spot small{display:block;margin-top:4px;font-size:11px}.spot small a{color:var(--soft)}
 .pager{display:flex;justify-content:space-between;margin-top:20px}
 .offer{display:block;margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--card)}.offer>*{display:block}.offer-label{margin:0;font-size:12px;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}.offer span{color:var(--soft);margin:4px 0}.offer small{color:var(--soft);margin-top:8px}`;
 
