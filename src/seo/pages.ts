@@ -10,25 +10,29 @@ import { t, type Key } from "../i18n";
 import { hotelHref, HOTEL, offer } from "../data/affiliates";
 import { creditOf, spotImg, spotsFor } from "../data/spots";
 import { JA } from "../data/ja-content";
+import { ZH } from "../data/zh-content";
 
 export const SITE = "https://maybe100478-boop.github.io/korea-in-order/";
-export type PL = "en" | "ja";
-export const PAGE_LANGS: PL[] = ["en", "ja"];
+export type PL = "en" | "ja" | "zh";
+export const PAGE_LANGS: PL[] = ["en", "ja", "zh"];
+const DICT: Partial<Record<PL, Record<string, string>>> = { ja: JA, zh: ZH };
+/** hreflang 표기 */
+const HL: Record<PL, string> = { en: "en", ja: "ja", zh: "zh-Hans" };
 /** key = 언어 앞머리를 뺀 주소 (영어·일본어 짝을 찾는 데 씀) */
 export type Page = { path: string; key: string; lang: PL; title: string; description: string; body: string };
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const tx = (L: PL, o: { en: string }) => esc(L === "ja" ? JA[o.en] ?? o.en : o.en);
-const list = (L: PL, a: string[]) => a.map(x => esc(L === "ja" ? JA[x] ?? x : x));
-const X = (L: PL, en: string, ja: string) => (L === "ja" ? ja : en);
-const short = (L: PL, a: Area) => (L === "ja" ? esc(JA[a.name.en] ?? a.name.en) : esc(a.name.en.split("/")[0].trim()));
+const tx = (L: PL, o: { en: string }) => esc(DICT[L]?.[o.en] ?? o.en);
+const list = (L: PL, a: string[]) => a.map(x => esc(DICT[L]?.[x] ?? x));
+const X = (L: PL, en: string, ja: string, zh: string) => (L === "ja" ? ja : L === "zh" ? zh : en);
+const short = (L: PL, a: Area) => (L === "en" ? esc(a.name.en.split("/")[0].trim()) : esc(DICT[L]?.[a.name.en] ?? a.name.en));
 const tt = (L: PL, k: Key) => esc(t(L, k));
 const ROW: Record<string, Key> = { fastest: "s6.fastest", cheapest: "s6.cheapest", door: "s6.door", taxi: "s6.taxi", late: "s6.late", note: "s6.note" };
 const BRAND = " | Korea in Order";
 
 /** 페이지 깊이만큼 ../ (사이트 맨 위로 가는 상대 주소) */
 const up = (path: string) => "../".repeat(path.split("/").filter(Boolean).length);
-const pre = (L: PL) => (L === "ja" ? "ja/" : "");
+const pre = (L: PL) => (L === "en" ? "" : L + "/");
 
 function page(L: PL, key: string, title: string, description: string, body: string): Page {
   return { path: pre(L) + key, key, lang: L, title: title + BRAND, description, body };
@@ -37,7 +41,7 @@ function page(L: PL, key: string, title: string, description: string, body: stri
 function hotelBox(L: PL, a: Area): string {
   const href = hotelHref(a.name.en, L);
   if (!href) return "";
-  return `<aside class="offer"><p class="offer-label">${tt(L, "aff.label")}</p><b>${esc(t(L, "aff.hotel_title", { area: L === "ja" ? JA[a.name.en] ?? a.name.en : a.name.en.split("/")[0].trim() }))}</b>
+  return `<aside class="offer"><p class="offer-label">${tt(L, "aff.label")}</p><b>${esc(t(L, "aff.hotel_title", { area: L === "en" ? a.name.en.split("/")[0].trim() : DICT[L]?.[a.name.en] ?? a.name.en }))}</b>
 <span>${tt(L, "aff.hotel_note")}</span>
 <a class="btn" href="${esc(href)}" target="_blank" rel="sponsored noopener">${esc(t(L, "aff.cta", { partner: HOTEL.partner }))} →</a>
 <small>${tt(L, "aff.disclosure")}</small></aside>`;
@@ -51,7 +55,7 @@ function offerBox(L: PL, id: string): string {
 <small>${tt(L, "aff.disclosure")}</small></aside>`;
 }
 
-const crumb = (L: PL, depth: string, ...rest: string[]) => `<p class="crumb"><a href="${depth}guide/">${X(L, "Seoul guides", "ソウル旅行ガイド")}</a>${rest.map(r => ` › ${r}`).join("")}</p>`;
+const crumb = (L: PL, depth: string, ...rest: string[]) => `<p class="crumb"><a href="${depth}guide/">${X(L, "Seoul guides", "ソウル旅行ガイド", "首尔旅行指南")}</a>${rest.map(r => ` › ${r}`).join("")}</p>`;
 
 function airportPage(L: PL, a: Area): Page {
   const key = `airport/${a.id}/`;
@@ -59,23 +63,22 @@ function airportPage(L: PL, a: Area): Page {
   const name = short(L, a);
   const steps = a.steps.map((s, i) => `<li><span class="n">${i + 1}</span><div><b>${tx(L, s.title)}</b>${s.detail ? `<p>${tx(L, s.detail)}</p>` : ""}</div></li>`).join("");
   const rows = a.rows.map(r => `<div class="row${r.warn ? " warn" : ""}"><dt>${r.label ? tx(L, r.label) : tt(L, ROW[r.kind])}</dt><dd>${tx(L, r.text)}</dd></div>`).join("");
-  const others = AREAS.filter(x => x.id !== a.id).map(x => `<li><a href="../${x.id}/">${X(L, `Incheon Airport to ${short(L, x)}`, `仁川空港から${short(L, x)}へ`)}</a></li>`).join("");
+  const others = AREAS.filter(x => x.id !== a.id).map(x => `<li><a href="../${x.id}/">${X(L, `Incheon Airport to ${short(L, x)}`, `仁川空港から${short(L, x)}へ`, `仁川机场到${short(L, x)}`)}</a></li>`).join("");
   return page(L, key,
-    X(L, `Incheon Airport to ${name}: fastest, cheapest and late-night options`, `仁川空港から${name}への行き方：いちばん速い・安い・深夜の方法`),
-    X(L, `How to get from Incheon Airport (ICN) to ${a.name.en} in Seoul: the fastest train, the cheapest way, the bus to your door, taxi fares and what to do if you land late. Fares checked ${CHECKED}.`,
-      `仁川空港からソウル・${name}への行き方。いちばん速い列車、いちばん安い方法、ホテル前まで行くバス、タクシー料金、遅く着いたときの方法まで。運賃確認日 ${CHECKED}。`),
-    `${crumb(L, "../../", X(L, "Airport to hotel", "空港からホテルへ"))}
-<h1>${X(L, `Incheon Airport to ${esc(a.name.en)}`, `仁川空港 → ${name}`)}</h1>
-<p class="lead">${X(L, `Staying in ${name}? Here is the whole ride from the arrival gate to your hotel, in order.`, `${name}に泊まりますか？到着ゲートからホテルまで、順番にすべて書いてあります。`)}</p>
-<h2>${X(L, "Fastest way", "いちばん速い行き方")}</h2><ol class="steps">${steps}</ol>
-<h2>${X(L, "Other ways", "ほかの行き方")}</h2><dl class="rows">${rows}</dl>
+    X(L, `Incheon Airport to ${name}: fastest, cheapest and late-night options`, `仁川空港から${name}への行き方：いちばん速い・安い・深夜の方法`, `仁川机场到${name}怎么走：最快、最便宜和深夜的方法`),
+    X(L, `How to get from Incheon Airport (ICN) to ${a.name.en} in Seoul: the fastest train, the cheapest way, the bus to your door, taxi fares and what to do if you land late. Fares checked ${CHECKED}.`, `仁川空港からソウル・${name}への行き方。いちばん速い列車、いちばん安い方法、ホテル前まで行くバス、タクシー料金、遅く着いたときの方法まで。運賃確認日 ${CHECKED}。`, `从仁川机场到首尔${name}怎么走：最快的列车、最便宜的方法、到酒店门口的巴士、出租车价格，以及晚到时怎么办。票价核对日期 ${CHECKED}。`),
+    `${crumb(L, "../../", X(L, "Airport to hotel", "空港からホテルへ", "从机场到酒店"))}
+<h1>${X(L, `Incheon Airport to ${esc(a.name.en)}`, `仁川空港 → ${name}`, `仁川机场 → ${name}`)}</h1>
+<p class="lead">${X(L, `Staying in ${name}? Here is the whole ride from the arrival gate to your hotel, in order.`, `${name}に泊まりますか？到着ゲートからホテルまで、順番にすべて書いてあります。`, `住在${name}？从到达口到酒店，按顺序全部写好了。`)}</p>
+<h2>${X(L, "Fastest way", "いちばん速い行き方", "最快的走法")}</h2><ol class="steps">${steps}</ol>
+<h2>${X(L, "Other ways", "ほかの行き方", "其他走法")}</h2><dl class="rows">${rows}</dl>
 <p class="box"><b>${tt(L, "s5.next")}</b> ${tx(L, a.next)}</p>
 ${hotelBox(L, a)}
 <div class="driver"><small>${tt(L, "s6.show_driver")}</small><b lang="ko">${esc(a.naver)}</b></div>
-<a class="btn wide" href="${up(path)}#/${L}/airport/${a.id}">${X(L, "Open the step-by-step card →", "アプリで手順カードを開く →")}</a>
+<a class="btn wide" href="${up(path)}#/${L}/airport/${a.id}">${X(L, "Open the step-by-step card →", "アプリで手順カードを開く →", "在应用中打开步骤卡片 →")}</a>
 <a class="btn ghost wide" href="${esc(naverUrl(a.naver))}" target="_blank" rel="noopener">${tt(L, "s6.open_map")} (${esc(a.naver)})</a>
-<p class="fine">${tt(L, "s6.planned")} ${X(L, `Fares checked ${CHECKED}.`, `運賃確認日 ${CHECKED}。`)}</p>
-<h2>${X(L, "Staying somewhere else?", "ほかのエリアに泊まるなら")}</h2><ul class="links">${others}</ul>`);
+<p class="fine">${tt(L, "s6.planned")} ${X(L, `Fares checked ${CHECKED}.`, `運賃確認日 ${CHECKED}。`, `票价核对日期 ${CHECKED}。`)}</p>
+<h2>${X(L, "Staying somewhere else?", "ほかのエリアに泊まるなら", "住在其他区域？")}</h2><ul class="links">${others}</ul>`);
 }
 
 function dayPage(L: PL, d: Day): Page {
@@ -83,15 +86,15 @@ function dayPage(L: PL, d: Day): Page {
   const path = pre(L) + key;
   const blocks = d.blocks.map(b => `<li><span class="t">${esc(b.t)}</span><div><b>${tx(L, b.title)}</b>${b.detail ? `<p>${tx(L, b.detail)}</p>` : ""}</div></li>`).join("");
   const tips = d.tips.en.length ? `<h2>${tt(L, "s5.tips")}</h2><ul>${list(L, d.tips.en).map(x => `<li>${x}</li>`).join("")}</ul>` : "";
-  const dn = (n: number) => X(L, `Day ${n}`, `${n}日目`);
-  const all = X(L, "All 7 days", "7日間すべて");
+  const dn = (n: number) => X(L, `Day ${n}`, `${n}日目`, `第${n}天`);
+  const all = X(L, "All 7 days", "7日間すべて", "全部7天");
   const prev = d.id > 1 ? `<a href="../day-${d.id - 1}/">← ${dn(d.id - 1)}</a>` : `<a href="../">${all}</a>`;
   const next = d.id < DAYS.length ? `<a href="../day-${d.id + 1}/">${dn(d.id + 1)} →</a>` : `<a href="../">${all}</a>`;
   const spots = spotsFor(d, false).map(x => { const c = creditOf(x.id); return `<figure class="spot"><img src="${up(path)}${spotImg(x.id)}" alt="${tx(L, x.name)}" loading="lazy" width="1200" height="700"><figcaption><b>${tx(L, x.name)}</b> ${tx(L, x.line)}${c ? `<small><a href="${esc(c.page)}" rel="noopener">Photo: ${esc(c.artist || "Wikimedia Commons")} · ${esc(c.license)}</a></small>` : ""}</figcaption></figure>`; }).join("");
   return page(L, key,
-    X(L, `Seoul itinerary Day ${d.id}: ${d.title.en}`, `ソウル旅行${d.id}日目：${JA[d.title.en] ?? d.title.en}`),
-    X(L, `Day ${d.id} of a 7-day first-time Seoul itinerary: ${d.tagline.en} Times, transit and costs in order.`, `はじめてのソウル7日間プランの${d.id}日目：${JA[d.tagline.en] ?? d.tagline.en} 時間・移動・費用を順番に。`),
-    `${crumb(L, "../../", `<a href="../">${X(L, "7-day Seoul itinerary", "ソウル7日間プラン")}</a>`)}
+    X(L, `Seoul itinerary Day ${d.id}: ${d.title.en}`, `ソウル旅行${d.id}日目：${JA[d.title.en] ?? d.title.en}`, `首尔旅行第${d.id}天：${ZH[d.title.en] ?? d.title.en}`),
+    X(L, `Day ${d.id} of a 7-day first-time Seoul itinerary: ${d.tagline.en} Times, transit and costs in order.`, `はじめてのソウル7日間プランの${d.id}日目：${JA[d.tagline.en] ?? d.tagline.en} 時間・移動・費用を順番に。`, `首次首尔7日游第${d.id}天：${ZH[d.tagline.en] ?? d.tagline.en} 时间、交通、花费按顺序写好。`),
+    `${crumb(L, "../../", `<a href="../">${X(L, "7-day Seoul itinerary", "ソウル7日間プラン", "首尔7日游")}</a>`)}
 <h1>${dn(d.id)}: ${tx(L, d.title)}</h1>
 <p class="lead">${tx(L, d.tagline)}</p>
 <p class="meta">${esc(t(L, "s4.day_meta", { stops: d.stops, walk: d.walk }))} · ${tx(L, d.cost)}</p>
@@ -99,25 +102,24 @@ ${spots}
 <ol class="steps time">${blocks}</ol>
 <p class="box"><b>${tt(L, "s5.next")}</b> ${tx(L, d.next)}</p>
 ${d.caution ? `<p class="box warn"><b>${tt(L, "s5.caution")}</b> ${tx(L, d.caution)}</p>` : ""}
-${d.rain ? `<p class="box"><b>${X(L, "If it rains", "雨なら")}</b> ${tx(L, d.rain)}</p>` : ""}
+${d.rain ? `<p class="box"><b>${X(L, "If it rains", "雨なら", "下雨的话")}</b> ${tx(L, d.rain)}</p>` : ""}
 ${tips}
-<a class="btn wide" href="${up(path)}#/${L}/first/7/${d.id}">${X(L, "Open this day in the app →", "アプリでこの日を開く →")}</a>
+<a class="btn wide" href="${up(path)}#/${L}/first/7/${d.id}">${X(L, "Open this day in the app →", "アプリでこの日を開く →", "在应用中打开这一天 →")}</a>
 <nav class="pager">${prev}${next}</nav>`);
 }
 
 function itineraryPage(L: PL): Page {
   const key = "seoul-itinerary/";
-  const items = DAYS.map(d => `<li><a href="day-${d.id}/"><b>${X(L, `Day ${d.id}`, `${d.id}日目`)}: ${tx(L, d.title)}</b><span>${tx(L, d.tagline)}</span></a></li>`).join("");
+  const items = DAYS.map(d => `<li><a href="day-${d.id}/"><b>${X(L, `Day ${d.id}`, `${d.id}日目`, `第${d.id}天`)}: ${tx(L, d.title)}</b><span>${tx(L, d.tagline)}</span></a></li>`).join("");
   return page(L, key,
-    X(L, "7-day Seoul itinerary for first-timers, written in order", "はじめてのソウル7日間プラン：順番どおりに"),
-    X(L, "A first-time Seoul trip in 7 days: from Incheon Airport to palaces, markets and neighborhoods, with times, transit and costs for each day. Fits 3 to 14 days.",
-      "はじめてのソウル旅行を7日間で。仁川空港から宮殿、市場、街歩きまで、毎日の時間・移動・費用つき。3〜14日にも合わせられます。"),
+    X(L, "7-day Seoul itinerary for first-timers, written in order", "はじめてのソウル7日間プラン：順番どおりに", "首次首尔7日游：按顺序走"),
+    X(L, "A first-time Seoul trip in 7 days: from Incheon Airport to palaces, markets and neighborhoods, with times, transit and costs for each day. Fits 3 to 14 days.", "はじめてのソウル旅行を7日間で。仁川空港から宮殿、市場、街歩きまで、毎日の時間・移動・費用つき。3〜14日にも合わせられます。", "第一次来首尔，7天玩转。从仁川机场到宫殿、市场、街区，每天的时间、交通和花费都写好了。3到14天也能调整。"),
     `${crumb(L, "../")}
-<h1>${X(L, "7-day Seoul itinerary for first-timers", "はじめてのソウル7日間プラン")}</h1>
-<p class="lead">${X(L, "One week, written as a to-do list. Each day has times, transit and what it costs. It assumes a hotel in central Seoul and an afternoon arrival.", "1週間をやることリストにしました。毎日の時間・移動・費用つき。ソウル中心部のホテル、午後到着が前提です。")}</p>
+<h1>${X(L, "7-day Seoul itinerary for first-timers", "はじめてのソウル7日間プラン", "首次首尔7日游")}</h1>
+<p class="lead">${X(L, "One week, written as a to-do list. Each day has times, transit and what it costs. It assumes a hotel in central Seoul and an afternoon arrival.", "1週間をやることリストにしました。毎日の時間・移動・費用つき。ソウル中心部のホテル、午後到着が前提です。", "把一周写成待办清单。每天都有时间、交通和花费。前提是住在首尔市中心、下午到达。")}</p>
 <ol class="days">${items}</ol>
-<a class="btn wide" href="${up(pre(L) + key)}#/${L}/first">${X(L, "Make it fit your dates (3–14 days) →", "日数に合わせる（3〜14日）→")}</a>
-<p class="fine">${X(L, `Fares checked ${CHECKED}.`, `運賃確認日 ${CHECKED}。`)}</p>`);
+<a class="btn wide" href="${up(pre(L) + key)}#/${L}/first">${X(L, "Make it fit your dates (3–14 days) →", "日数に合わせる（3〜14日）→", "按你的天数调整（3–14天）→")}</a>
+<p class="fine">${X(L, `Fares checked ${CHECKED}.`, `運賃確認日 ${CHECKED}。`, `票价核对日期 ${CHECKED}。`)}</p>`);
 }
 
 function departPage(L: PL): Page {
@@ -125,29 +127,27 @@ function departPage(L: PL): Page {
   const rows = DEPART_TABLE.map(r => `<tr><td>${r.flight}</td><td><b>${r.leave}</b></td><td>${r.train ?? tt(L, "s5.depart_taxi")}</td><td>${r.arrive}</td></tr>`).join("");
   const last = DAYS[DAYS.length - 1];
   return page(L, key,
-    X(L, "When to leave Seoul for Incheon Airport, by flight time", "ソウルから仁川空港へ何時に出るか（フライト時間別）"),
-    X(L, "Find your flight time and see when to leave your Seoul hotel, which AREX express train to take from Seoul Station, and when you reach Terminal 1 or 2.",
-      "フライトの時間から、ソウルのホテルを何時に出るか、ソウル駅から乗るAREX直通列車、第1・第2ターミナルに着く時間がわかります。"),
+    X(L, "When to leave Seoul for Incheon Airport, by flight time", "ソウルから仁川空港へ何時に出るか（フライト時間別）", "从首尔几点出发去仁川机场（按航班时间）"),
+    X(L, "Find your flight time and see when to leave your Seoul hotel, which AREX express train to take from Seoul Station, and when you reach Terminal 1 or 2.", "フライトの時間から、ソウルのホテルを何時に出るか、ソウル駅から乗るAREX直通列車、第1・第2ターミナルに着く時間がわかります。", "按航班时间查：几点离开首尔的酒店、从首尔站坐哪班AREX直达列车、几点到第1或第2航站楼。"),
     `${crumb(L, "../")}
-<h1>${X(L, "When to leave Seoul for Incheon Airport", "ソウルから仁川空港へ、何時に出る？")}</h1>
-<p class="lead">${X(L, "For international flights, be at the airport 3 hours before departure. This table works backwards from your flight, assuming a hotel in central Seoul (Myeongdong, about 35 minutes to Seoul Station) and the AREX express train.", "国際線は出発3時間前に空港へ。この表はフライト時間から逆算しています。ソウル中心部（明洞、ソウル駅まで約35分）のホテルとAREX直通列車が前提です。")}</p>
-<table class="tbl"><thead><tr><th>${tt(L, "s5.depart_flight")}</th><th>${tt(L, "s5.depart_leave")}</th><th>${X(L, "Express from Seoul Station", "ソウル駅発の直通")}</th><th>${X(L, "Arrive T1 / T2", "第1 / 第2着")}</th></tr></thead><tbody>${rows}</tbody></table>
-<p class="box"><b>${X(L, "Early flight?", "早朝の便？")}</b> ${X(L, "The first express train is too late for a 9:00 flight. Take a taxi, or stay near the airport the night before.", "9時の便には直通の始発では間に合いません。タクシーか、前の晩は空港の近くに泊まりましょう。")}</p>
+<h1>${X(L, "When to leave Seoul for Incheon Airport", "ソウルから仁川空港へ、何時に出る？", "从首尔去仁川机场，几点出发？")}</h1>
+<p class="lead">${X(L, "For international flights, be at the airport 3 hours before departure. This table works backwards from your flight, assuming a hotel in central Seoul (Myeongdong, about 35 minutes to Seoul Station) and the AREX express train.", "国際線は出発3時間前に空港へ。この表はフライト時間から逆算しています。ソウル中心部（明洞、ソウル駅まで約35分）のホテルとAREX直通列車が前提です。", "国际航班提前3小时到机场。这张表从航班时间倒推，前提是住在首尔市中心（明洞，到首尔站约35分钟）并坐AREX直达列车。")}</p>
+<table class="tbl"><thead><tr><th>${tt(L, "s5.depart_flight")}</th><th>${tt(L, "s5.depart_leave")}</th><th>${X(L, "Express from Seoul Station", "ソウル駅発の直通", "首尔站发直达")}</th><th>${X(L, "Arrive T1 / T2", "第1 / 第2着", "到第1 / 第2航站楼")}</th></tr></thead><tbody>${rows}</tbody></table>
+<p class="box"><b>${X(L, "Early flight?", "早朝の便？", "早班机？")}</b> ${X(L, "The first express train is too late for a 9:00 flight. Take a taxi, or stay near the airport the night before.", "9時の便には直通の始発では間に合いません。タクシーか、前の晩は空港の近くに泊まりましょう。", "9点的航班坐直达首班车来不及。坐出租车，或者前一晚住在机场附近。")}</p>
 ${last.caution ? `<p class="box warn"><b>${tt(L, "s5.caution")}</b> ${tx(L, last.caution)}</p>` : ""}
-<a class="btn wide" href="${up(pre(L) + key)}#/${L}/first/7/${last.id}">${X(L, "Open your last day in the app →", "アプリで最終日を開く →")}</a>
-<p class="fine">${X(L, `Planned times. Check the AREX timetable on the day. Checked ${CHECKED}.`, `予定の時刻です。当日はAREXの時刻表を確認してください。確認日 ${CHECKED}。`)}</p>
-<h2>${X(L, "Arriving instead?", "到着の日は？")}</h2><ul class="links">${AREAS.slice(0, 5).map(a => `<li><a href="../airport/${a.id}/">${X(L, `Incheon Airport to ${short(L, a)}`, `仁川空港から${short(L, a)}へ`)}</a></li>`).join("")}<li><a href="../guide/">${X(L, "All 10 hotel areas", "ホテルエリア10か所すべて")}</a></li></ul>`);
+<a class="btn wide" href="${up(pre(L) + key)}#/${L}/first/7/${last.id}">${X(L, "Open your last day in the app →", "アプリで最終日を開く →", "在应用中打开最后一天 →")}</a>
+<p class="fine">${X(L, `Planned times. Check the AREX timetable on the day. Checked ${CHECKED}.`, `予定の時刻です。当日はAREXの時刻表を確認してください。確認日 ${CHECKED}。`, `这是计划时间，当天请查看AREX时刻表。核对日期 ${CHECKED}。`)}</p>
+<h2>${X(L, "Arriving instead?", "到着の日は？", "到达那天呢？")}</h2><ul class="links">${AREAS.slice(0, 5).map(a => `<li><a href="../airport/${a.id}/">${X(L, `Incheon Airport to ${short(L, a)}`, `仁川空港から${short(L, a)}へ`, `仁川机场到${short(L, a)}`)}</a></li>`).join("")}<li><a href="../guide/">${X(L, "All 10 hotel areas", "ホテルエリア10か所すべて", "全部10个酒店区域")}</a></li></ul>`);
 }
 
 function firstStepsPage(L: PL): Page {
   const key = "first-day-in-korea/";
   const sec = (title: Key, ...lines: Key[]) => `<h2>${tt(L, title)}</h2>${lines.map(l => `<p>${tt(L, l)}</p>`).join("")}`;
   return page(L, key,
-    X(L, "First day in Korea: money, T-money card, eSIM and help numbers", "韓国旅行の初日：お金・T-money・eSIM・困ったときの番号"),
-    X(L, "What to sort out on your first day in Korea: cards vs cash, buying a T-money transit card, getting online with an eSIM, hotel check-in, and the numbers to call for help.",
-      "韓国に着いた日にやること。カードと現金、T-money交通カードの買い方、eSIMでネット接続、ホテルのチェックイン、困ったときの電話番号。"),
+    X(L, "First day in Korea: money, T-money card, eSIM and help numbers", "韓国旅行の初日：お金・T-money・eSIM・困ったときの番号", "韩国旅行第一天：钱、T-money、eSIM和求助电话"),
+    X(L, "What to sort out on your first day in Korea: cards vs cash, buying a T-money transit card, getting online with an eSIM, hotel check-in, and the numbers to call for help.", "韓国に着いた日にやること。カードと現金、T-money交通カードの買い方、eSIMでネット接続、ホテルのチェックイン、困ったときの電話番号。", "到韩国第一天要做的事：刷卡还是现金、怎么买T-money交通卡、用eSIM上网、酒店入住，以及求助电话。"),
     `${crumb(L, "../")}
-<h1>${X(L, "First day in Korea: the short list", "韓国旅行の初日：これだけ")}</h1>
+<h1>${X(L, "First day in Korea: the short list", "韓国旅行の初日：これだけ", "韩国旅行第一天：就这几件事")}</h1>
 <p class="lead">${tt(L, "s7.sub")}</p>
 ${sec("s7.money_title", "s7.money_1", "s7.money_2")}
 ${sec("s7.card_title", "s7.card_1", "s7.card_2")}${offerBox(L, "card")}
@@ -157,45 +157,43 @@ ${sec("s7.taxi_title", "s7.taxi_1", "s7.taxi_2")}
 <h2>${tt(L, "s7.help_title")}</h2>
 <ul class="links"><li><a href="tel:1330"><b>1330</b></a> ${tt(L, "s7.help_1330")}</li><li><a href="tel:1345"><b>1345</b></a> ${tt(L, "s7.help_1345")}</li><li><a href="tel:112"><b>112</b></a> ${tt(L, "s7.help_112")}</li><li><a href="tel:119"><b>119</b></a> ${tt(L, "s7.help_119")}</li></ul>
 <p>${tt(L, "s7.pharmacy")}</p>
-<a class="btn wide" href="${up(pre(L) + key)}#/${L}/start">${X(L, "Open First steps in the app →", "アプリで「はじめの一歩」を開く →")}</a>
-<h2>${tt(L, "s5.next")}</h2><ul class="links"><li><a href="../before-you-fly-korea/">${X(L, "Before you fly: e-Arrival Card, K-ETA, apps", "出発前に：e-Arrival Card・K-ETA・アプリ")}</a></li><li><a href="../airport/myeongdong/">${X(L, "Incheon Airport to your hotel", "仁川空港からホテルへ")}</a></li><li><a href="../seoul-itinerary/">${X(L, "7-day Seoul itinerary", "ソウル7日間プラン")}</a></li></ul>`);
+<a class="btn wide" href="${up(pre(L) + key)}#/${L}/start">${X(L, "Open First steps in the app →", "アプリで「はじめの一歩」を開く →", "在应用中打开「第一步」→")}</a>
+<h2>${tt(L, "s5.next")}</h2><ul class="links"><li><a href="../before-you-fly-korea/">${X(L, "Before you fly: e-Arrival Card, K-ETA, apps", "出発前に：e-Arrival Card・K-ETA・アプリ", "出发前：e-Arrival Card、K-ETA、应用")}</a></li><li><a href="../airport/myeongdong/">${X(L, "Incheon Airport to your hotel", "仁川空港からホテルへ", "从仁川机场到酒店")}</a></li><li><a href="../seoul-itinerary/">${X(L, "7-day Seoul itinerary", "ソウル7日間プラン", "首尔7日游")}</a></li></ul>`);
 }
 
 function beforePage(L: PL): Page {
   const key = "before-you-fly-korea/";
   return page(L, key,
-    X(L, "Before you fly to Korea: e-Arrival Card, K-ETA, eSIM and apps", "韓国へ出発する前に：e-Arrival Card・K-ETA・eSIM・アプリ"),
-    X(L, "The short checklist before a first trip to Korea: submit the free e-Arrival Card in the 3 days before landing, check K-ETA, get an eSIM, and install Naver Map, Papago and Kakao T.",
-      "はじめての韓国旅行の前にやること。到着前3日以内に無料のe-Arrival Cardを提出、K-ETAの確認、eSIMの準備、Naver Map・Papago・Kakao Tのインストール。"),
+    X(L, "Before you fly to Korea: e-Arrival Card, K-ETA, eSIM and apps", "韓国へ出発する前に：e-Arrival Card・K-ETA・eSIM・アプリ", "去韩国之前：e-Arrival Card、K-ETA、eSIM和应用"),
+    X(L, "The short checklist before a first trip to Korea: submit the free e-Arrival Card in the 3 days before landing, check K-ETA, get an eSIM, and install Naver Map, Papago and Kakao T.", "はじめての韓国旅行の前にやること。到着前3日以内に無料のe-Arrival Cardを提出、K-ETAの確認、eSIMの準備、Naver Map・Papago・Kakao Tのインストール。", "第一次去韩国前的清单：到达前3天内提交免费的e-Arrival Card，确认K-ETA，准备eSIM，装好Naver Map、Papago和Kakao T。"),
     `${crumb(L, "../")}
-<h1>${X(L, "Before you fly to Korea", "韓国へ出発する前に")}</h1>
-<p class="lead">${X(L, "Four things to do at home. Each takes a few minutes.", "家でやることは4つ。どれも数分で終わります。")}</p>
+<h1>${X(L, "Before you fly to Korea", "韓国へ出発する前に", "去韩国之前")}</h1>
+<p class="lead">${X(L, "Four things to do at home. Each takes a few minutes.", "家でやることは4つ。どれも数分で終わります。", "在家要做4件事，每件几分钟。")}</p>
 <h2>1. e-Arrival Card</h2><p>${tt(L, "s7.before_arrival")}</p>
 <p><a href="https://www.e-arrivalcard.go.kr" target="_blank" rel="noopener">${tt(L, "s7.before_arrival_link")}</a></p>
 <h2>2. K-ETA</h2><p>${tt(L, "s7.before_keta")}</p>
 <p><a href="https://www.k-eta.go.kr" target="_blank" rel="noopener">${tt(L, "s7.before_keta_link")}</a></p>
 <h2>3. ${tt(L, "s7.net_title")}</h2><p>${tt(L, "s7.net_1")} ${tt(L, "s7.net_2")}</p>${offerBox(L, "esim")}
 <h2>4. ${tt(L, "s7.apps_title")}</h2><ul><li>${tt(L, "s7.app_naver")}</li><li>${tt(L, "s7.app_papago")}</li><li>${tt(L, "s7.app_kakaot")}</li></ul>
-<a class="btn wide" href="${up(pre(L) + key)}#/${L}/start">${X(L, "Open Essentials in the app →", "アプリで「準備」を開く →")}</a>
-<p class="fine">${X(L, "Entry rules change. Always check the official sites above before you travel. Checked 2026-12-20.", "入国のルールは変わります。出発前に必ず上の公式サイトで確認してください。確認日 2026-12-20。")}</p>
-<h2>${tt(L, "s5.next")}</h2><ul class="links"><li><a href="../first-day-in-korea/">${X(L, "First day in Korea", "韓国旅行の初日")}</a></li><li><a href="../airport/myeongdong/">${X(L, "Incheon Airport to your hotel", "仁川空港からホテルへ")}</a></li><li><a href="../seoul-itinerary/">${X(L, "7-day Seoul itinerary", "ソウル7日間プラン")}</a></li></ul>`);
+<a class="btn wide" href="${up(pre(L) + key)}#/${L}/start">${X(L, "Open Essentials in the app →", "アプリで「準備」を開く →", "在应用中打开「准备」→")}</a>
+<p class="fine">${X(L, "Entry rules change. Always check the official sites above before you travel. Checked 2026-12-20.", "入国のルールは変わります。出発前に必ず上の公式サイトで確認してください。確認日 2026-12-20。", "入境规定会变。出发前一定要在上面的官方网站确认。核对日期 2026-12-20。")}</p>
+<h2>${tt(L, "s5.next")}</h2><ul class="links"><li><a href="../first-day-in-korea/">${X(L, "First day in Korea", "韓国旅行の初日", "韩国旅行第一天")}</a></li><li><a href="../airport/myeongdong/">${X(L, "Incheon Airport to your hotel", "仁川空港からホテルへ", "从仁川机场到酒店")}</a></li><li><a href="../seoul-itinerary/">${X(L, "7-day Seoul itinerary", "ソウル7日間プラン", "首尔7日游")}</a></li></ul>`);
 }
 
 function guidePage(L: PL): Page {
   const key = "guide/";
-  const areas = AREAS.map(a => `<li><a href="../airport/${a.id}/">${X(L, `Incheon Airport to ${short(L, a)}`, `仁川空港から${short(L, a)}へ`)}</a></li>`).join("");
+  const areas = AREAS.map(a => `<li><a href="../airport/${a.id}/">${X(L, `Incheon Airport to ${short(L, a)}`, `仁川空港から${short(L, a)}へ`, `仁川机场到${short(L, a)}`)}</a></li>`).join("");
   return page(L, key,
-    X(L, "Seoul travel guides: airport to hotel, 7-day itinerary", "ソウル旅行ガイド：空港からホテルへ、7日間プラン"),
-    X(L, "Practical Seoul guides for first-time visitors: how to get from Incheon Airport to 10 hotel areas, and a 7-day itinerary with times and costs.",
-      "はじめてのソウル旅行の実用ガイド。仁川空港からホテルエリア10か所への行き方と、時間・費用つきの7日間プラン。"),
-    `<h1>${X(L, "Seoul guides", "ソウル旅行ガイド")}</h1>
-<p class="lead">${X(L, "For a first trip to Korea. Everything in the order you will need it.", "はじめての韓国旅行のために。必要になる順番に並べました。")}</p>
-<h2>${X(L, "Incheon Airport to your hotel", "仁川空港からホテルへ")}</h2><ul class="links">${areas}</ul>
-<h2>${X(L, "Before you fly", "出発前に")}</h2><ul class="links"><li><a href="../before-you-fly-korea/">${X(L, "e-Arrival Card, K-ETA, eSIM, apps", "e-Arrival Card・K-ETA・eSIM・アプリ")}</a></li></ul>
-<h2>${X(L, "Your first day", "到着した日")}</h2><ul class="links"><li><a href="../first-day-in-korea/">${X(L, "First day in Korea: money, T-money, eSIM, help", "韓国旅行の初日：お金・T-money・eSIM・困ったとき")}</a></li></ul>
-<h2>${X(L, "What to do each day", "毎日の予定")}</h2><ul class="links"><li><a href="../seoul-itinerary/">${X(L, "7-day Seoul itinerary for first-timers", "はじめてのソウル7日間プラン")}</a></li></ul>
-<h2>${X(L, "Going home", "帰国の日")}</h2><ul class="links"><li><a href="../seoul-to-incheon-airport/">${X(L, "When to leave Seoul for Incheon Airport", "ソウルから仁川空港へ何時に出るか")}</a></li></ul>
-<a class="btn wide" href="${up(pre(L) + key)}#/${L}">${X(L, "Open Korea in Order →", "Korea in Orderを開く →")}</a>`);
+    X(L, "Seoul travel guides: airport to hotel, 7-day itinerary", "ソウル旅行ガイド：空港からホテルへ、7日間プラン", "首尔旅行指南：从机场到酒店、7日游行程"),
+    X(L, "Practical Seoul guides for first-time visitors: how to get from Incheon Airport to 10 hotel areas, and a 7-day itinerary with times and costs.", "はじめてのソウル旅行の実用ガイド。仁川空港からホテルエリア10か所への行き方と、時間・費用つきの7日間プラン。", "第一次去首尔的实用指南：从仁川机场到10个酒店区域的走法，以及含时间和花费的7日游行程。"),
+    `<h1>${X(L, "Seoul guides", "ソウル旅行ガイド", "首尔旅行指南")}</h1>
+<p class="lead">${X(L, "For a first trip to Korea. Everything in the order you will need it.", "はじめての韓国旅行のために。必要になる順番に並べました。", "为第一次去韩国的你准备。按需要的顺序排好了。")}</p>
+<h2>${X(L, "Incheon Airport to your hotel", "仁川空港からホテルへ", "从仁川机场到酒店")}</h2><ul class="links">${areas}</ul>
+<h2>${X(L, "Before you fly", "出発前に", "出发前")}</h2><ul class="links"><li><a href="../before-you-fly-korea/">${X(L, "e-Arrival Card, K-ETA, eSIM, apps", "e-Arrival Card・K-ETA・eSIM・アプリ", "e-Arrival Card、K-ETA、eSIM、应用")}</a></li></ul>
+<h2>${X(L, "Your first day", "到着した日", "到达那天")}</h2><ul class="links"><li><a href="../first-day-in-korea/">${X(L, "First day in Korea: money, T-money, eSIM, help", "韓国旅行の初日：お金・T-money・eSIM・困ったとき", "韩国旅行第一天：钱、T-money、eSIM、求助")}</a></li></ul>
+<h2>${X(L, "What to do each day", "毎日の予定", "每天的行程")}</h2><ul class="links"><li><a href="../seoul-itinerary/">${X(L, "7-day Seoul itinerary for first-timers", "はじめてのソウル7日間プラン", "首次首尔7日游")}</a></li></ul>
+<h2>${X(L, "Going home", "帰国の日", "回国那天")}</h2><ul class="links"><li><a href="../seoul-to-incheon-airport/">${X(L, "When to leave Seoul for Incheon Airport", "ソウルから仁川空港へ何時に出るか", "从首尔几点出发去仁川机场")}</a></li></ul>
+<a class="btn wide" href="${up(pre(L) + key)}#/${L}">${X(L, "Open Korea in Order →", "Korea in Orderを開く →", "打开Korea in Order →")}</a>`);
 }
 
 export function seoPages(): Page[] {
@@ -222,11 +220,12 @@ main{max-width:680px;margin:0 auto;padding:20px 16px 56px}a{color:var(--accent)}
 export function renderPage(p: Page): string {
   const root = up(p.path);
   const url = SITE + p.path;
-  const alt = PAGE_LANGS.map(L => `<link rel="alternate" hreflang="${L}" href="${SITE}${pre(L)}${p.key}">`).join("") + `<link rel="alternate" hreflang="x-default" href="${SITE}${p.key}">`;
-  const other = p.lang === "ja" ? `<a class="lang" href="${root}${p.key}">English</a>` : `<a class="lang" href="${root}ja/${p.key}">日本語</a>`;
+  const alt = PAGE_LANGS.map(L => `<link rel="alternate" hreflang="${HL[L]}" href="${SITE}${pre(L)}${p.key}">`).join("") + `<link rel="alternate" hreflang="x-default" href="${SITE}${p.key}">`;
+  const NAMES: Record<PL, string> = { en: "English", ja: "日本語", zh: "中文" };
+  const other = `<span class="lang">${PAGE_LANGS.filter(L => L !== p.lang).map(L => `<a href="${root}${pre(L)}${p.key}">${NAMES[L]}</a>`).join(" · ")}</span>`;
   const ld = { "@context": "https://schema.org", "@type": "Article", headline: p.title.replace(BRAND, ""), description: p.description, dateModified: CHECKED, inLanguage: p.lang, mainEntityOfPage: url, publisher: { "@type": "Organization", name: "Korea in Order" } };
   return `<!doctype html>
-<html lang="${p.lang}"><head>
+<html lang="${HL[p.lang]}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.description)}">
