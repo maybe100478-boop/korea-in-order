@@ -1,0 +1,45 @@
+// 제휴(어필리에이트) 링크: 여행자가 어차피 사는 것(eSIM·공항철도 표·교통카드·투어)을 미리 사게 돕고, 사면 수수료를 받는다.
+// url 이 비어 있으면 그 카드는 화면에 안 나온다 → 제휴 가입 후 받은 링크만 여기에 붙여 넣으면 된다.
+// 링크는 공개 정보라 저장소에 있어도 된다 (비밀번호·키 아님). 가격·내용은 제휴사 페이지 기준, 우리 사이트에는 「약」 정도만.
+
+export type Offer = {
+  id: string;
+  partner: string; // 버튼에 보이는 제휴사 이름
+  url: { ko: string; en: string }; // 언어별 링크 (같아도 됨)
+  title: { ko: string; en: string };
+  note: { ko: string; en: string };
+};
+
+export const OFFERS: Record<string, Offer> = {
+  esim: {
+    id: "esim", partner: "Klook",
+    url: { ko: "", en: "" },
+    title: { ko: "한국 eSIM (데이터)", en: "Korea eSIM (data)" },
+    note: { ko: "출발 전에 사 두면 공항에서 줄 안 서고 내리자마자 인터넷.", en: "Buy before you fly: online the moment you land, no SIM queue." }
+  },
+  arex: {
+    id: "arex", partner: "Klook",
+    url: { ko: "", en: "" },
+    title: { ko: "공항철도 직통열차 표", en: "AREX Express train ticket" },
+    note: { ko: "미리 사면 보통 현장보다 조금 쌉니다. 휴대폰 QR로 바로 탑승.", en: "Usually a little cheaper than at the counter. Board with the QR on your phone." }
+  },
+  card: {
+    id: "card", partner: "Klook",
+    url: { ko: "", en: "" },
+    title: { ko: "교통카드 · 충전식 여행카드", en: "Transit card / prepaid travel card" },
+    note: { ko: "공항에서 받아 지하철·버스·편의점에 바로.", en: "Pick it up at the airport, use it on subway, bus and stores." }
+  },
+  tour: {
+    id: "tour", partner: "Klook",
+    url: { ko: "", en: "" },
+    title: { ko: "인기 투어 (DMZ · 궁궐 한복)", en: "Popular tours (DMZ · palace hanbok)" },
+    note: { ko: "주말·성수기에는 일찍 마감됩니다.", en: "Weekends and peak season sell out early." }
+  }
+};
+
+/** 지금 보여 줄 수 있는(링크가 있는) 제휴만 */
+export const offer = (id: string, lang: "ko" | "en"): (Offer & { href: string }) | null => {
+  const o = OFFERS[id];
+  const href = o && (lang === "ko" ? o.url.ko || o.url.en : o.url.en || o.url.ko);
+  return o && href ? { ...o, href } : null;
+};

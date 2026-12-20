@@ -346,3 +346,11 @@ body.dark-body { background: #0e1320; background-image: none; }
 #app.dark-app .voices { background: rgba(143, 183, 255, 0.08); }
 #app.dark-app .cta { box-shadow: 0 6px 18px rgba(205, 46, 58, 0.35); }
 #app.dark-app .chip { background: rgba(255, 255, 255, 0.08); color: var(--ink); }
+
+/* 제휴 카드: 눈에 띄되 광고처럼 시끄럽지 않게 */
+.offer { display: flex; flex-direction: column; gap: 4px; margin: 12px 0; padding: 12px 14px; border-radius: var(--r); border: 1px solid var(--line); background: var(--card); }
+.offer-label { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--red); }
+.offer b { font-size: 16px; }
+.offer-note { font-size: 14px; color: var(--ink-soft); }
+.offer-btn { align-self: flex-start; margin-top: 6px; padding: 8px 14px; border-radius: 999px; background: var(--red); color: #fff; font-weight: 700; font-size: 14px; }
+.offer-fine { font-size: 11px; color: var(--ink-soft); opacity: .8; }

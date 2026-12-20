@@ -7,6 +7,7 @@ import { AREAS, areaById, naverUrl } from "./data/areas";
 import { SOMAEK } from "./data/deeper";
 import { buildPlan, fromQuery, MAX_TAGS, stayDays, swapDay, swapOptions, TAGS, toQuery, type PlanInput } from "./planner";
 import { codeOf, dowNames, enabledLangs, INTRO_IMAGE, pick, t, type Key, type Lang } from "./i18n";
+import { offer } from "./data/affiliates";
 import { browserStore, makeMemory, todayStr, type Side } from "./memory";
 import { parse, sideOf, tabTarget, toHash, type Route } from "./routes";
 
@@ -542,6 +543,7 @@ function airport(lang: Lang, areaId?: string): HTMLElement {
       h("h2", {}, t(lang, "s6.card_title", { area: pick(lang, area.name) })),
       h("p", { class: "label" }, t(lang, "s6.fastest")),
       steps, rows,
+      offerCard(lang, "arex"),
       h("div", { class: "box next" }, h("b", {}, t(lang, "s5.next")), h("span", {}, pick(lang, area.next))),
       h("a", { class: "cta wide", href: naverUrl(area.naver), target: "_blank", rel: "noopener" }, t(lang, "s6.open_map")),
       h("p", { class: "hint left" }, t(lang, "s6.map_keyword", { kw: area.naver })),
@@ -551,6 +553,18 @@ function airport(lang: Lang, areaId?: string): HTMLElement {
 }
 
 /* ---------- S7 첫걸음 ---------- */
+
+/** 제휴 카드 (링크가 있을 때만). 수익: 여행자가 어차피 사는 것을 미리 사게 돕는다 */
+function offerCard(lang: Lang, id: string): HTMLElement | null {
+  const o = offer(id, lang === "ko" ? "ko" : "en");
+  if (!o) return null;
+  return h("aside", { class: "offer" },
+    h("p", { class: "offer-label" }, t(lang, "aff.label")),
+    h("b", {}, pick(lang, o.title)),
+    h("span", { class: "offer-note" }, pick(lang, o.note)),
+    h("a", { class: "offer-btn", href: o.href, target: "_blank", rel: "sponsored noopener" }, t(lang, "aff.cta", { partner: o.partner }), " →"),
+    h("small", { class: "offer-fine" }, t(lang, "aff.disclosure")));
+}
 
 function start(lang: Lang): HTMLElement {
   const block = (title: Key, ...lines: Key[]) => h("section", { class: "fs-block" }, h("h2", {}, t(lang, title)), ...lines.map(k => h("p", {}, t(lang, k))));
@@ -569,7 +583,9 @@ function start(lang: Lang): HTMLElement {
     h("div", { class: "page-top" }, crumb(lang, t(lang, "page.start")), h("h1", {}, t(lang, "s7.title")), h("p", { class: "body" }, t(lang, "s7.sub"))),
     block("s7.money_title", "s7.money_1", "s7.money_2"),
     block("s7.card_title", "s7.card_1", "s7.card_2"),
+    offerCard(lang, "card"),
     block("s7.net_title", "s7.net_1", "s7.net_2"),
+    offerCard(lang, "esim"),
     block("s7.hotel_title", "s7.hotel_1", "s7.hotel_2"),
     h("section", { class: "fs-block" }, h("h2", {}, t(lang, "s7.help_title")),
       h("div", { class: "tels" }, tel("1330", "s7.help_1330"), tel("1345", "s7.help_1345"), tel("112", "s7.help_112"), tel("119", "s7.help_119")),

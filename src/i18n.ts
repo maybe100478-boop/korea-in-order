@@ -205,6 +205,9 @@ const en = {
   "soon.body": "This page is being written. The plan is ready — the words come next.",
   "s7.title": "First steps",
   "s7.privacy": "Everything you enter stays on this phone.",
+  "aff.cta": "See on {partner}",
+  "aff.label": "Book ahead",
+  "aff.disclosure": "Affiliate link: we may earn a small commission at no extra cost to you.",
   "s7.forget": "Forget me on this device",
   "s7.forgotten": "Done. This phone no longer remembers you.",
 
@@ -403,6 +406,9 @@ const ko: Record<Key, string> = {
   "soon.body": "이 화면은 쓰는 중이에요. 기획은 끝났고, 글이 다음이에요.",
   "s7.title": "첫걸음",
   "s7.privacy": "입력한 내용은 이 휴대폰에만 저장됩니다.",
+  "aff.cta": "{partner}에서 보기",
+  "aff.label": "미리 준비",
+  "aff.disclosure": "제휴 링크예요. 이 링크로 사면 저희가 작은 수수료를 받아요 (가격은 같아요).",
   "s7.forget": "이 기기에서 내 정보 지우기",
   "s7.forgotten": "지웠습니다. 이 폰은 이제 기억하지 않습니다.",
 
