@@ -583,7 +583,10 @@ window.addEventListener("hashchange", render);
 type GC = { count?: (o: { path: string }) => void };
 const countView = () => { try { const gc = (window as unknown as { goatcounter?: GC }).goatcounter; gc?.count?.({ path: location.pathname + location.hash.replace(/\?.*$/, "") }); } catch { /* 못 세도 괜찮다 */ } };
 window.addEventListener("hashchange", countView);
-window.addEventListener("load", () => setTimeout(countView, 500));
+// 세는 스크립트(count.js)가 늦게 올 수 있어서, 준비될 때까지 잠깐 기다렸다가 첫 화면을 센다
+let gcTries = 0;
+const firstCount = () => { const gc = (window as unknown as { goatcounter?: GC }).goatcounter; if (gc?.count) countView(); else if (gcTries++ < 20) setTimeout(firstCount, 500); };
+window.addEventListener("load", firstCount);
 render();
 
 // 오프라인 저장 (빌드한 사이트에서만; 개발 서버에서는 안 씀)
