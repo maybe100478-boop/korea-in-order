@@ -85,9 +85,9 @@ describe("기기 기록", () => {
 });
 
 describe("문구", () => {
-  it("버튼 순서는 EN·ES·ZH·JA (+ 검수용 KO), 지금은 영어·일본어·한국어를 켠다 (일본어 12-21)", () => {
+  it("버튼 순서는 EN·ES·ZH·JA (+ 검수용 KO), 지금은 영어·중국어·일본어·한국어를 켠다 (12-21)", () => {
     expect(LANGS.map(l => l.code)).toEqual(["EN", "ES", "ZH", "JA", "KO"]);
-    expect(enabledLangs().map(l => l.id)).toEqual(["en", "ja", "ko"]);
+    expect(enabledLangs().map(l => l.id)).toEqual(["en", "zh", "ja", "ko"]);
   });
   it("한국어 문구는 영어 키를 빠짐없이 갖고, {n} 자리를 채운다", () => {
     expect(t("ko", "s4.title", { n: 7 })).toBe("서울 7일");

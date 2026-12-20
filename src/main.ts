@@ -389,7 +389,7 @@ function mustSee(lang: Lang, spots: Spot[]): HTMLElement | null {
 
 /** 「이 코스는 여기서 자세요」 — 명동 3곳 (추천 · 알뜰 · 큰맘) */
 function stayBox(lang: Lang): HTMLElement {
-  const L2 = lang === "ko" ? "ko" : lang === "ja" ? "ja" : "en";
+  const L2 = lang === "ko" || lang === "ja" || lang === "zh" ? lang : "en";
   const anySponsored = STAYS.some(x => stayHref(x, L2).sponsored);
   const cards = STAYS.map(x => {
     const { href, sponsored } = stayHref(x, L2);
@@ -483,7 +483,7 @@ function airport(lang: Lang, areaId?: string): HTMLElement {
 
 /** 숙소 제휴 카드: 고른 지역 근처 숙소 검색 (cid 가 있을 때만) */
 function hotelCard(lang: Lang, area: { name: { ko: string; en: string } }): HTMLElement | null {
-  const href = hotelHref(area.name.en, lang === "ko" ? "ko" : lang === "ja" ? "ja" : "en");
+  const href = hotelHref(area.name.en, lang === "ko" || lang === "ja" || lang === "zh" ? lang : "en");
   if (!href) return null;
   return h("aside", { class: "offer" },
     h("p", { class: "offer-label" }, t(lang, "aff.label")),

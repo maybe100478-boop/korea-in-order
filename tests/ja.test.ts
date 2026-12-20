@@ -5,6 +5,8 @@ import { SPOTS } from "../src/data/spots";
 import { STAYS } from "../src/data/stay";
 import { JA } from "../src/data/ja-content";
 import { ja } from "../src/i18n-ja";
+import { zh } from "../src/i18n-zh";
+import { ZH } from "../src/data/zh-content";
 import { t } from "../src/i18n";
 
 const ens = (o: unknown, out: string[] = []): string[] => {
@@ -29,5 +31,13 @@ describe("일본어판", () => {
       expect(slots(v!), k).toBe(slots(en));
     }
     expect(t("ja", "s2.first.title")).toBe("はじめての韓国ですか？");
+  });
+  it("중국어판도 문장이 모두 있고 {자리}가 같다", () => {
+    const missing = [...new Set(ens([DAYS, DAY2_SWAP, FREE_DAY, AREAS, SPOTS, STAYS]))].filter(s => !ZH[s]);
+    expect(missing).toEqual([]);
+    for (const [k, v] of Object.entries(zh)) {
+      const slots = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort().join();
+      expect(slots(v!), k).toBe(slots(t("en", k as never)));
+    }
   });
 });
