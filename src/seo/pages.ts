@@ -219,7 +219,9 @@ export function renderPage(p: Page): string {
 </head><body><main>
 <a class="top" href="${root}#/en"><img src="${root}icon.svg" alt="">Korea in Order</a>
 ${p.body}
-</main></body></html>
+</main>
+<script data-goatcounter="https://koreainorder.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
 `;
 }
 

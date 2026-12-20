@@ -156,6 +156,7 @@ function split(lang: Lang): HTMLElement {
   const first = h("section", { class: "panel lead", "aria-labelledby": "p-first" },
     h("div", { class: "grow" }),
     h("h2", { id: "p-first" }, L("s2.first.title")),
+    h("p", { class: "body pitch" }, L("s2.first.pitch")),
     picker,
     see,
     h("nav", { class: "more more-row" },
@@ -520,6 +521,12 @@ function render() {
 }
 
 window.addEventListener("hashchange", render);
+
+// 방문자 수 (GoatCounter: 쿠키 없음, 개인 정보 안 모음). 화면이 # 주소라 바뀔 때마다 그 화면을 한 번 센다.
+type GC = { count?: (o: { path: string }) => void };
+const countView = () => { try { const gc = (window as unknown as { goatcounter?: GC }).goatcounter; gc?.count?.({ path: location.pathname + location.hash.replace(/\?.*$/, "") }); } catch { /* 못 세도 괜찮다 */ } };
+window.addEventListener("hashchange", countView);
+window.addEventListener("load", () => setTimeout(countView, 500));
 render();
 
 // 오프라인 저장 (빌드한 사이트에서만; 개발 서버에서는 안 씀)
