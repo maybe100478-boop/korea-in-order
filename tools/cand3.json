@@ -1,0 +1,44 @@
+{
+ "ss1": {
+  "title": "File:Flowery cafe in Seongsu-dong.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flowery_cafe_in_Seongsu-dong.jpg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "CartoonChess"
+ },
+ "ss2": {
+  "title": "File:Cafe storefront in Seongsu-dong.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cafe_storefront_in_Seongsu-dong.jpg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "CartoonChess"
+ },
+ "ap1": {
+  "title": "File:Incheon International Airport Terminal 1 Departure.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Incheon_International_Airport_Terminal_1_Departure.jpg",
+  "license": "CC BY-SA 3.0 de",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+  "artist": "Arne Müseler"
+ },
+ "ap2": {
+  "title": "File:Q31178924 ICN Terminal 2 01.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Q31178924_ICN_Terminal_2_01.jpg",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "artist": "*Youngjin"
+ },
+ "ap3": {
+  "title": "File:Incheon International Airport Interior.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Incheon_International_Airport_Interior.jpg",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "artist": "Kmonsoor"
+ },
+ "ap4": {
+  "title": "File:Q54255 Incheon International Airport A01.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Q54255_Incheon_International_Airport_A01.JPG",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "artist": "분당선M"
+ }
+}

@@ -259,6 +259,10 @@ export const ZH: Record<string, string> = {
   [`Go up at sunset and watch the whole city switch on.`]: `日落时上去，看整座城市亮起灯。`,
   [`Banpo Bridge rainbow fountain`]: `盘浦大桥月光彩虹喷泉`,
   [`Rainbow water over the Han River (April to October evenings). Bring chicken and beer.`]: `洒向汉江的彩虹水幕（4–10月晚上）。带上炸鸡和啤酒。`,
+  [`Seongsu cafe streets`]: `圣水洞咖啡街`,
+  [`Old factories turned into coffee shops. Pick one by the line, not the sign.`]: `旧工厂和仓库变成了咖啡馆。看排队，不看招牌。`,
+  [`Incheon Airport departures`]: `仁川机场出发大厅`,
+  [`Be here three hours before your flight. Spend your last won at duty free.`]: `起飞前3小时到这里。剩下的韩元在免税店花掉。`,
 
   [`Our pick`]: `推荐`,
   [`Right by Myeongdong Station. Clean, modern, the safest first-trip choice.`]: `就在明洞站旁边。干净、新，第一次来最稳妥的选择。`,

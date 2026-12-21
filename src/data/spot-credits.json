@@ -9,7 +9,7 @@
   "title": "Cheonggeyechon River in Seoul.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Cheonggeyechon_River_in_Seoul.jpg",
   "license": "CC BY-SA 4.0",
-  "artist": "Ken Eckert"
+  "artist": "Ken Eckert\n\n This photo was taken with Canon PowerShot G10"
  },
  "gyeongbokgung": {
   "title": "Geunjeongjeon-02.jpg",
@@ -21,7 +21,7 @@
   "title": "Gyeongbokgung Royal Guard 16 (25994292262).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Gyeongbokgung_Royal_Guard_16_(25994292262).jpg",
   "license": "CC BY-SA 2.0",
-  "artist": "Republic of Korea from Seoul, Republic of Korea"
+  "artist": "Republic of  Korea from Seoul, Republic of Korea"
  },
  "bukchon": {
   "title": "Bukchon Hanok Village 01.jpg",
@@ -45,7 +45,7 @@
   "title": "Bifyu 8.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Bifyu_8.jpg",
   "license": "CC BY-SA 3.0",
-  "artist": "문화재청 (공공누리 제1유형)"
+  "artist": "문화재청 (공공누리 제1유형)\n\nbifyu (a flickr user)"
  },
  "namsan": {
   "title": "Namsan Tower sunset, Seoul.jpg",
@@ -64,5 +64,17 @@
   "page": "https://commons.wikimedia.org/wiki/File:Deoksugung_Palace_20240409_001.jpg",
   "license": "CC BY 4.0",
   "artist": "Mobius6"
+ },
+ "seongsu": {
+  "title": "Cafe storefront in Seongsu-dong.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cafe_storefront_in_Seongsu-dong.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "CartoonChess"
+ },
+ "airport": {
+  "title": "Incheon International Airport Terminal 1 Departure.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Incheon_International_Airport_Terminal_1_Departure.jpg",
+  "license": "CC BY-SA 3.0 de",
+  "artist": "Arne Müseler"
  }
 }

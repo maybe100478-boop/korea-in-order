@@ -18,7 +18,9 @@ export const SPOTS: Record<string, Spot> = {
   hongdae: { id: "hongdae", name: { ko: "홍대의 밤", en: "Hongdae at night" }, line: { ko: "버스킹, 노래, 젊은 서울. K-컬처의 날은 여기서.", en: "Busking, music, young Seoul. K-culture day happens here." } },
   hwaseong: { id: "hwaseong", name: { ko: "수원 화성", en: "Suwon Hwaseong Fortress" }, line: { ko: "KTX 30분. 성벽 위를 걷는 세계유산.", en: "30 minutes by KTX. A World Heritage wall you can walk on." } },
   namsan: { id: "namsan", name: { ko: "남산타워 노을", en: "N Seoul Tower at sunset" }, line: { ko: "해 질 무렵 올라가면 서울 전체가 불을 켜요.", en: "Go up at sunset and watch the whole city switch on." } },
-  banpo: { id: "banpo", name: { ko: "반포대교 달빛무지개분수", en: "Banpo Bridge rainbow fountain" }, line: { ko: "한강에 쏟아지는 무지개 물줄기 (4~10월 저녁). 치킨과 맥주를 들고.", en: "Rainbow water over the Han River (April to October evenings). Bring chicken and beer." } }
+  banpo: { id: "banpo", name: { ko: "반포대교 달빛무지개분수", en: "Banpo Bridge rainbow fountain" }, line: { ko: "한강에 쏟아지는 무지개 물줄기 (4~10월 저녁). 치킨과 맥주를 들고.", en: "Rainbow water over the Han River (April to October evenings). Bring chicken and beer." } },
+  seongsu: { id: "seongsu", name: { ko: "성수동 카페 골목", en: "Seongsu cafe streets" }, line: { ko: "옛 공장과 창고가 커피집이 된 동네. 간판보다 줄을 보고 고르세요.", en: "Old factories turned into coffee shops. Pick one by the line, not the sign." } },
+  airport: { id: "airport", name: { ko: "인천공항 출국장", en: "Incheon Airport departures" }, line: { ko: "비행 3시간 전엔 여기. 남은 원화는 면세점에서 쓰고 가세요.", en: "Be here three hours before your flight. Spend your last won at duty free." } }
 };
 
 /** 그날의 꼭 볼 곳 (첫 번째가 대표 사진). 2일차는 경복궁 쉬는 날이면 덕수궁 */
@@ -26,11 +28,11 @@ export function spotsFor(day: Day, swapped: boolean): Spot[] {
   const ids: Record<number, string[]> = {
     1: ["myeongdong", "cheonggyecheon"],
     2: swapped ? ["deoksugung", "gwangjang"] : ["gyeongbokgung", "guard", "bukchon", "gwangjang"],
-    3: [],
+    3: ["seongsu"],
     4: ["hongdae"],
     5: ["hwaseong", "namsan"],
     6: ["banpo"],
-    7: []
+    7: ["airport"]
   };
   return (ids[day.id] ?? []).map(id => SPOTS[id]).filter(Boolean);
 }

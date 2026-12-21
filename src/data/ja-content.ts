@@ -260,6 +260,10 @@ export const JA: Record<string, string> = {
   [`Go up at sunset and watch the whole city switch on.`]: `日が沈むころに上れば、街じゅうに灯りがともります。`,
   [`Banpo Bridge rainbow fountain`]: `盤浦大橋 月光レインボー噴水`,
   [`Rainbow water over the Han River (April to October evenings). Bring chicken and beer.`]: `漢江に降りそそぐ虹色の水（4〜10月の夜）。チキンとビールを持って。`,
+  [`Seongsu cafe streets`]: `聖水洞のカフェ通り`,
+  [`Old factories turned into coffee shops. Pick one by the line, not the sign.`]: `古い工場や倉庫がカフェになった街。看板より行列で選んで。`,
+  [`Incheon Airport departures`]: `仁川空港 出国ロビー`,
+  [`Be here three hours before your flight. Spend your last won at duty free.`]: `出発の3時間前にはここへ。残ったウォンは免税店で使い切って。`,
 
   [`Our pick`]: `おすすめ`,
   [`Right by Myeongdong Station. Clean, modern, the safest first-trip choice.`]: `明洞駅のすぐ前。きれいで新しく、はじめての旅にいちばん無難です。`,
