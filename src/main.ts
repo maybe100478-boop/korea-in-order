@@ -1,6 +1,7 @@
 // 화면 그리기. 화면은 # 주소 하나로 정해지고, 주소가 바뀔 때마다 다시 그린다.
 import "./style.css";
 import { DEPART_TABLE, ASK_URL } from "./data/facts";
+import { PHRASES } from "./data/phrases";
 import { dayFor, MAX_TRIP, MIN_TRIP, planIds } from "./data/course";
 import { VOICES } from "./data/voices";
 import { AREAS, areaById, naverUrl } from "./data/areas";
@@ -505,6 +506,31 @@ function offerCard(lang: Lang, id: string): HTMLElement | null {
     h("small", { class: "offer-fine" }, t(lang, "aff.disclosure")));
 }
 
+/** 「Ask a local」 문장 카드: 누르면 화면 가득 큰 한국어 (현지인에게 보여 주기). 숙소 주소 카드는 기기 안에만 저장 */
+function cards(lang: Lang): HTMLElement {
+  const big = (ko: string, sub: string) => {
+    const o = h("div", { class: "card-full", role: "dialog" }, h("div", { class: "cf-ko" }, ko), sub ? h("div", { class: "cf-sub" }, sub) : h("span", {}), h("div", { class: "cf-close" }, t(lang, "cards.close")));
+    o.addEventListener("click", () => o.remove());
+    document.body.append(o);
+  };
+  let addr = ""; try { addr = localStorage.getItem("kio:addr") || ""; } catch { /* 저장 못 해도 됨 */ }
+  const input = h("textarea", { class: "addr", rows: "2", placeholder: t(lang, "cards.addr_ph") }) as HTMLTextAreaElement;
+  input.value = addr;
+  input.addEventListener("input", () => { try { localStorage.setItem("kio:addr", input.value); } catch { /* */ } });
+  const showAddr = h("button", { type: "button", class: "btn" }, "🏨 " + t(lang, "cards.addr_show"));
+  showAddr.addEventListener("click", () => { if (input.value.trim()) big("여기로 가 주세요.\n" + input.value.trim(), pick(lang, { ko: "", en: "Please take me here." })); else input.focus(); });
+  const list = PHRASES.map(p => {
+    const b = h("button", { type: "button", class: "phrase" }, h("span", { class: "ph-i" }, p.icon), h("span", { class: "ph-ko" }, p.ko), lang === "ko" ? h("span", {}) : h("span", { class: "ph-en" }, pick(lang, { ko: "", en: p.en })));
+    b.addEventListener("click", () => big(p.ko, lang === "ko" ? "" : pick(lang, { ko: "", en: p.en })));
+    return b;
+  });
+  return h("main", { class: "page cards" },
+    h("div", { class: "page-top" }, crumb(lang, t(lang, "cards.title")), h("h1", {}, t(lang, "cards.title")), h("p", { class: "body" }, t(lang, "cards.sub"))),
+    h("section", { class: "fs-block" }, h("p", { class: "small" }, t(lang, "cards.addr_label")), input, showAddr),
+    h("div", { class: "phrase-list" }, ...list),
+    h("a", { class: "sub", href: "https://papago.naver.com/", target: "_blank", rel: "noopener" }, t(lang, "cards.reply")));
+}
+
 function start(lang: Lang): HTMLElement {
   const block = (title: Key, ...lines: Key[]) => h("section", { class: "fs-block" }, h("h2", {}, t(lang, title)), ...lines.map(k => h("p", {}, t(lang, k))));
   const tel = (num: string, key: Key) => h("a", { class: "tel", href: `tel:${num}` }, h("b", {}, num), h("span", {}, t(lang, key)));
@@ -528,6 +554,7 @@ function start(lang: Lang): HTMLElement {
       h("p", {}, t(lang, "s7.before_keta")),
       h("a", { class: "sub", href: "https://www.k-eta.go.kr", target: "_blank", rel: "noopener" }, t(lang, "s7.before_keta_link"))),
     // 「Ask a local」 — 현지인에게 묻기 (구글 폼). 쓸모 먼저: 사람이 무엇을 궁금해하는지 모으는 창구
+    h("a", { class: "btn", href: `#/${lang}/cards` }, t(lang, "cards.open")),
     h("section", { class: "fs-block" }, h("h2", {}, t(lang, "ask.title")), h("p", {}, t(lang, "ask.body")),
       h("a", { class: "btn", href: ASK_URL, target: "_blank", rel: "noopener" }, t(lang, "ask.btn"))),
     offerCard(lang, "esim"),
@@ -572,6 +599,7 @@ function render() {
     case "course": view = course(lang, r.days ?? 7); break;
     case "day": view = dayPage(lang, r.days ?? 7, r.day ?? 1); break;
     case "start": view = start(lang); break;
+    case "cards": view = cards(lang); break;
     default: view = airport(lang, r.area);
   }
   app.classList.add("dark-app");

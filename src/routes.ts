@@ -11,10 +11,11 @@
 //   #/en/airport  S6 공항 → 숙소        (공용)
 //   #/en/airport/hongdae  S6 홍대 카드  (공용)
 //   #/en/start    S7 첫걸음             (공용)
+//   #/en/cards    「Ask a local」 문장 카드 (현지인에게 보여 주기)
 import { isLang, type Lang } from "./i18n";
 import type { Side } from "./memory";
 
-export type Screen = "intro" | "split" | "length" | "course" | "day" | "route" | "plan" | "saved" | "deeper" | "airport" | "start";
+export type Screen = "intro" | "split" | "length" | "course" | "day" | "route" | "plan" | "saved" | "deeper" | "airport" | "start" | "cards";
 
 export type Route = { screen: Screen; lang: Lang | null; days?: number; day?: number; area?: string; query?: string };
 
@@ -33,7 +34,7 @@ export function parse(hash: string): Route {
   }
   if (a === "airport") return b ? { screen: "airport", lang, area: b } : { screen: "airport", lang };
   if (a === "plan") return { screen: "plan", lang, query };
-  if (a === "route" || a === "saved" || a === "deeper" || a === "start") return { screen: a, lang };
+  if (a === "route" || a === "saved" || a === "deeper" || a === "start" || a === "cards") return { screen: a, lang };
   return { screen: "split", lang };
 }
 

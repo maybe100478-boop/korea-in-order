@@ -410,3 +410,16 @@ body.dark-body { background: #0e1320; background-image: none; }
 .spot figcaption b { font-size: 17px; }
 .spot figcaption span { color: var(--ink-soft); font-size: 14px; }
 .spot .credit { margin-top: 4px; font-size: 11px; color: var(--ink-soft); opacity: 0.8; text-decoration: none; }
+
+/* 「Ask a local」 문장 카드 (2026-12-22) */
+.cards .addr { width: 100%; font-size: 16px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line, #ddd); margin: 6px 0 8px; font-family: inherit; }
+.phrase-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+.phrase { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 12px; border-radius: 14px; border: 1px solid var(--line, #ddd); background: var(--card, #fff); font: inherit; color: inherit; cursor: pointer; }
+.phrase .ph-i { font-size: 22px; }
+.phrase .ph-ko { font-size: 18px; font-weight: 800; line-height: 1.3; }
+.phrase .ph-en { font-size: 13px; opacity: .7; }
+.card-full { position: fixed; inset: 0; z-index: 50; background: #fffdf7; color: #111; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; }
+.card-full .cf-ko { font-size: clamp(34px, 9vw, 64px); font-weight: 900; line-height: 1.35; white-space: pre-line; word-break: keep-all; }
+.card-full .cf-sub { margin-top: 18px; font-size: 18px; color: #555; }
+.card-full .cf-close { position: absolute; bottom: 24px; font-size: 13px; color: #999; }
+.cards button.btn { width: 100%; background: var(--red); color: #fff; border: 0; border-radius: 12px; padding: 12px; font: inherit; font-weight: 800; cursor: pointer; }
