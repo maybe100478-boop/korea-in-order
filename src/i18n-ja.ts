@@ -83,6 +83,7 @@ export const ja: Partial<Record<Key, string>> = {
   "s4.swapped": "入れ替え：今日は宮殿が休み",
   "s5.swap": "この日を別のプランに",
   "s5.swap_back": "元のプランに戻す",
+  "s5.winter": "冬に行きますか？1月の平均は-1.9°C、空気が乾燥しています。持ち物を見る →",
   "s5.alt_badge": "入れ替えた日",
 
   "s5.meta": "{total}日中 {n}日目",

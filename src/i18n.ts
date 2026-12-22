@@ -124,6 +124,7 @@ const en = {
   "s4.swapped": "Swapped: palace closed today",
   "s5.swap": "Swap this day for another plan",
   "s5.swap_back": "Back to the original plan",
+  "s5.winter": "Coming in winter? January averages -1.9°C and the air is dry. What to pack →",
   "s5.alt_badge": "Your swapped day",
 
   "s5.meta": "Day {n} of {total}",
@@ -380,6 +381,7 @@ const ko: Record<Key, string> = {
   "s4.swapped": "변경: 오늘 궁궐 휴무",
   "s5.swap": "이날 다른 일정으로 바꾸기",
   "s5.swap_back": "원래 일정으로",
+  "s5.winter": "겨울에 오시나요? 1월 평균 -1.9°C, 공기가 건조해요. 챙길 것 보기 →",
   "s5.alt_badge": "바꾼 날",
 
   "s5.meta": "{total}일 중 {n}일차",

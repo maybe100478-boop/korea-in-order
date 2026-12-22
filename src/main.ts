@@ -375,11 +375,22 @@ function dayPage(lang: Lang, days: number, n: number): HTMLElement {
       box("next", t(lang, "s5.next"), pick(lang, day.next)),
       day.caution ? box("caution", t(lang, "s5.caution"), pick(lang, day.caution)) : null,
       table ? h("div", {}, h("p", { class: "label" }, t(lang, "s5.depart_title")), table) : null,
+      winterLine(lang, n),
       day.rain ? h("p", { class: "rain" }, "☂ " + t(lang, "s5.rain", { alt: pick(lang, day.rain) })) : null,
       alt ? null : voicesBox(lang, day.id),
       ...(alt ? [] : dayOffers(lang, day.id)),
       more),
     nav);
+}
+
+/** 12~2월 여행(날짜를 넣었으면 그 달, 아니면 오늘 달)이면 1일째에만 겨울 안내 한 줄 → seoul-in-winter/ 페이지 */
+function winterLine(lang: Lang, n: number): HTMLElement | null {
+  if (n !== 1) return null;
+  const land = mem.tripDate()?.land ?? todayStr();
+  const m = Number(land.slice(5, 7));
+  if (![12, 1, 2].includes(m)) return null;
+  const pre = lang === "ja" || lang === "zh" || lang === "tw" ? lang + "/" : "";
+  return h("p", { class: "rain" }, h("a", { href: `${pre}seoul-in-winter/` }, "❄ " + t(lang, "s5.winter")));
 }
 
 /** 「여기는 꼭」: 그날의 꼭 볼 곳 사진 (진짜 사진, 출처 표기) */
