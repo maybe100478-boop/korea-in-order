@@ -17,7 +17,7 @@ import OpenCC from "opencc-js";
 /** 번체(대만식): 페이지 제목·안내 문구는 간체를 빌드할 때 바꾼다 */
 const toTW = OpenCC.Converter({ from: "cn", to: "twp" });
 
-export const SITE = "https://maybe100478-boop.github.io/korea-in-order/";
+export const SITE = "https://koreainorder.com/";
 export type PL = "en" | "ja" | "zh" | "tw";
 export const PAGE_LANGS: PL[] = ["en", "ja", "zh", "tw"];
 const DICT: Partial<Record<PL, Record<string, string>>> = { ja: JA, zh: ZH, tw: TW };
