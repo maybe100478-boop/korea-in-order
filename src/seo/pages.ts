@@ -4,7 +4,7 @@
 // 언어: 영어(주소 그대로)와 일본어(ja/ 아래 같은 구조). 서로 hreflang 으로 짝지어 구글이 언어별로 보여 주게.
 // 수익: 검색으로 들어온 여행자 → 앱 · 제휴 카드(숙소 등)로 이어진다.
 import { AREAS, naverUrl, type Area } from "../data/areas";
-import { DAYS, planIds, type Day } from "../data/course";
+import { ALT_DAYS, DAYS, planIds, type Day } from "../data/course";
 import { STAYS, STAY_CHECKED, stayHref } from "../data/stay";
 import { CHECKED, DEPART_TABLE, ASK_URL } from "../data/facts";
 import { t, type Key } from "../i18n";
@@ -109,8 +109,38 @@ ${spots}
 ${d.caution ? `<p class="box warn"><b>${tt(L, "s5.caution")}</b> ${tx(L, d.caution)}</p>` : ""}
 ${d.rain ? `<p class="box"><b>${X(L, "If it rains", "雨なら", "下雨的话")}</b> ${tx(L, d.rain)}</p>` : ""}
 ${tips}
+${ALT_DAYS[d.id] ? `<p class="box"><b>${X(L, "Another plan for this day", "この日の別プラン", "这一天的另一个行程")}</b> <a href="swap/">${tx(L, ALT_DAYS[d.id].title)} →</a></p>` : ""}
 <a class="btn wide" href="${up(path)}#/${L}/first/7/${d.id}">${X(L, "Open this day in the app →", "アプリでこの日を開く →", "在应用中打开这一天 →")}</a>
 <nav class="pager">${prev}${next}</nav>`);
+}
+
+/** 「이날 바꾸기」 대체 일정 검색 페이지 (2026-12-23): 장소 이름으로 검색하는 사람을 데려온다 */
+const ALT_SEO: Record<number, [string, string, string]> = {
+  2: ["Changdeokgung Palace and Gwangjang Market: a quiet Seoul day", "昌徳宮と広蔵市場：静かなソウルの1日", "昌德宫和广藏市场：安静的首尔一日"],
+  3: ["Seokchon Lake and Seoul Sky: Seoul from the top in one day", "石村湖とソウルスカイ：高い所から見るソウルの1日", "石村湖和首尔天空：从高处看首尔的一天"],
+  4: ["Starfield Library, Bongeunsa and COEX: a rainy-day Seoul plan", "ピョルマダン図書館・奉恩寺・COEX：雨の日のソウルプラン", "星空图书馆、奉恩寺和COEX：首尔雨天行程"],
+  5: ["Incheon Chinatown day trip from Seoul by subway", "ソウルから地下鉄で仁川チャイナタウン日帰り", "从首尔坐地铁去仁川唐人街一日游"]
+};
+function altDayPage(L: PL, id: number): Page {
+  const d = ALT_DAYS[id];
+  const key = `seoul-itinerary/day-${id}/swap/`;
+  const path = pre(L) + key;
+  const [en, ja, zh] = ALT_SEO[id];
+  const blocks = d.blocks.map(b => `<li><span class="t">${esc(b.t)}</span><div><b>${tx(L, b.title)}</b>${b.detail ? `<p>${tx(L, b.detail)}</p>` : ""}</div></li>`).join("");
+  const tips = d.tips.en.length ? `<h2>${tt(L, "s5.tips")}</h2><ul>${list(L, d.tips.en).map(x => `<li>${x}</li>`).join("")}</ul>` : "";
+  const dn = X(L, `Day ${id}`, `${id}日目`, `第${id}天`);
+  return page(L, key, X(L, en, ja, zh),
+    X(L, `${d.tagline.en} A swap-in day for a first Seoul trip, with times, transit and costs in order.`, `${JA[d.tagline.en] ?? d.tagline.en} はじめてのソウル旅行の入れ替えプラン。時間・移動・費用を順番に。`, `${ZH[d.tagline.en] ?? d.tagline.en} 首次首尔旅行的替换行程，时间、交通、花费按顺序写好。`),
+    `${crumb(L, "../../../", `<a href="../../">${X(L, "7-day Seoul itinerary", "ソウル7日間プラン", "首尔7日游")}</a> › <a href="../">${dn}</a>`)}
+<h1>${X(L, en, ja, zh)}</h1>
+<p class="lead">${tx(L, d.tagline)}</p>
+<p class="meta">${esc(t(L, "s4.day_meta", { stops: d.stops, walk: d.walk }))} · ${tx(L, d.cost)}</p>
+<ol class="steps time">${blocks}</ol>
+${d.caution ? `<p class="box warn"><b>${tt(L, "s5.caution")}</b> ${tx(L, d.caution)}</p>` : ""}
+${d.rain ? `<p class="box"><b>${X(L, "If it rains", "雨なら", "下雨的话")}</b> ${tx(L, d.rain)}</p>` : ""}
+${tips}
+<a class="btn wide" href="${up(path)}#/${L}/first/7/${id}">${X(L, "Open this day in the app and tap Swap →", "アプリでこの日を開いて入れ替え →", "在应用中打开这一天并点「更换」 →")}</a>
+<nav class="pager"><a href="../">← ${X(L, "Original plan", "元のプラン", "原行程")}</a><a href="../../">${X(L, "All 7 days", "7日間すべて", "全部7天")}</a></nav>`);
 }
 
 function itineraryPage(L: PL): Page {
@@ -287,7 +317,7 @@ ${cards}
 }
 
 export function seoPages(): Page[] {
-  return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), shortTripPage(L, 5), shortTripPage(L, 3), stayPage(L), ...DAYS.map(d => dayPage(L, d)), departPage(L)]);
+  return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), shortTripPage(L, 5), shortTripPage(L, 3), stayPage(L), ...DAYS.map(d => dayPage(L, d)), ...Object.keys(ALT_DAYS).map(n => altDayPage(L, Number(n))), departPage(L)]);
 }
 
 const CSS = `:root{--bg:#0e1320;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);--ink:#f3efe7;--soft:rgba(243,239,231,.66);--accent:#8fb7ff;--red:#cd2e3a}
