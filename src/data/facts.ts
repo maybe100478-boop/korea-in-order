@@ -14,6 +14,8 @@ export const AREX = {
 
 export const SUBWAY_FARE = 1550;
 
+/** 「Ask a local」 질문 받는 구글 폼 (유진님 계정, 응답은 메일 알림). 2026-12-22 */
+export const ASK_URL = "https://docs.google.com/forms/d/e/1FAIpQLScepPjCDcld6rjJtHYc29Q6Kmg-zeAyGws5Gd334b0uu5mGxw/viewform";
 export const BUS = { fare: 17000, b6015: { firstT1: "05:44", lastT1: "23:19", firstT2: "05:24", lastT2: "22:59" } }; // 첫차 2026-12-20 확인(피클) — 5분 늦어짐
 
 export const NIGHT_BUS = { n6701T1: "23:50", n6703T1: "23:40" };

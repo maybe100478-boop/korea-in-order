@@ -1,6 +1,6 @@
 // 화면 그리기. 화면은 # 주소 하나로 정해지고, 주소가 바뀔 때마다 다시 그린다.
 import "./style.css";
-import { DEPART_TABLE } from "./data/facts";
+import { DEPART_TABLE, ASK_URL } from "./data/facts";
 import { dayFor, MAX_TRIP, MIN_TRIP, planIds } from "./data/course";
 import { VOICES } from "./data/voices";
 import { AREAS, areaById, naverUrl } from "./data/areas";
@@ -527,6 +527,9 @@ function start(lang: Lang): HTMLElement {
       h("a", { class: "sub", href: "https://www.e-arrivalcard.go.kr", target: "_blank", rel: "noopener" }, t(lang, "s7.before_arrival_link")),
       h("p", {}, t(lang, "s7.before_keta")),
       h("a", { class: "sub", href: "https://www.k-eta.go.kr", target: "_blank", rel: "noopener" }, t(lang, "s7.before_keta_link"))),
+    // 「Ask a local」 — 현지인에게 묻기 (구글 폼). 쓸모 먼저: 사람이 무엇을 궁금해하는지 모으는 창구
+    h("section", { class: "fs-block" }, h("h2", {}, t(lang, "ask.title")), h("p", {}, t(lang, "ask.body")),
+      h("a", { class: "btn", href: ASK_URL, target: "_blank", rel: "noopener" }, t(lang, "ask.btn"))),
     offerCard(lang, "esim"),
     h("section", { class: "fs-block" }, h("h2", {}, t(lang, "s7.apps_title")),
       h("p", {}, t(lang, "s7.app_naver")), h("p", {}, t(lang, "s7.app_papago")), h("p", {}, t(lang, "s7.app_kakaot"))),

@@ -6,7 +6,7 @@
 import { AREAS, naverUrl, type Area } from "../data/areas";
 import { DAYS, planIds, type Day } from "../data/course";
 import { STAYS, STAY_CHECKED, stayHref } from "../data/stay";
-import { CHECKED, DEPART_TABLE } from "../data/facts";
+import { CHECKED, DEPART_TABLE, ASK_URL } from "../data/facts";
 import { t, type Key } from "../i18n";
 import { hotelHref, HOTEL, offer } from "../data/affiliates";
 import { creditOf, spotImg, spotsFor } from "../data/spots";
@@ -237,6 +237,9 @@ function faqPage(L: PL): Page {
 <h1>${X(L, "First time in Korea: straight answers", "はじめての韓国：はっきり答えます", "第一次去韩国：直接回答")}</h1>
 <p class="lead">${X(L, "No \"it depends\". One answer each. The full plan is in the app.", "「場合による」はなし。答えはひとつ。全部のプランはアプリに。", "不说「看情况」，每个问题一个答案。完整行程在应用里。")}</p>
 ${body}
+<h2>${X(L, "Still stuck? Ask a local", "それでも迷ったら、現地の人に聞いてください", "还有疑问？问问当地人")}</h2>
+<p>${X(L, "Someone who lives in Korea reads every question. The common ones become answers on this page.", "韓国に住む人がすべての質問を読みます。よくある質問はこのページで答えになります。", "住在韩国的人会读每一个问题。常见的问题会变成这一页的答案。")}</p>
+<p><a href="${ASK_URL}" target="_blank" rel="noopener">${X(L, "Ask your question →", "質問を送る →", "提交你的问题 →")}</a></p>
 <a class="btn wide" href="${up(pre(L) + key)}#/${L}">${X(L, "Show me the 7-day plan →", "7日間のプランを見る →", "查看7天行程 →")}</a>`);
 }
 
