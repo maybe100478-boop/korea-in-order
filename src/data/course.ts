@@ -160,7 +160,7 @@ const DAY5: Day = {
     b("11:00", "성곽 걷기", "Walk the fortress wall", "무료. 팔달문에서 오르막으로.", "Free. Start at Paldalmun and go uphill."),
     b("13:00", "수원 왕갈비로 점심", "Eat Suwon wang-galbi for lunch"),
     b("15:00", "서울로 돌아오기", "Return to Seoul", "돌아오는 열차 시각은 수원역에서 코레일 앱으로 확인하세요.", "Check return times in the Korail app at Suwon Station."),
-    b("17:00", "남산 케이블카, 또는 25분 걸어 오르기", "Ride the Namsan cable car, or walk up 25 minutes"),
+    b("17:00", "남산 케이블카, 또는 25분 걸어 오르기", "Ride the Namsan cable car, or walk up 25 minutes", "YTN서울타워(옛 N서울타워) 전망대는 2027년 1~3월 공사로 쉽니다. 남산 산책길 노을과 타워 1~4층 카페는 그대로예요.", "YTN Seoul Tower (formerly N Seoul Tower): the observation deck is closed for renovation Jan–Mar 2027. The Namsan trail sunset and the plaza cafés stay open."),
     b("19:00", "명동 근처에서 저녁", "Dinner near Myeong-dong")
   ],
   next: { ko: "6일차는 쇼핑하는 날. 여권을 챙기세요.", en: "Day 6 is your shopping day. Bring your passport." },

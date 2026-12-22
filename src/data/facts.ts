@@ -14,7 +14,7 @@ export const AREX = {
 
 export const SUBWAY_FARE = 1550;
 
-export const BUS = { fare: 17000, b6015: { firstT1: "05:39", lastT1: "23:19", firstT2: "05:19", lastT2: "22:59" } };
+export const BUS = { fare: 17000, b6015: { firstT1: "05:44", lastT1: "23:19", firstT2: "05:24", lastT2: "22:59" } }; // 첫차 2026-12-20 확인(피클) — 5분 늦어짐
 
 export const NIGHT_BUS = { n6701T1: "23:50", n6703T1: "23:40" };
 
