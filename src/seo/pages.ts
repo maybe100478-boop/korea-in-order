@@ -229,6 +229,7 @@ function guidePage(L: PL): Page {
 <h2>${X(L, "Your first day", "到着した日", "到达那天")}</h2><ul class="links"><li><a href="../first-day-in-korea/">${X(L, "First day in Korea: money, T-money, eSIM, help", "韓国旅行の初日：お金・T-money・eSIM・困ったとき", "韩国旅行第一天：钱、T-money、eSIM、求助")}</a></li></ul>
 <h2>${X(L, "What to do each day", "毎日の予定", "每天的行程")}</h2><ul class="links"><li><a href="../seoul-itinerary/">${X(L, "7-day Seoul itinerary for first-timers", "はじめてのソウル7日間プラン", "首次首尔7日游")}</a></li><li><a href="../seoul-itinerary-5-days/">${X(L, "Only 5 days", "5日間だけ", "只有5天")}</a> · <a href="../seoul-itinerary-3-days/">${X(L, "Only 3 days", "3日間だけ", "只有3天")}</a></li></ul>
 <h2>${X(L, "Where to sleep", "どこに泊まる", "住哪里")}</h2><ul class="links"><li><a href="../where-to-stay-seoul-first-time/">${X(L, "Myeongdong, and these three hotels", "明洞、この3つのホテル", "明洞，这三家酒店")}</a></li></ul>
+<h2>${X(L, "Coming in winter?", "冬に行くなら", "冬天去？")}</h2><ul class="links"><li><a href="../seoul-in-winter/">${X(L, "Seoul in winter: how cold, what to pack", "冬のソウル：寒さと持ち物", "冬天的首尔：有多冷、带什么")}</a></li></ul>
 <h2>${X(L, "Going home", "帰国の日", "回国那天")}</h2><ul class="links"><li><a href="../seoul-to-incheon-airport/">${X(L, "When to leave Seoul for Incheon Airport", "ソウルから仁川空港へ何時に出るか", "从首尔几点出发去仁川机场")}</a></li></ul>
 <a class="btn wide" href="${up(pre(L) + key)}#/${L}">${X(L, "Open Korea in Order →", "Korea in Orderを開く →", "打开Korea in Order →")}</a>`);
 }
@@ -316,8 +317,37 @@ ${cards}
 <h2>${tt(L, "s5.next")}</h2><ul class="links"><li><a href="../airport/myeongdong/">${X(L, "Incheon Airport to Myeongdong", "仁川空港から明洞へ", "仁川机场到明洞")}</a></li><li><a href="../seoul-itinerary/">${X(L, "7-day Seoul itinerary", "ソウル7日間プラン", "首尔7日游")}</a></li></ul>`);
 }
 
+/** 겨울 서울 (12~2월): 숫자는 기상청 날씨누리 「서울지방 기후특성」(평년값 1991~2020)만. 나머지는 코스 안 실내 대안으로 잇기 */
+function winterPage(L: PL): Page {
+  const key = "seoul-in-winter/";
+  const KMA = "https://www.weather.go.kr/w/climate/statistics/regional-char.do?area=1";
+  return page(L, key,
+    X(L, "Seoul in winter (December to February): how cold, what to pack, what to change", "冬のソウル（12〜2月）：どれくらい寒い？持ち物と予定の変え方", "冬天的首尔（12月到2月）：有多冷、带什么、行程怎么改"),
+    X(L, "January is Seoul's coldest month, averaging -1.9°C, and winter is dry. What that means for clothes, skin and your 7-day plan, with indoor swaps.", "ソウルでいちばん寒いのは1月で平均-1.9°C、冬は乾燥します。服・肌・7日間プランへの影響と、屋内に切り替える方法。", "首尔最冷的是1月，平均-1.9°C，冬天很干燥。对穿衣、皮肤和7天行程的影响，以及换成室内的方法。"),
+    `${crumb(L, "../")}
+<h1>${X(L, "Seoul in winter", "冬のソウル", "冬天的首尔")}</h1>
+<p class="lead">${X(L, "Cold and dry. Pack for the cold outside and the warm heating inside.", "寒くて乾燥しています。外の寒さと、室内の暖房の両方に備えて。", "又冷又干。既要防外面的冷，也要适应室内的暖气。")}</p>
+<h2>${X(L, "The numbers", "数字で見ると", "看数字")}</h2>
+<dl class="rows">
+<div class="row"><dt>${X(L, "January average: -1.9°C", "1月の平均：-1.9°C", "1月平均：-1.9°C")}</dt><dd>${X(L, "The coldest month of the year. Nights and windy days feel colder.", "1年でいちばん寒い月。夜や風の強い日はもっと寒く感じます。", "一年中最冷的月份。晚上和刮风的日子感觉更冷。")}</dd></div>
+<div class="row"><dt>${X(L, "December to February: 67.6 mm of rain and snow in total", "12〜2月の降水量：合計67.6mm", "12月到2月降水：合计67.6毫米")}</dt><dd>${X(L, "About 5% of the year's total. Most days are dry; January is the driest month (16.8 mm).", "1年の約5%だけ。ほとんどの日は乾いていて、1月がいちばん少ない月（16.8mm）。", "只占全年的约5%。大多数日子很干，1月最少（16.8毫米）。")}</dd></div>
+<div class="row"><dt>${X(L, "Humidity: about 56% in winter", "湿度：冬は約56%", "湿度：冬天约56%")}</dt><dd>${X(L, "Dry air. Lip balm and hand cream help, and indoor heating dries it further.", "空気が乾いています。リップクリームとハンドクリームがあると安心。室内の暖房でさらに乾きます。", "空气干燥。带上润唇膏和护手霜，室内暖气会让空气更干。")}</dd></div>
+</dl>
+<p class="fine">${X(L, "Source:", "出典：", "来源：")} <a href="${KMA}" target="_blank" rel="noopener">${X(L, "Korea Meteorological Administration, Seoul climate (1991–2020 normals)", "韓国気象庁 ソウルの気候（平年値1991〜2020）", "韩国气象厅 首尔气候（1991–2020平年值）")}</a>. ${X(L, "Check the forecast before each day.", "毎日、出かける前に天気予報を確認してください。", "每天出门前请看天气预报。")}</p>
+<h2>${X(L, "What to pack", "持ち物", "带什么")}</h2>
+<ul class="links">
+<li>${X(L, "Layers you can take off: shops, subways and cafés are heated.", "脱ぎ着しやすい重ね着：お店・地下鉄・カフェは暖房が効いています。", "方便穿脱的多层衣服：商店、地铁和咖啡店都有暖气。")}</li>
+<li>${X(L, "A warm coat, hat and gloves for palaces, markets and riverside walks.", "王宮・市場・川沿いの散歩には、暖かいコート・帽子・手袋。", "逛宫殿、市场和河边散步时，要穿暖和的外套，戴帽子和手套。")}</li>
+<li>${X(L, "Shoes with grip, in case of ice after snow.", "雪のあとの凍った道に備えて、滑りにくい靴。", "防滑的鞋，以防下雪后路面结冰。")}</li>
+<li>${X(L, "Lip balm and hand cream for the dry air.", "乾燥対策にリップクリームとハンドクリーム。", "防干燥的润唇膏和护手霜。")}</li>
+</ul>
+<h2>${X(L, "When it is too cold, swap the day", "寒すぎる日は、その日を入れ替え", "太冷的时候，换一天的行程")}</h2>
+<p>${X(L, "Our 7-day plan has a swap plan for days 2 to 5. A good cold-day pick:", "7日間プランの2〜5日目には入れ替えプランがあります。寒い日のおすすめ：", "7天行程的第2到第5天都有替换方案。冷天推荐：")}</p>
+<ul class="links"><li><a href="../seoul-itinerary/day-4/swap/">${X(L, "Starfield Library, Bongeunsa and COEX: an easy bad-weather day", "ピョルマダン図書館・奉恩寺・COEX：天気が悪くても大丈夫な日", "星空图书馆、奉恩寺和COEX：天气不好也没关系的一天")}</a></li><li><a href="../seoul-itinerary/">${X(L, "7-day Seoul itinerary", "ソウル7日間プラン", "首尔7日游")}</a></li></ul>`);
+}
+
 export function seoPages(): Page[] {
-  return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), shortTripPage(L, 5), shortTripPage(L, 3), stayPage(L), ...DAYS.map(d => dayPage(L, d)), ...Object.keys(ALT_DAYS).map(n => altDayPage(L, Number(n))), departPage(L)]);
+  return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), shortTripPage(L, 5), shortTripPage(L, 3), stayPage(L), winterPage(L), ...DAYS.map(d => dayPage(L, d)), ...Object.keys(ALT_DAYS).map(n => altDayPage(L, Number(n))), departPage(L)]);
 }
 
 const CSS = `:root{--bg:#0e1320;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);--ink:#f3efe7;--soft:rgba(243,239,231,.66);--accent:#8fb7ff;--red:#cd2e3a}
