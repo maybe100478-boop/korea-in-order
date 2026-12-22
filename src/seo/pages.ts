@@ -334,7 +334,7 @@ ${p.body}
 }
 
 export function sitemap(pages: Page[]): string {
-  const urls = ["", ...pages.map(p => p.path)].map(p => `  <url><loc>${SITE}${p}</loc><lastmod>${CHECKED}</lastmod></url>`).join("\n");
+  const urls = ["", ...pages.map(p => p.path)].map(p => `  <url><loc>${SITE}${p}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`).join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
 
