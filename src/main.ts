@@ -335,7 +335,7 @@ function dayPage(lang: Lang, days: number, n: number): HTMLElement {
   let swapBtn: HTMLElement | null = null;
   if (ALT_DAYS[id] && !(id === 2 && arrival === 0)) {
     swapBtn = h("button", { type: "button", class: "sub-btn swap-btn" }, t(lang, alt ? "s5.swap_back" : "s5.swap"));
-    swapBtn.addEventListener("click", () => { mem.toggleAlt(id); render(); });
+    swapBtn.addEventListener("click", () => { countEvent(alt ? "swap-back-" + id : "swap-" + id, alt ? "원래 일정으로" : "이날 바꾸기"); mem.toggleAlt(id); render(); });
   }
   const blocks = h("ol", { class: "blocks" });
   for (const bl of day.blocks) {
@@ -621,7 +621,9 @@ function render() {
 window.addEventListener("hashchange", render);
 
 // 방문자 수 (GoatCounter: 쿠키 없음, 개인 정보 안 모음). 화면이 # 주소라 바뀔 때마다 그 화면을 한 번 센다.
-type GC = { count?: (o: { path: string }) => void };
+type GC = { count?: (o: { path: string; title?: string; event?: boolean }) => void };
+/** 버튼 누른 횟수 (GoatCounter 이벤트, 개인정보 없음) — 「이날 바꾸기」가 쓸모 있는지 보려고 */
+const countEvent = (path: string, title: string) => { try { (window as unknown as { goatcounter?: GC }).goatcounter?.count?.({ path, title, event: true }); } catch { /* 못 세도 괜찮다 */ } };
 const countView = () => { try { const gc = (window as unknown as { goatcounter?: GC }).goatcounter; gc?.count?.({ path: location.pathname + location.hash.replace(/\?.*$/, "") }); } catch { /* 못 세도 괜찮다 */ } };
 window.addEventListener("hashchange", countView);
 // 세는 스크립트(count.js)가 늦게 올 수 있어서, 준비될 때까지 잠깐 기다렸다가 첫 화면을 센다
