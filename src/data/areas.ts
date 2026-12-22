@@ -31,7 +31,7 @@ export const AREAS: Area[] = [
       row("cheapest", `일반열차로 서울역 ${ALLSTOP_FARE_KO}, 그다음 4호선 두 정거장. T1 막차 ${A.lastFromT1}.`, `All-stop train to Seoul Station, ${ALLSTOP_FARE_EN}. Then Line 4, two stops. Last from T1 ${A.lastFromT1}.`),
       row("door", `6015번 버스가 명동에 섭니다. ${$(BUS)}, 60~90분. 승차장 T1 5번 · T2 28번.`, `Bus 6015 stops in Myeongdong. ${$e(BUS)}, 60–90 min. T1 stand 5 · T2 stand 28.`),
       row("taxi", `정액 ${$(85000)}, 통행료 포함. 미터는 ₩65,000~75,000 + 통행료. 택시 타는 곳 T1 4C.`, `Flat fare ${$e(85000)}, tolls included. Meter runs ₩65,000–75,000 plus tolls. Taxi stand: T1 4C.`),
-      row("late", `23:00 넘어 도착했다면 N6701 (T1 3B, 23:50, ${won(KLIMO)}). 을지로입구에서 내려 10분 걷기.`, `Landed after 23:00? N6701 from T1 stand 3B at 23:50, ${won(KLIMO)}. Get off at Euljiro 1-ga. Ten-minute walk.`)
+      row("late", `23:00 넘어 도착했다면 심야버스 N6701 (T1 3B 23:50 · T2 23:30, ${won(KLIMO)}). 을지로입구에서 내려 10분 걷기. 놓치면 정액 택시 ${won(85000)}.`, `Landed after 23:00? Night bus N6701: T1 stand 3B at 23:50, T2 at 23:30, ${won(KLIMO)}. Get off at Euljiro 1-ga, a ten-minute walk. Missed it? Flat-fare taxi ${won(85000)}.`)
     ],
     next: tx("짐을 내려놓으세요. 저녁은 문밖에 있습니다.", "Drop your bags. Dinner is outside the door.")
   },
@@ -43,7 +43,7 @@ export const AREAS: Area[] = [
       row("cheapest", `일반열차 ${ALLSTOP_FARE_KO}, 59~66분. T1 막차 ${A.lastFromT1}.`, `All-stop train, ${ALLSTOP_FARE_EN}. 59–66 min. Last from T1 ${A.lastFromT1}.`),
       row("door", `6001번 버스가 서울역에 섭니다. ${$(BUS)}. 승차장 T1 5번 · T2 29번. 서울역 환승센터 정류장을 이용하세요.`, `Bus 6001 stops at Seoul Station. ${$e(BUS)}. T1 stand 5 · T2 stand 29. Use the bus transfer center stop.`),
       row("taxi", `정액 ${$(85000)}, 통행료 포함.`, `Flat fare ${$e(85000)}, tolls included.`),
-      row("late", `23:00 넘어 도착했다면 N6701 (T1 3B, 23:50, ${won(KLIMO)}). 서울역까지 60분.`, `Landed after 23:00? N6701 leaves T1 stand 3B at 23:50. ${won(KLIMO)}. Seoul Station in 60 minutes.`)
+      row("late", `23:00 넘어 도착했다면 N6701 (T1 3B, 23:50, ${won(KLIMO)}). 서울역까지 약 1시간 (추정).`, `Landed after 23:00? N6701 leaves T1 stand 3B at 23:50. ${won(KLIMO)}. Seoul Station in about an hour (estimate).`)
     ],
     next: tx("호텔까지 걸어가세요. 대부분 10분 안입니다.", "Walk to your hotel. Most are within ten minutes.")
   },

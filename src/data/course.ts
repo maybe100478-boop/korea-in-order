@@ -160,13 +160,13 @@ const DAY5: Day = {
     b("11:00", "성곽 걷기", "Walk the fortress wall", "무료. 팔달문에서 오르막으로.", "Free. Start at Paldalmun and go uphill."),
     b("13:00", "수원 왕갈비로 점심", "Eat Suwon wang-galbi for lunch"),
     b("15:00", "서울로 돌아오기", "Return to Seoul", "돌아오는 열차 시각은 수원역에서 코레일 앱으로 확인하세요.", "Check return times in the Korail app at Suwon Station."),
-    b("17:00", "남산 케이블카, 또는 25분 걸어 오르기", "Ride the Namsan cable car, or walk up 25 minutes", "YTN서울타워(옛 N서울타워) 전망대는 2027년 1~3월 공사로 쉽니다. 남산 산책길 노을과 타워 1~4층 카페는 그대로예요.", "YTN Seoul Tower (formerly N Seoul Tower): the observation deck is closed for renovation Jan–Mar 2027. The Namsan trail sunset and the plaza cafés stay open."),
+    b("17:00", "남산 케이블카, 또는 25분 걸어 오르기", "Ride the Namsan cable car, or walk up 25 minutes", "케이블카 왕복 ₩15,000 (10:00~23:00). YTN서울타워(옛 N서울타워) 전망대는 2027년 1~3월 공사로 쉽니다. 남산 산책길 노을과 타워 1~4층 카페는 그대로예요.", "Cable car ₩15,000 return (10:00–23:00). YTN Seoul Tower (formerly N Seoul Tower): the observation deck is closed for renovation Jan–Mar 2027. The Namsan trail sunset and the plaza cafés stay open."),
     b("19:00", "명동 근처에서 저녁", "Dinner near Myeong-dong")
   ],
   next: { ko: "6일차는 쇼핑하는 날. 여권을 챙기세요.", en: "Day 6 is your shopping day. Bring your passport." },
   caution: { ko: "서울→수원 KTX는 평일 하루 네 편입니다. 성곽을 걷기 전에 돌아올 시간을 확인하세요.", en: "KTX Seoul → Suwon runs four times on weekdays. Check your return before you walk the wall." },
   rain: { ko: "성곽 대신 수원화성박물관과 행궁 실내 (통합권)", en: "The Suwon Hwaseong Museum and the palace halls (combo ticket)" },
-  cost: { ko: "KTX 왕복 + 행궁 ₩2,000 + 점심 + 지하철 = 약 ₩45,000~55,000 (약 $33~41). KTX·케이블카 요금은 아직 공식 확인 전입니다.", en: "KTX return + palace ₩2,000 + lunch + subway = about ₩45,000–55,000 ($33–41)." },
+  cost: { ko: "KTX 왕복 + 행궁 ₩2,000 + 점심 + 지하철 = 약 ₩45,000~55,000 (약 $33~41). KTX 요금은 아직 공식 확인 전입니다 (케이블카 왕복 ₩15,000은 12-22 확인).", en: "KTX return + palace ₩2,000 + lunch + subway = about ₩45,000–55,000 ($33–41)." },
   tips: {
     ko: ["화성행궁은 월요일에도 엽니다.", "근교가 부담되면 이날을 강남 코엑스(별마당도서관)와 봉은사로 바꿔도 됩니다."],
     en: ["Haenggung is open on Mondays too.", "Too much? Swap this day for COEX (Starfield Library) and Bongeunsa temple."]
