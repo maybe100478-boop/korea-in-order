@@ -1,6 +1,6 @@
 // 7일 코스 (명동 기준). 원본: plan/외국인-관광-7일코스-초안.md §4·§6·§7.
 // 한국어는 검수·한국어판용, 영어는 화면용. 요금·시각은 facts.ts 에서 가져온다.
-import { AREX, BUS, NIGHT_BUS, PALACE, SUBWAY_FARE, UNVERIFIED, usd, won } from "./facts";
+import { AREX, BUS, NIGHT_BUS, PALACE, SEOUL_SKY, SUBWAY_FARE, UNVERIFIED, usd, won } from "./facts";
 
 export type Tx = { ko: string; en: string; ja?: string };
 export type Block = { t: string; title: Tx; detail?: Tx };
@@ -233,6 +233,77 @@ export const FREE_DAY: Day = {
   tips: { ko: [], en: [] }
 };
 
+/**
+ * 「이날 바꾸기」 (2026-12-22): 2~4일차의 대신 갈 일정 하나씩. 기본 코스는 그대로, 원하는 사람만 바꾼다.
+ * 확인: 창덕궁 royal.khs.go.kr (12-22), 서울스카이 seoulsky.lotteworld.com (12-22),
+ * 별마당도서관 무료·10:30~22:00 (여러 출처 일치), 봉은사 무료. 기획: plan/이날-바꾸기-기획.md
+ */
+const ALT2: Day = {
+  ...DAY2,
+  title: { ko: "조용한 궁궐의 날", en: "A quiet palace day" },
+  tagline: { ko: "궁 하나를 천천히. 그다음 시장.", en: "One palace, slowly. Then the market." },
+  stops: 4, walk: 35,
+  blocks: [
+    b("09:30", "창덕궁 둘러보기", "Walk through Changdeokgung Palace",
+      `${won(PALACE.changdeokgung.fee)} · 겨울(11~1월) 입장 마감 ${PALACE.changdeokgung.lastEntryWinter} · 월요일 휴무.`,
+      `${won(PALACE.changdeokgung.fee)} · last entry ${PALACE.changdeokgung.lastEntryWinter} in winter (Nov–Jan) · closed Mondays.`),
+    b("11:30", "후원은 원하면 따로", "The Secret Garden, if you want it", `${won(PALACE.changdeokgung.gardenFee)} 더. 궁 입장권도 같이 필요해요.`, `${won(PALACE.changdeokgung.gardenFee)} more, on top of the palace ticket.`),
+    b("13:00", "익선동 골목에서 점심", "Eat lunch in the Ikseondong alleys"),
+    b("15:00", "종로3가역에서 1호선 한 정거장, 종로5가", "Ride Line 1 one stop, Jongno 3-ga to Jongno 5-ga"),
+    b("17:00", "광장시장 분위기 즐기기", "Soak up Gwangjang Market", "빈대떡 한 장이면 충분해요. 비싸고 양이 적다는 후기가 많아, 한두 접시만 먹고 저녁은 종로 포차에서.", "One bindaetteok is enough. Many say the stalls are pricey for the size, so have a plate or two, then eat at a Jongno tent bar.")
+  ],
+  caution: { ko: "창덕궁은 월요일에 닫습니다. 2일차가 월요일이면 원래 코스가 나옵니다.", en: "Changdeokgung is closed on Mondays. If Day 2 is a Monday, you get the original plan." },
+  cost: { ko: "지하철 약 ₩3,100 + 창덕궁 ₩3,000 + 점심·시장 = 약 ₩33,000~40,000 (약 $24~30).", en: "Subway about ₩3,100 + Changdeokgung ₩3,000 + food = about ₩33,000–40,000 ($24–30)." },
+  tips: {
+    ko: ["경복궁보다 사람이 적어 사진 찍기 좋습니다."],
+    en: ["Fewer crowds than Gyeongbokgung. Better for photos."]
+  }
+};
+
+const ALT3: Day = {
+  ...DAY3,
+  title: { ko: "높은 데서 보는 서울", en: "Seoul from the top" },
+  tagline: { ko: "호숫가 산책, 그리고 500m 위로.", en: "A lake walk, then 500 meters up." },
+  stops: 4, walk: 30,
+  blocks: [
+    b("10:30", "잠실역으로", "Ride to Jamsil Station", "명동에서 4호선 → 동대문역사문화공원에서 2호선.", "Line 4 from Myeong-dong, change to Line 2 at Dongdaemun History & Culture Park."),
+    b("11:00", "석촌호수 한 바퀴", "Walk around Seokchon Lake", "무료.", "Free."),
+    b("13:00", "롯데월드몰에서 점심", "Eat lunch at Lotte World Mall"),
+    b("15:00", "서울스카이 전망대", "Go up the Seoul Sky observatory", `대인 ${won(SEOUL_SKY.fee)} · 보통 ${SEOUL_SKY.hours}, 표는 닫기 1시간 전까지. 날마다 다를 수 있어 공식 사이트를 보세요.`, `${won(SEOUL_SKY.fee)} for adults · usually ${SEOUL_SKY.hours}, tickets until an hour before closing. Hours can change, so check the official site.`),
+    b("18:00", "명동으로 돌아와 저녁", "Back to Myeong-dong for dinner")
+  ],
+  caution: { ko: "흐린 날은 전망이 잘 안 보입니다. 표 사기 전에 하늘을 보세요.", en: "On cloudy days you may see very little. Look at the sky before you buy." },
+  rain: { ko: "석촌호수 대신 롯데월드몰 실내", en: "Stay inside Lotte World Mall instead of the lake" },
+  cost: { ko: "지하철 약 ₩3,100 + 서울스카이 ₩33,000 + 점심 = 약 ₩50,000~60,000 (약 $37~45).", en: "Subway about ₩3,100 + Seoul Sky ₩33,000 + lunch = about ₩50,000–60,000 ($37–45)." },
+  tips: {
+    ko: ["해 질 무렵에 올라가면 낮과 밤 풍경을 한 번에 봅니다."],
+    en: ["Go up near sunset to see the city by day and by night."]
+  }
+};
+
+const ALT4: Day = {
+  ...DAY4,
+  title: { ko: "책, 절, 쇼핑몰", en: "Books, a temple, a mall" },
+  tagline: { ko: "거대한 서재와 천년 절. 비 와도 괜찮은 날.", en: "A giant library and an old temple. Fine in the rain." },
+  stops: 3, walk: 25,
+  blocks: [
+    b("12:30", "2호선으로 삼성역", "Ride Line 2 to Samseong Station", "코엑스와 바로 이어져 있어요.", "It connects straight into COEX."),
+    b("13:00", "별마당도서관", "See the Starfield Library", "무료 · 10:30~22:00.", "Free · 10:30–22:00."),
+    b("15:00", "봉은사 걷기", "Walk Bongeunsa Temple", "무료. 코엑스 바로 건너편.", "Free. Right across from COEX."),
+    b("17:00", "코엑스몰 구경하고 저녁", "Browse COEX Mall, then dinner")
+  ],
+  caution: { ko: "봉은사는 기도하는 곳입니다. 법당 안에서는 조용히.", en: "Bongeunsa is a working temple. Stay quiet inside the halls." },
+  rain: { ko: "봉은사는 건너뛰고 코엑스몰 안에서", en: "Skip the temple and stay inside COEX Mall" },
+  cost: { ko: "지하철 약 ₩3,100 + 저녁 = 약 ₩25,000~35,000 (약 $19~26).", en: "Subway about ₩3,100 + dinner = about ₩25,000–35,000 ($19–26)." },
+  tips: {
+    ko: ["별마당도서관은 사진 찍는 사람이 많아요. 일찍 가면 한산합니다."],
+    en: ["The library is busy with photos. It is quieter earlier in the day."]
+  }
+};
+
+/** 바꿀 수 있는 날 */
+export const ALT_DAYS: Record<number, Day> = { 2: ALT2, 3: ALT3, 4: ALT4 };
+
 /** 고를 수 있는 여행 일수 */
 export const MIN_TRIP = 1;
 export const MAX_TRIP = 14;
@@ -252,10 +323,14 @@ export function planIds(n: number): number[] {
 /** 예전 3·5·7일 주소와 저장 일정이 그대로 열리게 */
 export const PLAN: Record<3 | 5 | 7, number[]> = { 3: planIds(3), 5: planIds(5), 7: planIds(7) };
 
-/** 도착 요일(0=일 … 6=토)에 맞춘 그날 코스. 월요일 도착이면 2일차(화)는 덕수궁 */
-export function dayFor(id: number, arrivalDow: number | null): { day: Day; swapped: boolean } {
-  if (id === 0) return { day: FREE_DAY, swapped: false };
+/**
+ * 도착 요일(0=일 … 6=토)에 맞춘 그날 코스. 월요일 도착이면 2일차(화)는 덕수궁.
+ * alt = 「이날 바꾸기」를 눌렀을 때. 단 일요일 도착이면 2일차가 월요일이라 창덕궁이 닫혀 원래 코스.
+ */
+export function dayFor(id: number, arrivalDow: number | null, alt = false): { day: Day; swapped: boolean; alt: boolean } {
+  if (id === 0) return { day: FREE_DAY, swapped: false, alt: false };
+  if (alt && ALT_DAYS[id] && !(id === 2 && arrivalDow === 0)) return { day: ALT_DAYS[id], swapped: false, alt: true };
   const base = DAYS[id - 1];
-  if (id === 2 && arrivalDow === 1) return { day: DAY2_SWAP, swapped: true };
-  return { day: base, swapped: false };
+  if (id === 2 && arrivalDow === 1) return { day: DAY2_SWAP, swapped: true, alt: false };
+  return { day: base, swapped: false, alt: false };
 }

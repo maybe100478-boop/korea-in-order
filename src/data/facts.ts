@@ -23,8 +23,13 @@ export const NIGHT_BUS = { n6701T1: "23:50", n6703T1: "23:40" };
 export const PALACE = {
   gyeongbokgung: { fee: 3000, lastEntryWinter: "16:00", closed: "Tue" },
   deoksugung: { fee: 1000, hours: "09:00–21:00", closed: "Mon" },
-  haenggung: { fee: 2000, hours: "09:00–18:00" }
+  haenggung: { fee: 2000, hours: "09:00–18:00" },
+  /** 공식 확인 2026-12-22 royal.khs.go.kr: 월요일 휴궁, 11~1월 09:00~17:30(입장 16:30), 전각 대인 ₩3,000, 후원 ₩5,000 별도 */
+  changdeokgung: { fee: 3000, gardenFee: 5000, lastEntryWinter: "16:30", closed: "Mon" }
 };
+
+/** 롯데월드타워 서울스카이 — 공식 확인 2026-12-22 (seoulsky.lotteworld.com/price/info/ticket, /guide/hours): 대인(만 13세+) ₩33,000, 10:30~22:00, 매표·입장 마감 종료 1시간 전 */
+export const SEOUL_SKY = { fee: 33000, hours: "10:30–22:00" };
 
 /** 공식 확인 못 한 값 (화면에 「약」) */
 export const UNVERIFIED = { ktxSuwon: "7,500–8,400", ktxMin: 34 };

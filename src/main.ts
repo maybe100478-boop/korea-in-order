@@ -2,7 +2,7 @@
 import "./style.css";
 import { DEPART_TABLE, ASK_URL } from "./data/facts";
 import { PHRASES } from "./data/phrases";
-import { dayFor, MAX_TRIP, MIN_TRIP, planIds } from "./data/course";
+import { ALT_DAYS, dayFor, MAX_TRIP, MIN_TRIP, planIds } from "./data/course";
 import { VOICES } from "./data/voices";
 import { AREAS, areaById, naverUrl } from "./data/areas";
 import { codeOf, dowNames, enabledLangs, htmlLang, INTRO_IMAGE, pick, pickList, t, type Key, type Lang } from "./i18n";
@@ -252,9 +252,9 @@ function course(lang: Lang, days: number): HTMLElement {
   const list = h("ol", { class: "days-list" });
   ids.forEach((id, i) => {
     const n = i + 1;
-    const { day, swapped } = dayFor(id, arrival);
+    const { day, swapped, alt } = dayFor(id, arrival, mem.altDays().includes(id));
     const dow = dowOf(lang, n, arrival);
-    const hero = spotsFor(day, swapped)[0];
+    const hero = alt ? undefined : spotsFor(day, swapped)[0];
     list.append(h("li", { class: hero ? "has-photo" : "" }, link(toHash({ screen: "day", lang, days, day: n }), "day-row",
       hero ? h("span", { class: "day-photo" }, h("img", { src: spotImg(hero.id), alt: pick(lang, hero.name), loading: "lazy" }), h("span", { class: "day-photo-name" }, pick(lang, hero.name))) : null,
       h("span", { class: "day-n" }, t(lang, "s4.day", { n }), dow ? h("small", {}, dow) : null),
@@ -262,7 +262,8 @@ function course(lang: Lang, days: number): HTMLElement {
         h("b", {}, pick(lang, day.title)),
         h("span", { class: "day-tag" }, pick(lang, day.tagline)),
         h("span", { class: "day-meta" }, t(lang, "s4.day_meta", { stops: day.stops, walk: day.walk })),
-        swapped ? h("span", { class: "badge" }, t(lang, "s4.swapped")) : null),
+        swapped ? h("span", { class: "badge" }, t(lang, "s4.swapped")) : null,
+        alt ? h("span", { class: "badge" }, t(lang, "s5.alt_badge")) : null),
       h("span", { class: "arrow", "aria-hidden": "true" }, "→"))));
   });
   return h("main", { class: "page course" },
@@ -327,8 +328,15 @@ function tripBanner(lang: Lang): HTMLElement | null {
 function dayPage(lang: Lang, days: number, n: number): HTMLElement {
   const arrival = mem.arrivalDow();
   const ids = planIds(days);
-  const { day, swapped } = dayFor(ids[n - 1], arrival);
+  const id = ids[n - 1];
+  const { day, swapped, alt } = dayFor(id, arrival, mem.altDays().includes(id));
   const dow = dowOf(lang, n, arrival);
+  // 「이날 바꾸기」: 바꿀 수 있는 날에만 버튼 하나 (기본 코스는 그대로)
+  let swapBtn: HTMLElement | null = null;
+  if (ALT_DAYS[id] && !(id === 2 && arrival === 0)) {
+    swapBtn = h("button", { type: "button", class: "sub-btn swap-btn" }, t(lang, alt ? "s5.swap_back" : "s5.swap"));
+    swapBtn.addEventListener("click", () => { mem.toggleAlt(id); render(); });
+  }
   const blocks = h("ol", { class: "blocks" });
   for (const bl of day.blocks) {
     blocks.append(h("li", {},
@@ -361,14 +369,15 @@ function dayPage(lang: Lang, days: number, n: number): HTMLElement {
       h("h1", {}, pick(lang, day.title)),
       h("p", { class: "body" }, pick(lang, day.tagline)),
       swapped ? h("p", { class: "badge" }, t(lang, "s4.swapped")) : null,
-      mustSee(lang, spotsFor(day, swapped)),
+      swapBtn,
+      alt ? null : mustSee(lang, spotsFor(day, swapped)),
       blocks,
       box("next", t(lang, "s5.next"), pick(lang, day.next)),
       day.caution ? box("caution", t(lang, "s5.caution"), pick(lang, day.caution)) : null,
       table ? h("div", {}, h("p", { class: "label" }, t(lang, "s5.depart_title")), table) : null,
       day.rain ? h("p", { class: "rain" }, "☂ " + t(lang, "s5.rain", { alt: pick(lang, day.rain) })) : null,
-      voicesBox(lang, day.id),
-      ...dayOffers(lang, day.id),
+      alt ? null : voicesBox(lang, day.id),
+      ...(alt ? [] : dayOffers(lang, day.id)),
       more),
     nav);
 }

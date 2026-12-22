@@ -122,6 +122,9 @@ const en = {
   "s4.day": "Day {n}",
   "s4.day_meta": "{stops} stops · {walk} min walking",
   "s4.swapped": "Swapped: palace closed today",
+  "s5.swap": "Swap this day for another plan",
+  "s5.swap_back": "Back to the original plan",
+  "s5.alt_badge": "Your swapped day",
 
   "s5.meta": "Day {n} of {total}",
   "s5.next": "Next",
@@ -375,6 +378,9 @@ const ko: Record<Key, string> = {
   "s4.day": "{n}일차",
   "s4.day_meta": "{stops}곳 · 도보 {walk}분",
   "s4.swapped": "변경: 오늘 궁궐 휴무",
+  "s5.swap": "이날 다른 일정으로 바꾸기",
+  "s5.swap_back": "원래 일정으로",
+  "s5.alt_badge": "바꾼 날",
 
   "s5.meta": "{total}일 중 {n}일차",
   "s5.next": "다음",

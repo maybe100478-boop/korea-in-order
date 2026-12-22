@@ -7,7 +7,7 @@ export type Side = "first" | "return";
 
 export type Store = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
-const KEYS = ["kv_lang", "kv_visits", "kv_last_visit_date", "kv_last_side", "kv_last_pos", "kv_trips", "kv_theme", "kv_arrival_dow", "kv_terminal", "kv_trip"] as const;
+const KEYS = ["kv_lang", "kv_visits", "kv_last_visit_date", "kv_last_side", "kv_last_pos", "kv_trips", "kv_theme", "kv_arrival_dow", "kv_terminal", "kv_trip", "kv_alt"] as const;
 
 /** 저장한 일정 한 개 */
 export type Trip = { days: number; arrivalDow: number | null; saved: string; plan?: string };
@@ -63,6 +63,10 @@ export function makeMemory(store: Store | null) {
       return v && isIsoDate(v.land) && Number.isInteger(v.days) && v.days! >= 1 && v.days! <= 14 ? { land: v.land, days: v.days! } : null;
     },
     setTripDate(t: TripDate | null) { if (t === null) { try { store?.removeItem("kv_trip"); } catch { /* 무시 */ } } else set("kv_trip", JSON.stringify(t)); },
+
+    /** 「이날 바꾸기」로 바꾼 날 (2~4일차 id) */
+    altDays(): number[] { const v = json<unknown>("kv_alt", []); return Array.isArray(v) ? v.filter((x): x is number => Number.isInteger(x)) : []; },
+    toggleAlt(id: number) { const cur = this.altDays(); set("kv_alt", JSON.stringify(cur.includes(id) ? cur.filter(x => x !== id) : [...cur, id])); },
 
     /** 「Forget me」: kv_ 기록을 모두 지운다 */
     forget() { for (const k of KEYS) { try { store?.removeItem(k); } catch { /* 무시 */ } } }

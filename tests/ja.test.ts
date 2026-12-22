@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DAYS, DAY2_SWAP, FREE_DAY } from "../src/data/course";
+import { ALT_DAYS, DAYS, DAY2_SWAP, FREE_DAY } from "../src/data/course";
 import { AREAS } from "../src/data/areas";
 import { SPOTS } from "../src/data/spots";
 import { STAYS } from "../src/data/stay";
@@ -21,7 +21,7 @@ const ens = (o: unknown, out: string[] = []): string[] => {
 
 describe("일본어판", () => {
   it("코스·공항 카드·꼭 볼 곳·숙소 문장이 모두 일본어로 있다 (요금이 바뀌면 여기서 알려 줌)", () => {
-    const missing = [...new Set(ens([DAYS, DAY2_SWAP, FREE_DAY, AREAS, SPOTS, STAYS]))].filter(s => !JA[s]);
+    const missing = [...new Set(ens([DAYS, DAY2_SWAP, FREE_DAY, Object.values(ALT_DAYS), AREAS, SPOTS, STAYS]))].filter(s => !JA[s]);
     expect(missing).toEqual([]);
   });
   it("화면 문구: 쓰는 키는 일본어가 있고, {자리}가 영어와 같다", () => {
@@ -33,7 +33,7 @@ describe("일본어판", () => {
     expect(t("ja", "s2.first.title")).toBe("はじめての韓国ですか？");
   });
   it("중국어판도 문장이 모두 있고 {자리}가 같다", () => {
-    const missing = [...new Set(ens([DAYS, DAY2_SWAP, FREE_DAY, AREAS, SPOTS, STAYS]))].filter(s => !ZH[s]);
+    const missing = [...new Set(ens([DAYS, DAY2_SWAP, FREE_DAY, Object.values(ALT_DAYS), AREAS, SPOTS, STAYS]))].filter(s => !ZH[s]);
     expect(missing).toEqual([]);
     for (const [k, v] of Object.entries(zh)) {
       const slots = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort().join();

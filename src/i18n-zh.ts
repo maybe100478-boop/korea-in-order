@@ -80,6 +80,9 @@ export const zh: Partial<Record<Key, string>> = {
   "s4.day": "第{n}天",
   "s4.day_meta": "{stops}个地方 · 步行{walk}分钟",
   "s4.swapped": "已调换：今天宫殿闭馆",
+  "s5.swap": "把这一天换成另一个行程",
+  "s5.swap_back": "恢复原行程",
+  "s5.alt_badge": "已更换的一天",
 
   "s5.meta": "第{n}天 / 共{total}天",
   "s5.next": "接下来",
