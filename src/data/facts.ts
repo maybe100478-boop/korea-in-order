@@ -29,6 +29,9 @@ export const PALACE = {
 };
 
 /** 롯데월드타워 서울스카이 — 공식 확인 2026-12-22 (seoulsky.lotteworld.com/price/info/ticket, /guide/hours): 대인(만 13세+) ₩33,000, 10:30~22:00, 매표·입장 마감 종료 1시간 전 */
+/** 인천 짜장면박물관 — 인천시 누리집 incheon.go.kr (2026-12-22 검색): 성인 ₩1,000, 09:00~18:00, 입장 17:30, 월요일·명절 휴관 */
+export const JAJANG_MUSEUM = { fee: 1000, hours: "09:00–18:00", lastEntry: "17:30" };
+
 export const SEOUL_SKY = { fee: 33000, hours: "10:30–22:00" };
 
 /** 공식 확인 못 한 값 (화면에 「약」) */

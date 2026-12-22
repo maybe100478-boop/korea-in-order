@@ -99,7 +99,7 @@ export const TW: Record<string, string> = {
  "The Suwon Hwaseong Museum and the palace halls (combo ticket)": "水原華城博物館和行宮（聯票）",
  "KTX return + palace ₩2,000 + lunch + subway = about ₩45,000–55,000 ($33–41).": "KTX往返 + 行宮₩2,000 + 午飯 + 地鐵 = 約₩45,000–55,000（$33–41）。",
  "Haenggung is open on Mondays too.": "行宮週一也開放。",
- "Too much? Swap this day for COEX (Starfield Library) and Bongeunsa temple.": "太累？這天可以換成COEX（星空圖書館）和奉恩寺。",
+ "Too much? Tap \"Swap this day\" above for an easier day with no KTX.": "覺得太遠？點上面的「把這一天換成另一個行程」，換成不用搭KTX的輕鬆一天。",
  "Market, shopping, river": "市場、購物、漢江",
  "Buy, refund, eat, and end at the water.": "買東西、退稅、吃飯，最後在江邊收尾。",
  "Shop Dongdaemun": "在東大門購物",
@@ -340,5 +340,21 @@ export const TW: Record<string, string> = {
  "Bongeunsa is a working temple. Stay quiet inside the halls.": "奉恩寺是仍在使用的寺廟。殿內請保持安靜。",
  "Skip the temple and stay inside COEX Mall": "不去寺廟，留在COEX商場裡",
  "Subway about ₩3,100 + dinner = about ₩25,000–35,000 ($19–26).": "地鐵約₩3,100 + 晚餐 = 約₩25,000–35,000（$19–26）。",
- "The library is busy with photos. It is quieter earlier in the day.": "圖書館拍照的人很多，早點去比較清靜。"
+ "The library is busy with photos. It is quieter earlier in the day.": "圖書館拍照的人很多，早點去比較清靜。",
+  // 이날 바꾸기 5일차 (2026-12-23)
+ "Chinatown by the sea": "海邊的中華街",
+ "No KTX. One subway line to the port town.": "不用KTX，一條地鐵線直達港口小鎮。",
+ "Take Line 1 from Seoul Station toward Incheon": "從首爾站搭1號線往仁川方向",
+ "To the last stop, Incheon. About an hour (estimate). From ₩1,550 on your card, more by distance. Line 1 splits at Guro, so check the train says \"Incheon.\"": "到終點仁川站約1小時（估計）。交通卡₩1,550起，依距離加價。1號線在九老分岔，請確認列車寫著「仁川」。",
+ "Walk Chinatown, right outside the station": "逛車站正前方的中華街",
+ "Eat jjajangmyeon for lunch": "午餐吃炸醬麵",
+ "This is where Korean-style jjajangmyeon began.": "這裡是韓式炸醬麵的發源地。",
+ "Visit the Jajangmyeon Museum": "參觀炸醬麵博物館",
+ "₩1,000 · 09:00–18:00 (last entry 17:30) · closed Mondays.": "₩1,000 · 09:00–18:00（17:30停止入場）· 週一休館。",
+ "Walk Songwol-dong Fairy Tale Village": "逛松月洞童話村",
+ "Ride Line 1 back to Seoul": "搭1號線回首爾",
+ "The Jajangmyeon Museum is closed on Mondays.": "炸醬麵博物館週一休館。",
+ "The museum and Chinatown restaurants instead of the lanes": "不逛小巷，改去博物館和中華街餐廳",
+ "Subway return (by distance) + jjajangmyeon + museum ₩1,000 = about ₩20,000–30,000 (estimate).": "地鐵往返（依距離）+ 炸醬麵 + 博物館₩1,000 = 約₩20,000–30,000（估計）。",
+ "No train tickets to book, so leave whenever you wake up.": "不用訂火車票，睡醒隨時出發。"
 };

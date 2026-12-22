@@ -1,6 +1,6 @@
 // 7일 코스 (명동 기준). 원본: plan/외국인-관광-7일코스-초안.md §4·§6·§7.
 // 한국어는 검수·한국어판용, 영어는 화면용. 요금·시각은 facts.ts 에서 가져온다.
-import { AREX, BUS, NIGHT_BUS, PALACE, SEOUL_SKY, SUBWAY_FARE, UNVERIFIED, usd, won } from "./facts";
+import { AREX, BUS, JAJANG_MUSEUM, NIGHT_BUS, PALACE, SEOUL_SKY, SUBWAY_FARE, UNVERIFIED, usd, won } from "./facts";
 
 export type Tx = { ko: string; en: string; ja?: string };
 export type Block = { t: string; title: Tx; detail?: Tx };
@@ -168,8 +168,8 @@ const DAY5: Day = {
   rain: { ko: "성곽 대신 수원화성박물관과 행궁 실내 (통합권)", en: "The Suwon Hwaseong Museum and the palace halls (combo ticket)" },
   cost: { ko: "KTX 왕복 + 행궁 ₩2,000 + 점심 + 지하철 = 약 ₩45,000~55,000 (약 $33~41). KTX 요금은 아직 공식 확인 전입니다 (케이블카 왕복 ₩15,000은 12-22 확인).", en: "KTX return + palace ₩2,000 + lunch + subway = about ₩45,000–55,000 ($33–41)." },
   tips: {
-    ko: ["화성행궁은 월요일에도 엽니다.", "근교가 부담되면 이날을 강남 코엑스(별마당도서관)와 봉은사로 바꿔도 됩니다."],
-    en: ["Haenggung is open on Mondays too.", "Too much? Swap this day for COEX (Starfield Library) and Bongeunsa temple."]
+    ko: ["화성행궁은 월요일에도 엽니다.", "근교가 부담되면 위의 「이날 바꾸기」로 KTX 없는 가까운 일정으로 바꿀 수 있어요."],
+    en: ["Haenggung is open on Mondays too.", "Too much? Tap \"Swap this day\" above for an easier day with no KTX."]
   }
 };
 
@@ -301,8 +301,31 @@ const ALT4: Day = {
   }
 };
 
+/** 5일차 대신: 인천 차이나타운. 짜장면박물관 ₩1,000·09:00~18:00(입장 17:30)·월요일 휴관 = 인천시 누리집 (12-22). 서울역→인천역 시간은 공식 확인 전이라 「추정」 */
+const ALT5: Day = {
+  ...DAY5,
+  title: { ko: "바닷가 차이나타운", en: "Chinatown by the sea" },
+  tagline: { ko: "KTX 없이, 지하철 한 줄로 항구 동네까지.", en: "No KTX. One subway line to the port town." },
+  stops: 4, walk: 40,
+  blocks: [
+    b("09:30", "서울역에서 1호선 인천행 타기", "Take Line 1 from Seoul Station toward Incheon", `종점 인천역까지 약 1시간 (추정). 교통카드 ${won(SUBWAY_FARE)}부터, 거리만큼 더. 1호선은 구로에서 갈라지니 「인천」 행인지 꼭 보세요.`, `To the last stop, Incheon. About an hour (estimate). From ${won(SUBWAY_FARE)} on your card, more by distance. Line 1 splits at Guro, so check the train says "Incheon."`),
+    b("10:40", "역 앞 차이나타운 걷기", "Walk Chinatown, right outside the station"),
+    b("12:00", "짜장면으로 점심", "Eat jjajangmyeon for lunch", "한국식 짜장면이 시작된 동네예요.", "This is where Korean-style jjajangmyeon began."),
+    b("13:30", "짜장면박물관", "Visit the Jajangmyeon Museum", `${won(JAJANG_MUSEUM.fee)} · ${JAJANG_MUSEUM.hours} (입장 ${JAJANG_MUSEUM.lastEntry}) · 월요일 휴관.`, `${won(JAJANG_MUSEUM.fee)} · ${JAJANG_MUSEUM.hours} (last entry ${JAJANG_MUSEUM.lastEntry}) · closed Mondays.`),
+    b("15:00", "송월동 동화마을 걷기", "Walk Songwol-dong Fairy Tale Village"),
+    b("16:30", "1호선으로 서울 돌아오기", "Ride Line 1 back to Seoul")
+  ],
+  caution: { ko: "짜장면박물관은 월요일에 닫습니다.", en: "The Jajangmyeon Museum is closed on Mondays." },
+  rain: { ko: "골목 대신 짜장면박물관과 차이나타운 식당 안에서", en: "The museum and Chinatown restaurants instead of the lanes" },
+  cost: { ko: "지하철 왕복(거리만큼) + 짜장면 + 박물관 ₩1,000 = 약 ₩20,000~30,000 (추정).", en: "Subway return (by distance) + jjajangmyeon + museum ₩1,000 = about ₩20,000–30,000 (estimate)." },
+  tips: {
+    ko: ["KTX 표를 미리 살 필요가 없어서, 아침에 마음대로 출발해도 돼요."],
+    en: ["No train tickets to book, so leave whenever you wake up."]
+  }
+};
+
 /** 바꿀 수 있는 날 */
-export const ALT_DAYS: Record<number, Day> = { 2: ALT2, 3: ALT3, 4: ALT4 };
+export const ALT_DAYS: Record<number, Day> = { 2: ALT2, 3: ALT3, 4: ALT4, 5: ALT5 };
 
 /** 고를 수 있는 여행 일수 */
 export const MIN_TRIP = 1;
