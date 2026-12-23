@@ -183,6 +183,7 @@ function split(lang: Lang): HTMLElement {
     bg,
     h("header", { class: "bar" }, langChip(lang), h("span", { class: "grow" }), h("span", { class: "home here", "aria-current": "page" }, "⌂")),
     tripBanner(lang),
+    winterLine(lang, 1),
     first);
 }
 
