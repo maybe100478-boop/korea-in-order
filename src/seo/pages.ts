@@ -83,7 +83,8 @@ ${hotelBox(L, a)}
 <a class="btn wide" href="${up(path)}#/${L}/airport/${a.id}">${X(L, "Open the step-by-step card →", "アプリで手順カードを開く →", "在应用中打开步骤卡片 →")}</a>
 <a class="btn ghost wide" href="${esc(naverUrl(a.naver))}" target="_blank" rel="noopener">${tt(L, "s6.open_map")} (${esc(a.naver)})</a>
 <p class="fine">${tt(L, "s6.planned")} ${X(L, `Fares checked ${CHECKED}.`, `運賃確認日 ${CHECKED}。`, `票价核对日期 ${CHECKED}。`)}</p>
-<h2>${X(L, "Staying somewhere else?", "ほかのエリアに泊まるなら", "住在其他区域？")}</h2><ul class="links">${others}</ul>`);
+<h2>${X(L, "Staying somewhere else?", "ほかのエリアに泊まるなら", "住在其他区域？")}</h2><ul class="links">${others}</ul>
+<p class="fine">❄ <a href="../../seoul-in-winter/">${X(L, "Landing between December and February? How cold it gets, and what to pack", "12〜2月に着くなら：寒さと持ち物", "12月到2月到达？有多冷、带什么")}</a></p>`);
 }
 
 function dayPage(L: PL, d: Day): Page {
