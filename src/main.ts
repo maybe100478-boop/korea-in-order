@@ -97,6 +97,8 @@ function intro(): HTMLElement {
       h("p", { class: "subcopy" }, t(L, "s1.subcopy"))),
     h("div", { class: "s1-bottom" },
       choice,
+      // 언어를 안 고르고 나가는 사람이 많아서(12-24 회의): 앱 없이 읽는 안내 페이지로 바로
+      h("p", { class: "fine guides" }, "📖 ", ...([["guide/", "Guides"], ["ja/guide/", "日本語"], ["zh/guide/", "简体"], ["tw/guide/", "繁體"]] as const).flatMap(([href, label], i) => [i ? " · " : "", h("a", { href }, label)])),
       h("p", { class: "fine" }, INTRO_IMAGE.credit),
       h("p", { class: "fine" }, t(L, "s1.fares_note"))));
 }
@@ -185,7 +187,8 @@ function split(lang: Lang): HTMLElement {
     tripBanner(lang),
     winterLine(lang, 1),
     seollalLine(lang, 0),
-    first);
+    first,
+    guideLine(lang));
 }
 
 /* ---------- 탭 바 (S3 이후 공통) ---------- */
@@ -394,6 +397,12 @@ function winterLine(lang: Lang, n: number): HTMLElement | null {
   if (![12, 1, 2].includes(m)) return null;
   const pre = lang === "ja" || lang === "zh" || lang === "tw" ? lang + "/" : "";
   return h("p", { class: "rain" }, h("a", { href: `${pre}seoul-in-winter/` }, "❄ " + t(lang, "s5.winter")));
+}
+
+/** 첫 화면 맨 아래: 앱 없이 읽는 안내 페이지 모음으로 (첫 화면만 보고 나가는 사람이 많아서, 12-24 팀장 회의) */
+function guideLine(lang: Lang): HTMLElement {
+  const pre = lang === "ja" || lang === "zh" || lang === "tw" ? lang + "/" : "";
+  return h("p", { class: "rain" }, h("a", { href: `${pre}guide/` }, "📖 " + t(lang, "s2.guides")));
 }
 
 /** 설 연휴 2027 (2/6~9): 그날(n일째)이 연휴에 걸리면 한 줄, n=0(첫 화면)이면 여행 날짜 중 하루라도 걸리면 → lunar-new-year-seoul-2027/ */

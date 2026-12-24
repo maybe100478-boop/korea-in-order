@@ -231,7 +231,7 @@ function guidePage(L: PL): Page {
 <h2>${X(L, "Your first day", "到着した日", "到达那天")}</h2><ul class="links"><li><a href="../first-day-in-korea/">${X(L, "First day in Korea: money, T-money, eSIM, help", "韓国旅行の初日：お金・T-money・eSIM・困ったとき", "韩国旅行第一天：钱、T-money、eSIM、求助")}</a></li></ul>
 <h2>${X(L, "What to do each day", "毎日の予定", "每天的行程")}</h2><ul class="links"><li><a href="../seoul-itinerary/">${X(L, "7-day Seoul itinerary for first-timers", "はじめてのソウル7日間プラン", "首次首尔7日游")}</a></li><li><a href="../seoul-itinerary-5-days/">${X(L, "Only 5 days", "5日間だけ", "只有5天")}</a> · <a href="../seoul-itinerary-3-days/">${X(L, "Only 3 days", "3日間だけ", "只有3天")}</a></li></ul>
 <h2>${X(L, "Where to sleep", "どこに泊まる", "住哪里")}</h2><ul class="links"><li><a href="../where-to-stay-seoul-first-time/">${X(L, "Myeongdong, and these three hotels", "明洞、この3つのホテル", "明洞，这三家酒店")}</a></li></ul>
-<h2>${X(L, "Coming in winter?", "冬に行くなら", "冬天去？")}</h2><ul class="links"><li><a href="../seoul-in-winter/">${X(L, "Seoul in winter: how cold, what to pack", "冬のソウル：寒さと持ち物", "冬天的首尔：有多冷、带什么")}</a></li><li><a href="../lunar-new-year-seoul-2027/">${X(L, "Lunar New Year 2027 (Feb 6–9): what is open", "2027年の旧正月（2月6〜9日）：開いているもの", "2027年春节（2月6日至9日）：什么开门")}</a></li></ul>
+<h2>${X(L, "Coming in winter?", "冬に行くなら", "冬天去？")}</h2><ul class="links"><li><a href="../seoul-in-winter/">${X(L, "Seoul in winter: how cold, what to pack", "冬のソウル：寒さと持ち物", "冬天的首尔：有多冷、带什么")}</a></li><li><a href="../korean-restaurant-call-bell/">${X(L, "Calling the staff in a restaurant: the bell and jeogiyo", "食堂で店員さんを呼ぶ：ボタンと「チョギヨ」", "在餐厅叫服务员：呼叫铃和「저기요」")}</a></li><li><a href="../lunar-new-year-seoul-2027/">${X(L, "Lunar New Year 2027 (Feb 6–9): what is open", "2027年の旧正月（2月6〜9日）：開いているもの", "2027年春节（2月6日至9日）：什么开门")}</a></li></ul>
 <h2>${X(L, "Going home", "帰国の日", "回国那天")}</h2><ul class="links"><li><a href="../seoul-to-incheon-airport/">${X(L, "When to leave Seoul for Incheon Airport", "ソウルから仁川空港へ何時に出るか", "从首尔几点出发去仁川机场")}</a></li></ul>
 <a class="btn wide" href="${up(pre(L) + key)}#/${L}">${X(L, "Open Korea in Order →", "Korea in Orderを開く →", "打开Korea in Order →")}</a>`);
 }
@@ -378,8 +378,31 @@ function lunarNewYearPage(L: PL): Page {
 <ul class="links"><li><a href="../seoul-in-winter/">${X(L, "Seoul in winter: how cold, what to pack", "冬のソウル：寒さと持ち物", "冬天的首尔：有多冷、带什么")}</a></li><li><a href="../seoul-itinerary/">${X(L, "7-day Seoul itinerary", "ソウル7日間プラン", "首尔7日游")}</a></li></ul>`);
 }
 
+/** 🎲 식당에서 직원 부르기 (12-24 회의 엉뚱한 칸, 2주 동안 방문만 봄) */
+function callBellPage(L: PL): Page {
+  const key = "korean-restaurant-call-bell/";
+  return page(L, key,
+    X(L, "How to call the staff in a Korean restaurant: the table bell and \"jeogiyo\"", "韓国の食堂で店員さんを呼ぶには：テーブルの呼び出しボタンと「チョギヨ」", "在韩国餐厅怎么叫服务员：桌上的呼叫铃和「저기요」"),
+    X(L, "In many Korean restaurants staff will not come to your table on their own. Press the bell on the table, or say jeogiyo. How ordering and paying usually work.", "韓国の食堂の多くは、店員さんが自分からテーブルに来ません。テーブルのボタンを押すか「チョギヨ」と声をかけます。注文と会計のふつうの流れ。", "很多韩国餐厅的服务员不会主动过来。按桌上的呼叫铃，或者说「저기요」。点菜和结账的一般流程。"),
+    `${crumb(L, "../")}
+<h1>${X(L, "Calling the staff in a Korean restaurant", "韓国の食堂で店員さんを呼ぶ", "在韩国餐厅叫服务员")}</h1>
+<p class="lead">${X(L, "Waiting politely for someone to notice you can take a long time. In Korea it is normal to call.", "気づいてもらうまで静かに待っていると、長くかかることがあります。韓国では呼ぶのがふつうです。", "安静地等服务员注意到你，可能要等很久。在韩国，主动叫人是很正常的。")}</p>
+<h2>${X(L, "1. Look for the bell on the table", "1. テーブルの呼び出しボタンを探す", "1. 找桌上的呼叫铃")}</h2>
+<p>${X(L, "Many restaurants have a small button on the table or on the wall next to it. Press it once; a number lights up at the counter and someone comes. No need to press again and again.", "テーブルの上や、すぐ横の壁に小さなボタンがあるお店が多いです。一度押せばカウンターに番号が出て、誰か来てくれます。何度も押さなくて大丈夫。", "很多餐厅的桌上或旁边墙上有一个小按钮。按一下，柜台就会亮出桌号，有人会过来。不用一直按。")}</p>
+<h2>${X(L, "2. No bell? Say \"jeogiyo\"", "2. ボタンがない？「チョギヨ」と言う", "2. 没有铃？说「저기요」")}</h2>
+<p>${X(L, "<b>저기요 (jeo-gi-yo)</b> means \"excuse me\". Raise your hand a little and say it clearly. It is polite, and everyone uses it.", "<b>저기요（チョギヨ）</b>は「すみません」という意味。少し手を上げて、はっきり言いましょう。失礼ではなく、みんな使います。", "<b>저기요（jeo-gi-yo）</b>就是「不好意思」的意思。稍微举一下手，清楚地说出来。很礼貌，大家都这么说。")}</p>
+<h2>${X(L, "3. Ordering and paying", "3. 注文と会計", "3. 点菜和结账")}</h2>
+<ul class="links">
+<li>${X(L, "Some places take orders on a tablet at the table, or at a kiosk by the door. Look before you sit and wait.", "テーブルのタブレットや、入口のキオスクで注文するお店もあります。座って待つ前に見てみましょう。", "有些店用桌上的平板或门口的自助点餐机点菜。坐下等之前先看看。")}</li>
+<li>${X(L, "Water is often self-service, from a jug on the table or a water station.", "お水はセルフのことが多いです（テーブルのポットや給水コーナー）。", "水常常是自助的，在桌上的水壶或饮水处。")}</li>
+<li>${X(L, "In many restaurants you pay at the counter by the door when you leave, not at the table.", "多くのお店では、テーブルではなく、帰るときに入口のレジで払います。", "很多餐厅是走的时候在门口柜台结账，不在桌上结。")}</li>
+</ul>
+<p class="fine">${X(L, "Every restaurant is a little different. When in doubt, jeogiyo works everywhere.", "お店によって少しずつ違います。迷ったら「チョギヨ」でどこでも通じます。", "每家店都有点不一样。不确定的时候，说「저기요」到哪儿都行。")}</p>
+<ul class="links"><li><a href="../first-day-in-korea/">${X(L, "First day in Korea: money, T-money, eSIM, help", "韓国旅行の初日：お金・T-money・eSIM・困ったとき", "韩国旅行第一天：钱、T-money、eSIM、求助")}</a></li><li><a href="../seoul-itinerary/">${X(L, "7-day Seoul itinerary", "ソウル7日間プラン", "首尔7日游")}</a></li></ul>`);
+}
+
 export function seoPages(): Page[] {
-  return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), shortTripPage(L, 5), shortTripPage(L, 3), stayPage(L), winterPage(L), lunarNewYearPage(L), ...DAYS.map(d => dayPage(L, d)), ...Object.keys(ALT_DAYS).map(n => altDayPage(L, Number(n))), departPage(L)]);
+  return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), shortTripPage(L, 5), shortTripPage(L, 3), stayPage(L), winterPage(L), lunarNewYearPage(L), callBellPage(L), ...DAYS.map(d => dayPage(L, d)), ...Object.keys(ALT_DAYS).map(n => altDayPage(L, Number(n))), departPage(L)]);
 }
 
 const CSS = `:root{--bg:#0e1320;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);--ink:#f3efe7;--soft:rgba(243,239,231,.66);--accent:#8fb7ff;--red:#cd2e3a}

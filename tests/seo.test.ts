@@ -6,7 +6,7 @@ import { DAYS } from "../src/data/course";
 describe("구글 검색용 정적 페이지", () => {
   const pages = seoPages();
   it("안내 1 + 출발 전 1 + 첫날 1 + 공항→지역 10 + 일정 1 + 날짜별 7 + 공항 가는 시간 1", () => {
-    expect(pages.length).toBe(4 * (1 + 1 + 1 + 1 + AREAS.length + 1 + 3 + 1 + 1 + DAYS.length + 4 + 1)); // +5일·3일·숙소, +겨울, +설 연휴, +이날 바꾸기 4 // 영어 + 일본어 + 간체 + 번체
+    expect(pages.length).toBe(4 * (1 + 1 + 1 + 1 + AREAS.length + 1 + 3 + 1 + 1 + 1 + DAYS.length + 4 + 1)); // +5일·3일·숙소, +겨울, +설 연휴, +식당 호출벨, +이날 바꾸기 4 // 영어 + 일본어 + 간체 + 번체
     expect(new Set(pages.map(p => p.path)).size).toBe(pages.length);
   });
   it("모든 페이지에 제목·설명·canonical·h1, 설명은 160자 안팎", () => {
