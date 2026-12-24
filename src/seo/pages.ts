@@ -84,7 +84,8 @@ ${hotelBox(L, a)}
 <a class="btn ghost wide" href="${esc(naverUrl(a.naver))}" target="_blank" rel="noopener">${tt(L, "s6.open_map")} (${esc(a.naver)})</a>
 <p class="fine">${tt(L, "s6.planned")} ${X(L, `Fares checked ${CHECKED}.`, `運賃確認日 ${CHECKED}。`, `票价核对日期 ${CHECKED}。`)}</p>
 <h2>${X(L, "Staying somewhere else?", "ほかのエリアに泊まるなら", "住在其他区域？")}</h2><ul class="links">${others}</ul>
-<p class="fine">❄ <a href="../../seoul-in-winter/">${X(L, "Landing between December and February? How cold it gets, and what to pack", "12〜2月に着くなら：寒さと持ち物", "12月到2月到达？有多冷、带什么")}</a></p>`);
+<p class="fine">❄ <a href="../../seoul-in-winter/">${X(L, "Landing between December and February? How cold it gets, and what to pack", "12〜2月に着くなら：寒さと持ち物", "12月到2月到达？有多冷、带什么")}</a></p>
+<p class="fine">🧧 <a href="../../lunar-new-year-seoul-2027/">${X(L, "Landing during Lunar New Year (Feb 6–9, 2027)? What is open and what changes", "旧正月の連休（2027年2月6〜9日）に着くなら：開いているもの・変わること", "春节假期（2027年2月6日至9日）到达？什么开门、有什么变化")}</a></p>`);
 }
 
 function dayPage(L: PL, d: Day): Page {
