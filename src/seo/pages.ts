@@ -449,8 +449,39 @@ function kpdhPage(L: PL): Page {
 <ul class="links"><li><a href="../seoul-itinerary/">${X(L, "7-day Seoul itinerary", "ソウル7日間プラン", "首尔7日游")}</a></li><li><a href="../first-day-in-korea/">${X(L, "First day in Korea: money, T-money, eSIM, help", "韓国旅行の初日：お金・T-money・eSIM・困ったとき", "韩国旅行第一天：钱、T-money、eSIM、求助")}</a></li></ul>`);
 }
 
+/** 🎬 K-드라마 촬영지 (한국관광공사 VisitKorea 공식 글만, 2026-12-25 확인). 가게 영업시간은 글이 오래돼서 안 씀 */
+function kdramaPage(L: PL): Page {
+  const key = "k-drama-filming-locations-seoul/";
+  const V1 = "https://english.visitkorea.or.kr/svc/sp/HallyuNew/contentsView.do?dataSetId=76&vcontsId=177276";
+  const V2 = "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=224799";
+  const V3 = "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=224503";
+  const G: [string, string, [string, string, string][]][] = [
+    ["Itaewon Class (2020)", V1, [
+      ["녹사평역 육교", X(L, "Noksapyeong pedestrian overpass", "緑莎坪の歩道橋", "绿莎坪人行天桥"), X(L, "Saeroyi and Yi-seo meet here; many scenes were filmed on this bridge.", "セロイとイソが会う場所。多くの場面がこの橋で撮られました。", "男女主角在这里见面，很多场景在这座桥上拍摄。")],
+      ["이태원 어린이공원", X(L, "Itaewon Children's Park", "梨泰院子ども公園", "梨泰院儿童公园"), X(L, "Where Jang Geun-soo apologizes to Saeroyi.", "チャン・グンスがセロイに謝る場所。", "剧中反派之子向男主角道歉的地方。")],
+      ["백범광장", X(L, "Namsan Park, road to Baekbeom Plaza", "南山公園・白凡広場への道", "南山公园，通往白凡广场的路"), X(L, "The kiss scene was filmed on the road between the park entrance and Baekbeom Plaza.", "キスシーンは公園の入口と白凡広場の間の道で撮影。", "吻戏在公园入口和白凡广场之间的路上拍摄。")]]],
+    ["Vincenzo (2021)", V2, [
+      ["세운상가", X(L, "Sewoon Arcade", "世運商街", "世运商街"), X(L, "The drama's main stage: Geumga Plaza, where the people of Geumga live.", "ドラマのメイン舞台「クムガプラザ」。", "剧中的主要舞台「金家广场」。")],
+      ["서울로7017", X(L, "Seoullo 7017", "ソウル路7017", "首尔路7017"), X(L, "The night view on Vincenzo's walk. Next to Seoul Station.", "ヴィンチェンツォが歩く夜景。ソウル駅のすぐ横。", "男主角夜里散步的风景，就在首尔站旁边。")],
+      ["한국은행 화폐박물관", X(L, "Bank of Korea Money Museum", "韓国銀行貨幣博物館", "韩国银行货币博物馆"), X(L, "Plays the headquarters of Wusang Law Firm.", "劇中のウサン法律事務所の本社。", "剧中扮演反派律师事务所的总部。")]]],
+    ["Our Beloved Summer (2021)", V3, [
+      ["수원 행궁동", X(L, "Haenggung-dong, Suwon", "水原・行宮洞", "水原行宫洞"), X(L, "Choi Ung's house, the park, the mural house and the walled street. Right by Hwaseong Fortress, so it fits our Day 5.", "チェ・ウンの家、公園、壁画の家、城壁の道。水原華城のすぐそばで、プランの5日目に合います。", "男主角的家、公园、壁画屋和城墙边的街道。就在水原华城旁边，正好配我们的第5天。")]]]
+  ];
+  const day5 = (ko: string) => ko === "수원 행궁동" ? ` · <a href="../seoul-itinerary/day-5/">${X(L, "Day 5 of our plan", "プランの5日目", "行程第5天")}</a>` : ko === "서울로7017" || ko === "한국은행 화폐박물관" ? ` · <a href="../where-to-stay-seoul-first-time/">${X(L, "Near our Myeongdong base", "明洞の拠点から近い", "离明洞住宿区很近")}</a>` : "";
+  const body = G.map(([title, src, rows]) => `<h2>${title}</h2><ul class="links">${rows.map(([ko, name, scene]) => `<li><b>${name}</b><br>${scene}<br><small>${X(L, "Naver Map", "Naverマップ", "Naver地图")}: <a href="https://map.naver.com/p/search/${encodeURIComponent(ko)}" target="_blank" rel="noopener">${ko}</a>${day5(ko)}</small></li>`).join("")}</ul><p class="fine">${X(L, "Source", "出典", "来源")}: <a href="${src}" target="_blank" rel="noopener">VISITKOREA (Korea Tourism Organization)</a></p>`).join("");
+  return page(L, key,
+    X(L, "K-drama filming locations in Seoul: Itaewon Class, Vincenzo, Our Beloved Summer", "ソウルの韓国ドラマのロケ地：梨泰院クラス、ヴィンチェンツォ、その年、私たちは", "首尔韩剧取景地：《梨泰院Class》《黑道律师文森佐》《那年，我们的夏天》"),
+    X(L, "Real places from popular K-dramas, as listed by the Korea Tourism Organization: Noksapyeong overpass, Namsan, Sewoon Arcade, Seoullo 7017 and Suwon's Haenggung-dong.", "韓国観光公社が紹介する人気ドラマの本物の場所：緑莎坪の歩道橋、南山、世運商街、ソウル路7017、水原の行宮洞。", "韩国观光公社介绍的人气韩剧真实取景地：绿莎坪人行天桥、南山、世运商街、首尔路7017、水原行宫洞。"),
+    `${crumb(L, "../")}
+<h1>${X(L, "K-drama filming locations in Seoul", "ソウルの韓国ドラマのロケ地", "首尔的韩剧取景地")}</h1>
+<p class="lead">${X(L, "Only places the Korea Tourism Organization lists, and only public places. Shops and cafés from the shows change often, so check them before you go.", "韓国観光公社が紹介している場所、それも誰でも行ける公共の場所だけ。ドラマに出たお店やカフェはよく変わるので、行く前に確認を。", "只收录韩国观光公社介绍过的公共场所。剧里的店和咖啡馆常有变化，去之前请确认。")}</p>
+${body}
+<p class="fine">${X(L, "Checked 2026-12-25. The source articles are from 2022–2023.", "2026-12-25確認。出典の記事は2022〜2023年のものです。", "2026-12-25确认。来源文章发表于2022至2023年。")}</p>
+<ul class="links"><li><a href="../kpop-demon-hunters-seoul-locations/">${X(L, "KPop Demon Hunters in Seoul: 9 real places", "KPop Demon Huntersのソウル：本物の場所9か所", "《KPop猎魔女团》首尔9个真实地点")}</a></li><li><a href="../seoul-itinerary/">${X(L, "7-day Seoul itinerary", "ソウル7日間プラン", "首尔7日游")}</a></li></ul>`);
+}
+
 export function seoPages(): Page[] {
-  return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), shortTripPage(L, 5), shortTripPage(L, 3), stayPage(L), winterPage(L), lunarNewYearPage(L), callBellPage(L), kpdhPage(L), gimpoPage(L), ...DAYS.map(d => dayPage(L, d)), ...Object.keys(ALT_DAYS).map(n => altDayPage(L, Number(n))), departPage(L)]);
+  return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), shortTripPage(L, 5), shortTripPage(L, 3), stayPage(L), winterPage(L), lunarNewYearPage(L), callBellPage(L), kpdhPage(L), kdramaPage(L), gimpoPage(L), ...DAYS.map(d => dayPage(L, d)), ...Object.keys(ALT_DAYS).map(n => altDayPage(L, Number(n))), departPage(L)]);
 }
 
 const CSS = `:root{--bg:#0e1320;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);--ink:#f3efe7;--soft:rgba(243,239,231,.66);--accent:#8fb7ff;--red:#cd2e3a}
