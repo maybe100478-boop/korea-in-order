@@ -422,8 +422,35 @@ function callBellPage(L: PL): Page {
 <ul class="links"><li><a href="../first-day-in-korea/">${X(L, "First day in Korea: money, T-money, eSIM, help", "韓国旅行の初日：お金・T-money・eSIM・困ったとき", "韩国旅行第一天：钱、T-money、eSIM、求助")}</a></li><li><a href="../seoul-itinerary/">${X(L, "7-day Seoul itinerary", "ソウル7日間プラン", "首尔7日游")}</a></li></ul>`);
 }
 
+/** 🎬 케이팝 데몬 헌터스 서울 장소 (넷플릭스 공식 Tudum 2025-12-05 글만, 2026-12-24 확인) — 관심사 맞춤 일정 4단계 첫 페이지 */
+const KPDH_SRC = "https://www.netflix.com/tudum/articles/kpop-demon-hunters-locations-guide";
+function kpdhPage(L: PL): Page {
+  const key = "kpop-demon-hunters-seoul-locations/";
+  const P: [string, string, string, string, string][] = [
+    ["북촌한옥마을", X(L, "Bukchon Hanok Village", "北村韓屋村", "北村韩屋村"), X(L, "Rumi and Jinu meet for the first time and sing “Free”, floating above the rooftops.", "ルミとジヌが初めて出会い、屋根の上を漂いながら「Free」を歌う。", "Rumi和Jinu第一次相遇，在屋顶上飘浮着唱《Free》。"), "../seoul-itinerary/day-2/", X(L, "Day 2 of our plan", "プランの2日目", "行程第2天")],
+    ["명동예술극장", X(L, "Myeongdong (outside Myeongdong Theater)", "明洞（明洞芸術劇場の前）", "明洞（明洞艺术剧场前）"), X(L, "The round-patterned walkway outside the theater is where the Saja Boys perform “Soda Pop”.", "劇場前の丸い模様の歩道で、サジャ・ボーイズが「Soda Pop」を歌う。", "剧场前圆形花纹的人行道，就是Saja Boys唱《Soda Pop》的地方。"), "../where-to-stay-seoul-first-time/", X(L, "Our plan's base", "プランの拠点", "行程的住宿区")],
+    ["경복궁", X(L, "Gyeongbokgung Palace", "景福宮", "景福宫"), X(L, "In Jinu's backstory, his family is invited to live on the palace grounds.", "ジヌの過去の物語で、家族が宮殿の中に招かれて暮らす。", "在Jinu的过去故事里，他的家人被邀请住进宫里。"), "../seoul-itinerary/day-2/", X(L, "Day 2 of our plan", "プランの2日目", "行程第2天")],
+    ["N서울타워", X(L, "N Seoul Tower (Namsan)", "Nソウルタワー（南山）", "N首尔塔（南山）"), X(L, "The tower glows behind the Saja Boys' “Your Idol” concert. The stadium under it is fictional.", "サジャ・ボーイズ「Your Idol」公演の後ろに光るタワー。その下の会場は架空。", "Saja Boys《Your Idol》演唱会背后发光的塔。塔下的会场是虚构的。"), "../seoul-itinerary/day-5/", X(L, "Day 5 of our plan (sunset)", "プランの5日目（夕日）", "行程第5天（日落）")],
+    ["코엑스 케이팝스퀘어", X(L, "COEX K-Pop Square", "COEX K-POPスクエア", "COEX K-POP广场"), X(L, "When Rumi drops the new single “Golden”, it plays on the big screen here.", "ルミが新曲「Golden」を発表すると、ここの大画面に映る。", "Rumi发布新单曲《Golden》时，就在这里的大屏幕上播放。"), "../seoul-in-winter/", X(L, "A good cold-day area", "寒い日に向くエリア", "适合冷天的地方")],
+    ["롯데월드타워", X(L, "Lotte World Tower", "ロッテワールドタワー", "乐天世界塔"), X(L, "HUNTR/X's penthouse stands where the tower is on the map. The film's tower is taller than the real one.", "HUNTR/Xの家は、地図ではこのタワーの場所。映画のタワーは実物より高い。", "HUNTR/X的家在地图上就是这座塔的位置。电影里的塔比真的高。"), "", ""],
+    ["청담대교", X(L, "Cheongdam Bridge", "清潭大橋", "清潭大桥"), X(L, "Rumi, Mira and Zoey fight demons on top of a speeding train and start singing “Takedown”.", "ルミ、ミラ、ゾーイが走る電車の上で悪魔と戦い、「Takedown」を歌い始める。", "Rumi、Mira和Zoey在飞驰的列车上和恶魔战斗，唱起《Takedown》。"), "", ""],
+    ["낙산공원", X(L, "Naksan Park (Seoul City Wall)", "駱山公園（漢陽都城）", "骆山公园（汉阳都城）"), X(L, "Rumi and Jinu's second secret meeting. A real park with walking paths, observation decks and the old city wall.", "ルミとジヌの2回目の秘密の待ち合わせ。散歩道と展望台、城壁がある本物の公園。", "Rumi和Jinu第二次秘密见面。真实的公园，有步道、观景台和古城墙。"), "", ""],
+    ["서울올림픽주경기장", X(L, "Seoul Olympic Stadium (Jamsil)", "ソウルオリンピック主競技場（蚕室）", "首尔奥林匹克主体育场（蚕室）"), X(L, "One of the first scenes: HUNTR/X skydive into the film's version of the stadium singing “How It's Done”.", "最初のシーンのひとつ。HUNTR/Xが「How It's Done」を歌いながら映画版のスタジアムに降りてくる。", "开头的场景之一：HUNTR/X唱着《How It's Done》跳伞进入电影版的体育场。"), "", ""]
+  ];
+  const rows = P.map(([ko, name, scene, href, hl]) => `<li><b>${name}</b><br>${scene}<br><small>${X(L, "Naver Map", "Naverマップ", "Naver地图")}: <a href="https://map.naver.com/p/search/${encodeURIComponent(ko)}" target="_blank" rel="noopener">${ko}</a>${href ? ` · <a href="${href}">${hl}</a>` : ""}</small></li>`).join("");
+  return page(L, key,
+    X(L, "KPop Demon Hunters in Seoul: 9 real places from the film", "KPop Demon Huntersのソウル：映画に出てくる本物の場所9か所", "《KPop猎魔女团》首尔取景地：电影里的9个真实地点"),
+    X(L, "Bukchon, Myeongdong, N Seoul Tower, COEX and more: the real Seoul places in KPop Demon Hunters, with the scene for each, as listed by Netflix.", "北村、明洞、Nソウルタワー、COEXなど。KPop Demon Huntersに出てくるソウルの本物の場所と、それぞれのシーン（Netflix公式の紹介より）。", "北村、明洞、N首尔塔、COEX等：《KPop猎魔女团》里出现的首尔真实地点和对应场景（依据Netflix官方介绍）。"),
+    `${crumb(L, "../")}
+<h1>${X(L, "KPop Demon Hunters in Seoul", "KPop Demon Huntersのソウル", "《KPop猎魔女团》里的首尔")}</h1>
+<p class="lead">${X(L, "These are the real places Netflix lists for the film, and the scene each one is in. Several are already on our 7-day plan.", "Netflixが紹介している映画の本物の場所と、それぞれのシーンです。いくつかは私たちの7日間プランにもう入っています。", "这些是Netflix介绍的电影真实地点和对应场景。其中几个已经在我们的7日行程里。")}</p>
+<ol class="links">${rows}</ol>
+<p class="fine">${X(L, "Source", "出典", "来源")}: <a href="${KPDH_SRC}" target="_blank" rel="noopener">Netflix Tudum, “KPop Demon Hunters Real Locations Guide” (Dec 5, 2025)</a>. ${X(L, "Checked 2026-12-24. Bukchon is a place where people live: please keep it quiet.", "2026-12-24確認。北村は人が暮らす町です。静かにお願いします。", "2026-12-24确认。北村是有人住的地方，请保持安静。")}</p>
+<ul class="links"><li><a href="../seoul-itinerary/">${X(L, "7-day Seoul itinerary", "ソウル7日間プラン", "首尔7日游")}</a></li><li><a href="../first-day-in-korea/">${X(L, "First day in Korea: money, T-money, eSIM, help", "韓国旅行の初日：お金・T-money・eSIM・困ったとき", "韩国旅行第一天：钱、T-money、eSIM、求助")}</a></li></ul>`);
+}
+
 export function seoPages(): Page[] {
-  return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), shortTripPage(L, 5), shortTripPage(L, 3), stayPage(L), winterPage(L), lunarNewYearPage(L), callBellPage(L), gimpoPage(L), ...DAYS.map(d => dayPage(L, d)), ...Object.keys(ALT_DAYS).map(n => altDayPage(L, Number(n))), departPage(L)]);
+  return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), shortTripPage(L, 5), shortTripPage(L, 3), stayPage(L), winterPage(L), lunarNewYearPage(L), callBellPage(L), kpdhPage(L), gimpoPage(L), ...DAYS.map(d => dayPage(L, d)), ...Object.keys(ALT_DAYS).map(n => altDayPage(L, Number(n))), departPage(L)]);
 }
 
 const CSS = `:root{--bg:#0e1320;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);--ink:#f3efe7;--soft:rgba(243,239,231,.66);--accent:#8fb7ff;--red:#cd2e3a}
