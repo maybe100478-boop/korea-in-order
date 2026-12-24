@@ -10,6 +10,7 @@ import { CHECKED, DEPART_TABLE, ASK_URL, GIMPO, won } from "../data/facts";
 import { t, type Key } from "../i18n";
 import { hotelHref, HOTEL, offer } from "../data/affiliates";
 import { creditOf, spotImg, spotsFor } from "../data/spots";
+import { INTEREST_SPOTS } from "../data/interests";
 import { JA } from "../data/ja-content";
 import { ZH } from "../data/zh-content";
 import { TW } from "../data/tw-content";
@@ -480,8 +481,31 @@ ${body}
 <ul class="links"><li><a href="../kpop-demon-hunters-seoul-locations/">${X(L, "KPop Demon Hunters in Seoul: 9 real places", "KPop Demon Huntersのソウル：本物の場所9か所", "《KPop猎魔女团》首尔9个真实地点")}</a></li><li><a href="../seoul-itinerary/">${X(L, "7-day Seoul itinerary", "ソウル7日間プラン", "首尔7日游")}</a></li></ul>`);
 }
 
+/** 🎤 K-팝 소속사 건물 (주소: JYP 공식 홈 · DART 기업개황, 확인일은 자료에). 들어갈 수 없는 일하는 건물 — 밖에서만 */
+function kpopAgencyPage(L: PL): Page {
+  const key = "kpop-agency-buildings-seoul/";
+  const ADDR: Record<string, string> = {
+    "jyp-center": "205, Gangdong-daero, Gangdong-gu",
+    "hybe-hq": "42, Hangang-daero, Yongsan-gu (Yongsan Trade Center)",
+    "sm-hq": "83-21, Wangsimni-ro, Seongdong-gu (Acro Seoul Forest D Tower)",
+    "yg-hq": "7, Huiujeong-ro 1-gil, Mapo-gu"
+  };
+  const AKO: Record<string, string> = { "jyp-center": "서울 강동구 강동대로 205", "hybe-hq": "서울 용산구 한강대로 42 용산트레이드센터", "sm-hq": "서울 성동구 왕십리로 83-21 아크로 서울포레스트 D타워", "yg-hq": "서울 마포구 희우정로1길 7" };
+  const list = INTEREST_SPOTS.filter(x => x.interest === "kpop" && ADDR[x.id]);
+  const rows = list.map(x => `<li><b>${esc(x.name.en.replace(/ (.*)$/, ""))}</b> — ${esc(x.tags.slice(1).join(", "))}<br>${X(L, "Address", "住所", "地址")}: ${esc(ADDR[x.id])} · ${AKO[x.id]}<br><small>${X(L, "Naver Map", "Naverマップ", "Naver地图")}: <a href="https://map.naver.com/p/search/${encodeURIComponent(AKO[x.id])}" target="_blank" rel="noopener">${AKO[x.id]}</a> · ${X(L, "Source", "出典", "来源")}: <a href="${x.source.url}" target="_blank" rel="noopener">${esc(x.source.name)}</a></small></li>`).join("");
+  return page(L, key,
+    X(L, "K-pop agency buildings in Seoul: HYBE, SM, YG and JYP addresses", "ソウルのK-POP事務所の建物：HYBE・SM・YG・JYPの住所", "首尔K-pop经纪公司大楼：HYBE、SM、YG、JYP地址"),
+    X(L, "Where the HYBE, SM, YG and JYP headquarters are, from official records, and what fans can and cannot do there.", "HYBE・SM・YG・JYPの本社の場所（公式記録より）と、ファンができること・できないこと。", "HYBE、SM、YG、JYP总部在哪里（依据官方记录），以及粉丝能做和不能做的事。"),
+    `${crumb(L, "../")}
+<h1>${X(L, "K-pop agency buildings in Seoul", "ソウルのK-POP事務所の建物", "首尔的K-pop经纪公司大楼")}</h1>
+<p class="lead">${X(L, "These are offices where people work. You cannot go inside. A photo from the street is fine; please do not wait at the doors or follow anyone.", "ここは人が働く事務所です。中には入れません。道からの写真はOK。入口で待ったり、人について行ったりはしないでください。", "这些是办公楼，不能进去。在路边拍照可以，请不要在门口守候或跟随任何人。")}</p>
+<ul class="links">${rows}</ul>
+<p class="fine">${X(L, "Addresses: JYP's official contact page and the Financial Supervisory Service's DART company records (head office address). Checked 2026-12-24/25. Pop-up stores and fan events change often: check each agency's official social media.", "住所：JYP公式サイトと金融監督院DARTの企業情報（本店所在地）。2026-12-24/25確認。ポップアップや展示はよく変わるので、各事務所の公式SNSで確認を。", "地址来源：JYP官网与韩国金融监督院DART企业信息（总部地址）。2026-12-24/25确认。快闪店和活动常有变化，请看各公司官方社交媒体。")}</p>
+<ul class="links"><li><a href="../kpop-demon-hunters-seoul-locations/">${X(L, "KPop Demon Hunters in Seoul: 9 real places", "KPop Demon Huntersのソウル：本物の場所9か所", "《KPop猎魔女团》首尔9个真实地点")}</a></li><li><a href="../k-drama-filming-locations-seoul/">${X(L, "K-drama filming locations in Seoul", "ソウルの韓国ドラマのロケ地", "首尔的韩剧取景地")}</a></li><li><a href="../seoul-itinerary/">${X(L, "7-day Seoul itinerary", "ソウル7日間プラン", "首尔7日游")}</a></li></ul>`);
+}
+
 export function seoPages(): Page[] {
-  return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), shortTripPage(L, 5), shortTripPage(L, 3), stayPage(L), winterPage(L), lunarNewYearPage(L), callBellPage(L), kpdhPage(L), kdramaPage(L), gimpoPage(L), ...DAYS.map(d => dayPage(L, d)), ...Object.keys(ALT_DAYS).map(n => altDayPage(L, Number(n))), departPage(L)]);
+  return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), shortTripPage(L, 5), shortTripPage(L, 3), stayPage(L), winterPage(L), lunarNewYearPage(L), callBellPage(L), kpdhPage(L), kdramaPage(L), kpopAgencyPage(L), gimpoPage(L), ...DAYS.map(d => dayPage(L, d)), ...Object.keys(ALT_DAYS).map(n => altDayPage(L, Number(n))), departPage(L)]);
 }
 
 const CSS = `:root{--bg:#0e1320;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);--ink:#f3efe7;--soft:rgba(243,239,231,.66);--accent:#8fb7ff;--red:#cd2e3a}
