@@ -82,6 +82,7 @@ export const zh: Partial<Record<Key, string>> = {
   "s4.swapped": "已调换：今天宫殿闭馆",
   "s5.swap": "把这一天换成另一个行程",
   "s5.swap_back": "恢复原行程",
+  "s5.seollal": "你的行程和春节假期（2027年2月6日至9日）重叠。一些小餐馆会休息。看看有什么变化 →",
   "s5.winter": "冬天来吗？1月平均-1.9°C，空气干燥。看看要带什么 →",
   "s5.alt_badge": "已更换的一天",
 

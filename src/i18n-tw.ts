@@ -77,6 +77,7 @@ export const tw: Partial<Record<Key, string>> = {
  "s4.swapped": "已調換：今天宮殿閉館",
  "s5.swap": "把這一天換成另一個行程",
  "s5.swap_back": "恢復原行程",
+ "s5.seollal": "你的行程和春節假期（2027年2月6日至9日）重疊。一些小餐館會休息。看看有什麼變化 →",
  "s5.winter": "冬天來嗎？1月平均-1.9°C，空氣乾燥。看看要帶什麼 →",
  "s5.alt_badge": "已更換的一天",
  "s5.meta": "第{n}天 / 共{total}天",
