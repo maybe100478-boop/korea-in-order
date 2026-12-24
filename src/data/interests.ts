@@ -35,6 +35,9 @@ const V_VINCENZO: Source = { url: "https://english.visitkorea.or.kr/svc/contents
 const V_SUMMER: Source = { url: "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=224503", name: "VISITKOREA (2022-05-02)", checked: "2026-12-25" };
 const JYP: Source = { url: "https://www.jype.com/en/JYP/Contact", name: "JYP Entertainment (official)", checked: "2026-12-24" };
 
+/** 금융감독원 전자공시 DART 「기업개황」 본점 주소 */
+const DART: Source = { url: "https://dart.fss.or.kr/dsae001/main.do", name: "DART 기업개황 (금융감독원)", checked: "2026-12-25" };
+
 const t = (ko: string, en: string): Tx => ({ ko, en });
 const KD = "KPop Demon Hunters";
 
@@ -59,7 +62,10 @@ export const INTEREST_SPOTS: InterestSpot[] = [
   { id: "vincenzo-chungju", interest: "screen", tags: ["Vincenzo", "빈센조"], alias: ["중앙탑사적공원", "충주"], city: "chungju", name: t("충주 중앙탑사적공원", "Jungangtap Historic Park, Chungju"), why: t("홍차영이 빈센조를 보내는 곳", "Where Hong Cha-young sends off Vincenzo"), naver: "중앙탑사적공원", publicPlace: true, source: V_VINCENZO },
   { id: "summer-haenggung", interest: "screen", tags: ["Our Beloved Summer", "그 해 우리는"], alias: ["행궁동", "Haenggung-dong"], city: "suwon", name: t("수원 행궁동", "Haenggung-dong, Suwon"), why: t("최웅의 집·벽화 골목, 수원 화성 바로 옆", "Choi Ung's house and the mural streets, by Hwaseong Fortress"), naver: "수원 행궁동", publicPlace: true, day: 5, source: V_SUMMER },
   // 🎤 K-팝 (소속사 공식 주소만)
-  { id: "jyp-center", interest: "kpop", tags: ["JYP", "TWICE", "Stray Kids", "ITZY", "NMIXX"], alias: ["JYP 센터", "JYP Center"], city: "seoul", name: t("JYP 센터 (강동구)", "JYP Center (Gangdong-gu)"), why: t("JYP 엔터테인먼트 본사. 일하는 건물이라 밖에서 사진만", "JYP Entertainment's headquarters. A working building: photos from outside only"), naver: "JYP엔터테인먼트", publicPlace: false, outsideOnly: true, source: JYP }
+  { id: "jyp-center", interest: "kpop", tags: ["JYP", "TWICE", "Stray Kids", "ITZY", "NMIXX"], alias: ["JYP 센터", "JYP Center"], city: "seoul", name: t("JYP 센터 (강동구)", "JYP Center (Gangdong-gu)"), why: t("JYP 엔터테인먼트 본사. 일하는 건물이라 밖에서 사진만", "JYP Entertainment's headquarters. A working building: photos from outside only"), naver: "JYP엔터테인먼트", publicPlace: false, outsideOnly: true, source: JYP },
+  { id: "hybe-hq", interest: "kpop", tags: ["HYBE", "BTS", "TXT", "SEVENTEEN", "ENHYPEN", "LE SSERAFIM"], alias: ["하이브", "HYBE", "용산"], city: "seoul", name: t("하이브 본사 (용산)", "HYBE headquarters (Yongsan)"), why: t("용산트레이드센터. 일하는 건물이라 밖에서 사진만", "Yongsan Trade Center. A working building: photos from outside only"), naver: "하이브 용산", publicPlace: false, outsideOnly: true, source: DART },
+  { id: "sm-hq", interest: "kpop", tags: ["SM", "aespa", "NCT", "EXO", "Red Velvet", "RIIZE"], alias: ["에스엠", "SM Entertainment", "성수"], city: "seoul", name: t("SM엔터테인먼트 본사 (성수)", "SM Entertainment headquarters (Seongsu)"), why: t("아크로 서울포레스트 D타워, 서울숲 옆. 일하는 건물이라 밖에서 사진만", "Acro Seoul Forest D Tower, by Seoul Forest. Photos from outside only"), naver: "SM엔터테인먼트", publicPlace: false, outsideOnly: true, source: DART },
+  { id: "yg-hq", interest: "kpop", tags: ["YG", "BLACKPINK", "BABYMONSTER", "TREASURE"], alias: ["와이지", "YG Entertainment", "합정"], city: "seoul", name: t("YG엔터테인먼트 본사 (마포)", "YG Entertainment headquarters (Mapo)"), why: t("희우정로 1길. 일하는 건물이라 밖에서 사진만", "On Huiujeong-ro 1-gil. Photos from outside only"), naver: "YG엔터테인먼트", publicPlace: false, outsideOnly: true, source: DART }
 ];
 
 /** 검색: 이름·태그·다른 이름에 글자가 들어 있으면 (대소문자 무시) */
