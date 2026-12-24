@@ -234,7 +234,7 @@ function guidePage(L: PL): Page {
 <h2>${X(L, "Where to sleep", "どこに泊まる", "住哪里")}</h2><ul class="links"><li><a href="../where-to-stay-seoul-first-time/">${X(L, "Myeongdong, and these three hotels", "明洞、この3つのホテル", "明洞，这三家酒店")}</a></li></ul>
 <h2>${X(L, "Coming in winter?", "冬に行くなら", "冬天去？")}</h2><ul class="links"><li><a href="../seoul-in-winter/">${X(L, "Seoul in winter: how cold, what to pack", "冬のソウル：寒さと持ち物", "冬天的首尔：有多冷、带什么")}</a></li><li><a href="../gimpo-airport-to-seoul/">${X(L, "Landing at Gimpo (GMP) instead of Incheon?", "仁川ではなく金浦（GMP）に着くなら", "到的是金浦（GMP）不是仁川？")}</a></li><li><a href="../korean-restaurant-call-bell/">${X(L, "Calling the staff in a restaurant: the bell and jeogiyo", "食堂で店員さんを呼ぶ：ボタンと「チョギヨ」", "在餐厅叫服务员：呼叫铃和「저기요」")}</a></li><li><a href="../lunar-new-year-seoul-2027/">${X(L, "Lunar New Year 2027 (Feb 6–9): what is open", "2027年の旧正月（2月6〜9日）：開いているもの", "2027年春节（2月6日至9日）：什么开门")}</a></li></ul>
 <h2>${X(L, "K-pop, dramas and films", "K-POP・ドラマ・映画", "K-pop、韩剧和电影")}</h2><ul class="links"><li><a href="../kpop-demon-hunters-seoul-locations/">${X(L, "KPop Demon Hunters in Seoul: 9 real places", "KPop Demon Huntersのソウル：本物の場所9か所", "《KPop猎魔女团》首尔9个真实地点")}</a></li><li><a href="../k-drama-filming-locations-seoul/">${X(L, "K-drama filming locations: Itaewon Class, Vincenzo, Our Beloved Summer", "韓国ドラマのロケ地：梨泰院クラス・ヴィンチェンツォ・その年、私たちは", "韩剧取景地：《梨泰院Class》《黑道律师文森佐》《那年，我们的夏天》")}</a></li><li><a href="../kpop-agency-buildings-seoul/">${X(L, "K-pop agency buildings: HYBE, SM, YG, JYP", "K-POP事務所の建物：HYBE・SM・YG・JYP", "K-pop经纪公司大楼：HYBE、SM、YG、JYP")}</a></li></ul>
-<h2>${X(L, "Going home", "帰国の日", "回国那天")}</h2><ul class="links"><li><a href="../seoul-to-incheon-airport/">${X(L, "When to leave Seoul for Incheon Airport", "ソウルから仁川空港へ何時に出るか", "从首尔几点出发去仁川机场")}</a></li></ul>
+<h2>${X(L, "Going home", "帰国の日", "回国那天")}</h2><ul class="links"><li><a href="../seoul-to-incheon-airport/">${X(L, "When to leave Seoul for Incheon Airport", "ソウルから仁川空港へ何時に出るか", "从首尔几点出发去仁川机场")}</a></li><li><a href="../incheon-airport-transit-tour/">${X(L, "Just a layover? Incheon Airport transit tour", "乗り継ぎだけ？仁川空港トランジットツアー", "只是转机？仁川机场转机旅游")}</a></li></ul>
 <a class="btn wide" href="${up(pre(L) + key)}#/${L}">${X(L, "Open Korea in Order →", "Korea in Orderを開く →", "打开Korea in Order →")}</a>`);
 }
 
@@ -505,8 +505,44 @@ function kpopAgencyPage(L: PL): Page {
 <ul class="links"><li><a href="../kpop-demon-hunters-seoul-locations/">${X(L, "KPop Demon Hunters in Seoul: 9 real places", "KPop Demon Huntersのソウル：本物の場所9か所", "《KPop猎魔女团》首尔9个真实地点")}</a></li><li><a href="../k-drama-filming-locations-seoul/">${X(L, "K-drama filming locations in Seoul", "ソウルの韓国ドラマのロケ地", "首尔的韩剧取景地")}</a></li><li><a href="../seoul-itinerary/">${X(L, "7-day Seoul itinerary", "ソウル7日間プラン", "首尔7日游")}</a></li></ul>`);
 }
 
+/** ✈ 인천공항 환승 투어 (인천공항공사 공식 영문 안내 ap_en/1470·1471, 2026-12-25 확인). 시간·요일은 자주 바뀜 → 공식 예약 페이지로 */
+function transitTourPage(L: PL): Page {
+  const key = "incheon-airport-transit-tour/";
+  const GUIDE = "https://www.airport.kr/ap_en/1470/subview.do", COURSES = "https://www.airport.kr/ap_en/1471/subview.do", BOOK = "https://www.airport.kr/ap_en/1472/subview.do";
+  const C: [string, string, string][] = [
+    [X(L, "Royal Heritage and Charm: Gyeongbokgung, Insadong", "王宮と伝統：景福宮・仁寺洞", "王宫与传统：景福宫、仁寺洞"), X(L, "5 hours", "5時間", "5小时"), "$3"],
+    [X(L, "Trendy Hub of Youth: Hongdae", "若者の街：弘大", "年轻人的街：弘大"), X(L, "4 hours", "4時間", "4小时"), X(L, "Free", "無料", "免费")],
+    [X(L, "Fun with the Seagulls: Wolmi Park", "カモメと遊ぶ：月尾公園", "和海鸥一起：月尾公园"), X(L, "4 hours", "4時間", "4小时"), X(L, "Free", "無料", "免费")],
+    [X(L, "DMZ Tour: 3rd Tunnel, Dora Observatory", "DMZツアー：第3トンネル・都羅展望台", "DMZ之旅：第三地道、都罗展望台"), X(L, "5 hours", "5時間", "5小时"), "$4"],
+    [X(L, "K-Culture Zone inside the airport: hanbok, crafts", "空港内K-カルチャーゾーン：韓服・工芸", "机场内K文化区：韩服、手工艺"), X(L, "30 minutes", "30分", "30分钟"), X(L, "Free", "無料", "免费")]
+  ];
+  const rows = C.map(([n, t, f]) => `<li><b>${n}</b> · ${t} · ${f}</li>`).join("");
+  return page(L, key,
+    X(L, "Incheon Airport transit tour: who can join, what to bring, where to register", "仁川空港トランジットツアー：参加条件・持ち物・受付場所", "仁川机场转机旅游：谁能参加、带什么、在哪登记"),
+    X(L, "Layover at Incheon of 24 hours or less? The airport runs transit tours, many free. The rules from the official page, and where to book.", "仁川で24時間以内の乗り継ぎなら、空港のトランジットツアー（多くは無料）に参加できます。公式ページの条件と予約先。", "在仁川转机24小时以内？机场有转机旅游，很多是免费的。官方规定和预约方式。"),
+    `${crumb(L, "../")}
+<h1>${X(L, "Incheon Airport transit tour", "仁川空港トランジットツアー", "仁川机场转机旅游")}</h1>
+<p class="lead">${X(L, "A long layover at Incheon can become a short trip into Korea. These are the rules on Incheon Airport's official page.", "仁川での長い乗り継ぎ時間が、韓国ミニ旅行になります。仁川空港公式ページのルールです。", "在仁川的长时间转机，可以变成一次韩国小旅行。以下是仁川机场官方页面的规定。")}</p>
+<h2>${X(L, "Can I join?", "参加できる？", "我能参加吗？")}</h2>
+<ul class="links">
+<li>${X(L, "Your layover must be <b>24 hours or less</b>.", "乗り継ぎ時間が<b>24時間以内</b>であること。", "转机时间须在<b>24小时以内</b>。")}</li>
+<li>${X(L, "Even visa-free travelers may need a <b>K-ETA</b> unless their country is temporarily exempt. Check k-eta.go.kr.", "ビザ免除国でも、K-ETA一時免除の対象でなければ<b>K-ETA</b>が必要。k-eta.go.krで確認。", "即使免签，如不在K-ETA临时免除名单内，也需要<b>K-ETA</b>。请在k-eta.go.kr确认。")}</li>
+<li>${X(L, "Korea does not allow two entries in a single visit.", "1回の訪問で2回入国することはできません。", "一次访问中不能入境两次。")}</li>
+</ul>
+<h2>${X(L, "What to bring and where to go", "持ち物と受付", "带什么、去哪里")}</h2>
+<ul class="links">
+<li>${X(L, "Your <b>passport</b> and the <b>boarding passes for both flights</b> (arrival and departure).", "<b>パスポート</b>と、到着・出発<b>両方の搭乗券</b>。", "<b>护照</b>和到达、出发<b>两段航班的登机牌</b>。")}</li>
+<li>${X(L, "Go to the Transit Tour Registration Desk on the 1st floor, <b>at least 30 minutes before</b> the tour. Terminal 1: after immigration, near Gates 1 and 2. Terminal 2: 1st floor, across from Exit 4.", "ツアー開始の<b>30分前まで</b>に1階のトランジットツアー受付へ。第1ターミナル：入国審査の後、1・2番ゲート付近。第2ターミナル：1階、4番出口の向かい。", "请在出发前<b>至少30分钟</b>到1楼转机旅游登记台。第一航站楼：入境后，1、2号门附近。第二航站楼：1楼4号出口对面。")}</li>
+<li>${X(L, "Seats are first come, first served, online and at the desk. Book online to be safer.", "席は先着順（オンライン・現地とも）。オンライン予約が安心。", "座位先到先得（线上和现场）。建议线上预约。")}</li>
+</ul>
+<h2>${X(L, "Some courses on the official page", "公式ページのコース例", "官方页面上的部分路线")}</h2>
+<ul class="links">${rows}</ul>
+<p class="fine">${X(L, "Days and times change often and are not listed here. Check the official course page and book on the reservation page.", "曜日と時間はよく変わるのでここには書いていません。公式コースページで確認し、予約ページで申し込んでください。", "日期和时间经常变化，这里不列出。请看官方路线页面，并在预约页面预订。")} <a href="${COURSES}" target="_blank" rel="noopener">${X(L, "Courses", "コース", "路线")}</a> · <a href="${BOOK}" target="_blank" rel="noopener">${X(L, "Reservation", "予約", "预约")}</a> · <a href="${GUIDE}" target="_blank" rel="noopener">${X(L, "Rules", "ルール", "规定")}</a> (Incheon International Airport). ${X(L, "Checked 2026-12-25.", "2026-12-25確認。", "2026-12-25确认。")}</p>
+<ul class="links"><li><a href="../before-you-fly-korea/">${X(L, "Before you fly: e-Arrival Card, K-ETA, apps", "出発前に：e-Arrival Card・K-ETA・アプリ", "出发前：e-Arrival Card、K-ETA、应用")}</a></li><li><a href="../guide/">${X(L, "All Seoul guides", "ソウルガイド一覧", "全部首尔指南")}</a></li></ul>`);
+}
+
 export function seoPages(): Page[] {
-  return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), shortTripPage(L, 5), shortTripPage(L, 3), stayPage(L), winterPage(L), lunarNewYearPage(L), callBellPage(L), kpdhPage(L), kdramaPage(L), kpopAgencyPage(L), gimpoPage(L), ...DAYS.map(d => dayPage(L, d)), ...Object.keys(ALT_DAYS).map(n => altDayPage(L, Number(n))), departPage(L)]);
+  return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), shortTripPage(L, 5), shortTripPage(L, 3), stayPage(L), winterPage(L), lunarNewYearPage(L), callBellPage(L), kpdhPage(L), kdramaPage(L), kpopAgencyPage(L), transitTourPage(L), gimpoPage(L), ...DAYS.map(d => dayPage(L, d)), ...Object.keys(ALT_DAYS).map(n => altDayPage(L, Number(n))), departPage(L)]);
 }
 
 const CSS = `:root{--bg:#0e1320;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);--ink:#f3efe7;--soft:rgba(243,239,231,.66);--accent:#8fb7ff;--red:#cd2e3a}
