@@ -6,7 +6,7 @@
 import { AREAS, naverUrl, type Area } from "../data/areas";
 import { ALT_DAYS, DAYS, planIds, type Day } from "../data/course";
 import { STAYS, STAY_CHECKED, stayHref } from "../data/stay";
-import { CHECKED, DEPART_TABLE, ASK_URL, GIMPO, PALACE, usd, won } from "../data/facts";
+import { CHECKED, DEPART_TABLE, ASK_URL, GIMPO, PALACE, SEOUL_SKY, usd, won } from "../data/facts";
 import { t, type Key } from "../i18n";
 import { hotelHref, HOTEL, offer } from "../data/affiliates";
 import { creditOf, spotImg, spotsFor } from "../data/spots";
@@ -565,8 +565,26 @@ ${offerBox(L, "hanbok")}
 <ul class="links"><li><a href="../seoul-itinerary/day-2/">${X(L, "Day 2: Old Seoul (palace morning)", "2日目：古いソウル（午前は王宮）", "第2天：老首尔（上午古宫）")}</a></li><li><a href="../lunar-new-year-seoul-2027/">${X(L, "Lunar New Year 2027: what is open", "2027年の旧正月：開いているもの", "2027年春节：什么开门")}</a></li><li><a href="../kpop-demon-hunters-seoul-locations/">${X(L, "Gyeongbokgung in KPop Demon Hunters", "KPop Demon Huntersの景福宮", "《KPop猎魔女团》里的景福宫")}</a></li></ul>`);
 }
 
+/** 🏙 롯데월드타워 서울스카이 (facts.ts SEOUL_SKY — 공식 12-22 확인) + 3일차 바꾸기 코스 + 케데헌 */
+function seoulSkyPage(L: PL): Page {
+  const key = "lotte-world-tower-seoul-sky/";
+  const fee = won(SEOUL_SKY.fee) + " (" + X(L, "about", "約", "约") + " $" + usd(SEOUL_SKY.fee) + ")";
+  return page(L, key,
+    X(L, "Lotte World Tower Seoul Sky: ticket price, hours and the best time to go", "ロッテワールドタワー「ソウルスカイ」：料金・時間・行くならいつ", "乐天世界塔首尔天空观景台：票价、时间和最佳时段"),
+    X(L, "Seoul Sky at Lotte World Tower: adult ticket, opening hours, last ticket an hour before closing, and how to fit it into a day with Seokchon Lake.", "ロッテワールドタワーのソウルスカイ：大人料金、営業時間、最終チケットは閉館1時間前、石村湖と合わせた1日の回り方。", "乐天世界塔首尔天空：成人票价、开放时间、闭馆前1小时停止售票，以及和石村湖一起安排的一天。"),
+    `${crumb(L, "../")}
+<h1>${X(L, "Lotte World Tower Seoul Sky", "ロッテワールドタワー ソウルスカイ", "乐天世界塔 首尔天空")}</h1>
+<p class="lead">${X(L, "The observatory near the top of Seoul's tallest building. On a clear evening you see the city by day and by night.", "ソウルでいちばん高いビルの上の展望台。晴れた夕方なら、昼と夜の景色を一度に。", "首尔最高建筑顶部的观景台。晴天傍晚上去，白天和夜景一次看到。")}</p>
+<ul class="links"><li>${X(L, "Adult (13+)", "大人（13歳以上）", "成人（13岁以上）")}: <b>${fee}</b></li><li>${X(L, "Usually", "通常", "通常")} ${SEOUL_SKY.hours} · ${X(L, "tickets and entry until 1 hour before closing", "チケット販売・入場は閉館1時間前まで", "售票和入场截至闭馆前1小时")}</li><li>${X(L, "Cloudy day? You may see very little. Look at the sky before you buy.", "曇りの日はほとんど見えないことも。買う前に空を見て。", "阴天可能什么都看不清。买票前先看看天空。")}</li></ul>
+<h2>${X(L, "A half day around it", "まわりと合わせて半日", "围绕它的半天")}</h2>
+<ul class="links"><li>11:00 ${X(L, "Walk around Seokchon Lake (free)", "石村湖を一周（無料）", "绕石村湖散步（免费）")}</li><li>13:00 ${X(L, "Lunch at Lotte World Mall", "ロッテワールドモールで昼食", "在乐天世界购物中心吃午饭")}</li><li>15:00 ${X(L, "Seoul Sky — or go near sunset", "ソウルスカイ（夕暮れどきもおすすめ）", "首尔天空（也推荐日落时）")}</li></ul>
+<p class="box">🎬 ${X(L, "In KPop Demon Hunters, HUNTR/X's penthouse sits where this tower is on the map.", "KPop Demon Huntersでは、HUNTR/Xの家が地図上でこのタワーの場所にあります。", "在《KPop猎魔女团》里，HUNTR/X的家在地图上就是这座塔的位置。")} <a href="../kpop-demon-hunters-seoul-locations/">${X(L, "9 real places", "本物の場所9か所", "9个真实地点")} →</a></p>
+<p class="fine">${X(L, "Price and hours: Seoul Sky official site, checked 2026-12-22. Hours can change by day, so check the official site.", "料金・時間：ソウルスカイ公式サイト、2026-12-22確認。日によって変わることがあるので公式サイトで確認を。", "票价和时间：首尔天空官网，2026-12-22确认。每天可能不同，请看官网。")} <a href="https://seoulsky.lotteworld.com/" target="_blank" rel="noopener">seoulsky.lotteworld.com</a></p>
+<ul class="links"><li><a href="../seoul-itinerary/day-3/swap/">${X(L, "Our plan's \"Seoul from the top\" day", "プランの「上から見るソウル」の日", "行程里的「从高处看首尔」一天")}</a></li><li><a href="../guide/">${X(L, "All Seoul guides", "ソウルガイド一覧", "全部首尔指南")}</a></li></ul>`);
+}
+
 export function seoPages(): Page[] {
-  return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), shortTripPage(L, 5), shortTripPage(L, 3), stayPage(L), winterPage(L), lunarNewYearPage(L), callBellPage(L), kpdhPage(L), kdramaPage(L), kpopAgencyPage(L), transitTourPage(L), palacesPage(L), gimpoPage(L), ...DAYS.map(d => dayPage(L, d)), ...Object.keys(ALT_DAYS).map(n => altDayPage(L, Number(n))), departPage(L)]);
+  return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), shortTripPage(L, 5), shortTripPage(L, 3), stayPage(L), winterPage(L), lunarNewYearPage(L), callBellPage(L), kpdhPage(L), kdramaPage(L), kpopAgencyPage(L), transitTourPage(L), palacesPage(L), seoulSkyPage(L), gimpoPage(L), ...DAYS.map(d => dayPage(L, d)), ...Object.keys(ALT_DAYS).map(n => altDayPage(L, Number(n))), departPage(L)]);
 }
 
 const CSS = `:root{--bg:#0e1320;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);--ink:#f3efe7;--soft:rgba(243,239,231,.66);--accent:#8fb7ff;--red:#cd2e3a}
