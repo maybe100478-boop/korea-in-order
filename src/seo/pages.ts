@@ -112,6 +112,7 @@ ${spots}
 ${d.caution ? `<p class="box warn"><b>${tt(L, "s5.caution")}</b> ${tx(L, d.caution)}</p>` : ""}
 ${d.rain ? `<p class="box"><b>${X(L, "If it rains", "雨なら", "下雨的话")}</b> ${tx(L, d.rain)}</p>` : ""}
 ${tips}
+${d.id === 2 ? `<p class="box">🎬 <a href="../../kpop-demon-hunters-seoul-locations/">${X(L, "Bukchon and Gyeongbokgung are in KPop Demon Hunters: see the 9 real places", "北村と景福宮はKPop Demon Huntersに登場：本物の場所9か所", "北村和景福宫出现在《KPop猎魔女团》里：9个真实地点")} →</a></p>` : d.id === 5 ? `<p class="box">🎬 <a href="../../k-drama-filming-locations-seoul/">${X(L, "Haenggung-dong next to the fortress is where Our Beloved Summer was filmed", "城壁のそばの行宮洞は「その年、私たちは」のロケ地", "城墙旁的行宫洞是《那年，我们的夏天》的取景地")} →</a></p>` : ""}
 ${ALT_DAYS[d.id] ? `<p class="box"><b>${X(L, "Another plan for this day", "この日の別プラン", "这一天的另一个行程")}</b> <a href="swap/">${tx(L, ALT_DAYS[d.id].title)} →</a></p>` : ""}
 <a class="btn wide" href="${up(path)}#/${L}/first/7/${d.id}">${X(L, "Open this day in the app →", "アプリでこの日を開く →", "在应用中打开这一天 →")}</a>
 <nav class="pager">${prev}${next}</nav>`);
