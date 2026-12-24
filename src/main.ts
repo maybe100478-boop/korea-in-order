@@ -491,7 +491,9 @@ function airport(lang: Lang, areaId?: string): HTMLElement {
   const top = h("div", { class: "page-top" },
     crumb(lang, t(lang, "page.airport")),
     h("h1", {}, t(lang, "s6.title")),
-    h("p", { class: "label" }, t(lang, "s6.terminal_q")), chips, termNote);
+    h("p", { class: "label" }, t(lang, "s6.terminal_q")), chips, termNote,
+    // 김포(GMP)에 내린 사람: 김포 길 페이지로 (12-24)
+    h("p", { class: "hint left" }, h("a", { href: `${lang === "ja" || lang === "zh" || lang === "tw" ? lang + "/" : ""}gimpo-airport-to-seoul/` }, "✈ " + t(lang, "s6.gimpo"))));
 
   const area = areaById(areaId);
   if (!area) {
