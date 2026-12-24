@@ -230,7 +230,7 @@ function guidePage(L: PL): Page {
 <h2>${X(L, "Your first day", "到着した日", "到达那天")}</h2><ul class="links"><li><a href="../first-day-in-korea/">${X(L, "First day in Korea: money, T-money, eSIM, help", "韓国旅行の初日：お金・T-money・eSIM・困ったとき", "韩国旅行第一天：钱、T-money、eSIM、求助")}</a></li></ul>
 <h2>${X(L, "What to do each day", "毎日の予定", "每天的行程")}</h2><ul class="links"><li><a href="../seoul-itinerary/">${X(L, "7-day Seoul itinerary for first-timers", "はじめてのソウル7日間プラン", "首次首尔7日游")}</a></li><li><a href="../seoul-itinerary-5-days/">${X(L, "Only 5 days", "5日間だけ", "只有5天")}</a> · <a href="../seoul-itinerary-3-days/">${X(L, "Only 3 days", "3日間だけ", "只有3天")}</a></li></ul>
 <h2>${X(L, "Where to sleep", "どこに泊まる", "住哪里")}</h2><ul class="links"><li><a href="../where-to-stay-seoul-first-time/">${X(L, "Myeongdong, and these three hotels", "明洞、この3つのホテル", "明洞，这三家酒店")}</a></li></ul>
-<h2>${X(L, "Coming in winter?", "冬に行くなら", "冬天去？")}</h2><ul class="links"><li><a href="../seoul-in-winter/">${X(L, "Seoul in winter: how cold, what to pack", "冬のソウル：寒さと持ち物", "冬天的首尔：有多冷、带什么")}</a></li></ul>
+<h2>${X(L, "Coming in winter?", "冬に行くなら", "冬天去？")}</h2><ul class="links"><li><a href="../seoul-in-winter/">${X(L, "Seoul in winter: how cold, what to pack", "冬のソウル：寒さと持ち物", "冬天的首尔：有多冷、带什么")}</a></li><li><a href="../lunar-new-year-seoul-2027/">${X(L, "Lunar New Year 2027 (Feb 6–9): what is open", "2027年の旧正月（2月6〜9日）：開いているもの", "2027年春节（2月6日至9日）：什么开门")}</a></li></ul>
 <h2>${X(L, "Going home", "帰国の日", "回国那天")}</h2><ul class="links"><li><a href="../seoul-to-incheon-airport/">${X(L, "When to leave Seoul for Incheon Airport", "ソウルから仁川空港へ何時に出るか", "从首尔几点出发去仁川机场")}</a></li></ul>
 <a class="btn wide" href="${up(pre(L) + key)}#/${L}">${X(L, "Open Korea in Order →", "Korea in Orderを開く →", "打开Korea in Order →")}</a>`);
 }
@@ -347,8 +347,38 @@ function winterPage(L: PL): Page {
 <ul class="links"><li><a href="../seoul-itinerary/day-4/swap/">${X(L, "Starfield Library, Bongeunsa and COEX: an easy bad-weather day", "ピョルマダン図書館・奉恩寺・COEX：天気が悪くても大丈夫な日", "星空图书馆、奉恩寺和COEX：天气不好也没关系的一天")}</a></li><li><a href="../seoul-itinerary/">${X(L, "7-day Seoul itinerary", "ソウル7日間プラン", "首尔7日游")}</a></li></ul>`);
 }
 
+/** 설 연휴 2027: 날짜는 한국천문연구원 「2027년 월력요항」(우주항공청 발표), 궁 개방은 2026년 설 실제 사례만 (2027년 발표 전이라 「발표 확인」으로) */
+function lunarNewYearPage(L: PL): Page {
+  const key = "lunar-new-year-seoul-2027/";
+  const KASI = "https://astro.kasi.re.kr/kor/life/post/calendarData?year=2027";
+  const NEWS = "https://www.newsis.com/view/NISX20260211_0003510898";
+  const ROYAL = "https://royal.khs.go.kr/";
+  return page(L, key,
+    X(L, "Lunar New Year 2027 in Seoul (Seollal, Feb 6-9): what is open, what changes", "2027年の旧正月（ソルラル、2月6〜9日）のソウル：開いているもの・変わること", "2027年春节（韩国설날，2月6日至9日）的首尔：什么开门、什么有变化"),
+    X(L, "Seollal 2027 is Sunday, February 7. The holiday runs Saturday Feb 6 to Tuesday Feb 9. What happened at the palaces last year, and how to plan around it.", "2027年のソルラルは2月7日（日）。連休は2月6日（土）〜9日（火）。去年の王宮の様子と、予定の立て方。", "2027年韩国春节是2月7日（星期日），假期从2月6日（星期六）到2月9日（星期二）。去年宫殿的情况，以及怎么安排行程。"),
+    `${crumb(L, "../")}
+<h1>${X(L, "Lunar New Year (Seollal) 2027 in Seoul", "2027年 旧正月（ソルラル）のソウル", "2027年 首尔的春节（설날）")}</h1>
+<p class="lead">${X(L, "Korea's biggest family holiday. Many Seoul families travel or stay home, so the city is quieter, and some small places close.", "韓国でいちばん大きな家族の祝日。ソウルの家族の多くは帰省するか家で過ごすので、街は静かになり、小さなお店は休むところもあります。", "韩国最大的家庭节日。很多首尔家庭回老家或在家过节，城市变得安静，一些小店会关门。")}</p>
+<h2>${X(L, "The dates", "日にち", "日期")}</h2>
+<dl class="rows">
+<div class="row"><dt>${X(L, "Sat Feb 6 – Tue Feb 9, 2027: public holiday", "2027年2月6日（土）〜9日（火）：祝日", "2027年2月6日（六）至9日（二）：公共假期")}</dt><dd>${X(L, "Seollal itself is Sunday, Feb 7. Because it falls on a Sunday, Tuesday Feb 9 is added as a substitute holiday.", "ソルラル当日は2月7日（日）。日曜日に重なるので、2月9日（火）が振替休日になります。", "春节当天是2月7日（星期日）。因为正好是星期日，2月9日（星期二）补为替代假日。")}</dd></div>
+</dl>
+<p class="fine">${X(L, "Source:", "出典：", "来源：")} <a href="${KASI}" target="_blank" rel="noopener">${X(L, "Korea Astronomy and Space Science Institute, 2027 calendar", "韓国天文研究院 2027年 暦", "韩国天文研究院 2027年历")}</a></p>
+<h2>${X(L, "Palaces: what happened in 2026", "王宮：2026年はどうだったか", "宫殿：2026年的情况")}</h2>
+<p>${X(L, "At Seollal 2026, the four palaces (Gyeongbokgung, Changdeokgung, Deoksugung, Changgyeonggung), Jongmyo Shrine and the royal tombs were free and open every day of the holiday, with no closing day. The Secret Garden of Changdeokgung was not included. All of them closed on the day after the holiday.", "2026年のソルラルでは、4つの王宮（景福宮・昌徳宮・徳寿宮・昌慶宮）、宗廟、王陵が連休中の毎日、休みなしで無料開放されました。昌徳宮の後苑（秘苑）は対象外。連休の翌日はすべて休みでした。", "2026年春节期间，四大宫（景福宫、昌德宫、德寿宫、昌庆宫）、宗庙和朝鲜王陵在假期每天都免费开放，没有休息日。昌德宫后苑不在其中。假期结束后的第二天全部闭馆。")}</p>
+<p>${X(L, "The 2027 plan is not announced yet. In 2026 it came out less than two weeks before the holiday. If 2027 follows the same pattern, Gyeongbokgung would open on Tuesday Feb 9 even though it normally closes on Tuesdays, and the palaces would close on Wednesday Feb 10. Check before you go:", "2027年の予定はまだ発表されていません。2026年は連休の2週間を切ってから発表されました。2027年も同じなら、景福宮はふだん火曜日休みですが2月9日（火）も開き、2月10日（水）が休みになります。行く前に確認を：", "2027年的安排还没有公布。2026年是在假期前不到两周公布的。如果2027年也一样，景福宫平时星期二休息，但2月9日（星期二）也会开放，2月10日（星期三）闭馆。出发前请确认：")} <a href="${ROYAL}" target="_blank" rel="noopener">${X(L, "Royal Palaces and Tombs Center", "宮陵遺跡本部", "宫陵遗迹本部")}</a>.</p>
+<p class="fine">${X(L, "Source for 2026:", "2026年の出典：", "2026年来源：")} <a href="${NEWS}" target="_blank" rel="noopener">Newsis, 2026-02-11</a></p>
+<h2>${X(L, "How to plan around it", "予定の立て方", "怎么安排")}</h2>
+<ul class="links">
+<li>${X(L, "Trains and buses out of Seoul fill up early, because many Koreans go to their hometowns. If you want a day trip, book seats early or pick a day outside Feb 6–9.", "多くの人が帰省するので、ソウルから出る列車やバスは早く埋まります。日帰り旅行をするなら早めに予約するか、2月6〜9日以外の日に。", "很多韩国人回老家，离开首尔的火车和巴士很早就满了。想一日游的话，要早点订票，或者选2月6日至9日以外的日子。")}</li>
+<li>${X(L, "Many small family restaurants and market stalls close for a day or more, most often on Seollal itself. Have a backup meal near your hotel. Convenience stores stay open.", "小さな家族経営の食堂や市場の店は、1日以上休むところが多く、いちばん多いのはソルラル当日です。ホテルの近くで食べられる場所を考えておくと安心。コンビニは開いています。", "很多家庭小餐馆和市场摊位会休息一天或更久，最常见的是春节当天。最好在酒店附近准备一个备选的吃饭地方。便利店照常营业。")}</li>
+<li>${X(L, "A palace day fits the holiday well. Our day 2 is palaces in the morning:", "王宮の日は連休にぴったり。私たちの2日目は午前に王宮です：", "宫殿日很适合假期。我们的第2天上午就是宫殿：")} <a href="../seoul-itinerary/day-2/">${X(L, "Day 2: Old Seoul", "2日目：古いソウル", "第2天：老首尔")}</a></li>
+</ul>
+<ul class="links"><li><a href="../seoul-in-winter/">${X(L, "Seoul in winter: how cold, what to pack", "冬のソウル：寒さと持ち物", "冬天的首尔：有多冷、带什么")}</a></li><li><a href="../seoul-itinerary/">${X(L, "7-day Seoul itinerary", "ソウル7日間プラン", "首尔7日游")}</a></li></ul>`);
+}
+
 export function seoPages(): Page[] {
-  return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), shortTripPage(L, 5), shortTripPage(L, 3), stayPage(L), winterPage(L), ...DAYS.map(d => dayPage(L, d)), ...Object.keys(ALT_DAYS).map(n => altDayPage(L, Number(n))), departPage(L)]);
+  return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), shortTripPage(L, 5), shortTripPage(L, 3), stayPage(L), winterPage(L), lunarNewYearPage(L), ...DAYS.map(d => dayPage(L, d)), ...Object.keys(ALT_DAYS).map(n => altDayPage(L, Number(n))), departPage(L)]);
 }
 
 const CSS = `:root{--bg:#0e1320;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);--ink:#f3efe7;--soft:rgba(243,239,231,.66);--accent:#8fb7ff;--red:#cd2e3a}
