@@ -6,7 +6,7 @@
 import { AREAS, naverUrl, type Area } from "../data/areas";
 import { ALT_DAYS, DAYS, planIds, type Day } from "../data/course";
 import { STAYS, STAY_CHECKED, stayHref } from "../data/stay";
-import { CHECKED, DEPART_TABLE, ASK_URL } from "../data/facts";
+import { CHECKED, DEPART_TABLE, ASK_URL, GIMPO, won } from "../data/facts";
 import { t, type Key } from "../i18n";
 import { hotelHref, HOTEL, offer } from "../data/affiliates";
 import { creditOf, spotImg, spotsFor } from "../data/spots";
@@ -231,7 +231,7 @@ function guidePage(L: PL): Page {
 <h2>${X(L, "Your first day", "到着した日", "到达那天")}</h2><ul class="links"><li><a href="../first-day-in-korea/">${X(L, "First day in Korea: money, T-money, eSIM, help", "韓国旅行の初日：お金・T-money・eSIM・困ったとき", "韩国旅行第一天：钱、T-money、eSIM、求助")}</a></li></ul>
 <h2>${X(L, "What to do each day", "毎日の予定", "每天的行程")}</h2><ul class="links"><li><a href="../seoul-itinerary/">${X(L, "7-day Seoul itinerary for first-timers", "はじめてのソウル7日間プラン", "首次首尔7日游")}</a></li><li><a href="../seoul-itinerary-5-days/">${X(L, "Only 5 days", "5日間だけ", "只有5天")}</a> · <a href="../seoul-itinerary-3-days/">${X(L, "Only 3 days", "3日間だけ", "只有3天")}</a></li></ul>
 <h2>${X(L, "Where to sleep", "どこに泊まる", "住哪里")}</h2><ul class="links"><li><a href="../where-to-stay-seoul-first-time/">${X(L, "Myeongdong, and these three hotels", "明洞、この3つのホテル", "明洞，这三家酒店")}</a></li></ul>
-<h2>${X(L, "Coming in winter?", "冬に行くなら", "冬天去？")}</h2><ul class="links"><li><a href="../seoul-in-winter/">${X(L, "Seoul in winter: how cold, what to pack", "冬のソウル：寒さと持ち物", "冬天的首尔：有多冷、带什么")}</a></li><li><a href="../korean-restaurant-call-bell/">${X(L, "Calling the staff in a restaurant: the bell and jeogiyo", "食堂で店員さんを呼ぶ：ボタンと「チョギヨ」", "在餐厅叫服务员：呼叫铃和「저기요」")}</a></li><li><a href="../lunar-new-year-seoul-2027/">${X(L, "Lunar New Year 2027 (Feb 6–9): what is open", "2027年の旧正月（2月6〜9日）：開いているもの", "2027年春节（2月6日至9日）：什么开门")}</a></li></ul>
+<h2>${X(L, "Coming in winter?", "冬に行くなら", "冬天去？")}</h2><ul class="links"><li><a href="../seoul-in-winter/">${X(L, "Seoul in winter: how cold, what to pack", "冬のソウル：寒さと持ち物", "冬天的首尔：有多冷、带什么")}</a></li><li><a href="../gimpo-airport-to-seoul/">${X(L, "Landing at Gimpo (GMP) instead of Incheon?", "仁川ではなく金浦（GMP）に着くなら", "到的是金浦（GMP）不是仁川？")}</a></li><li><a href="../korean-restaurant-call-bell/">${X(L, "Calling the staff in a restaurant: the bell and jeogiyo", "食堂で店員さんを呼ぶ：ボタンと「チョギヨ」", "在餐厅叫服务员：呼叫铃和「저기요」")}</a></li><li><a href="../lunar-new-year-seoul-2027/">${X(L, "Lunar New Year 2027 (Feb 6–9): what is open", "2027年の旧正月（2月6〜9日）：開いているもの", "2027年春节（2月6日至9日）：什么开门")}</a></li></ul>
 <h2>${X(L, "Going home", "帰国の日", "回国那天")}</h2><ul class="links"><li><a href="../seoul-to-incheon-airport/">${X(L, "When to leave Seoul for Incheon Airport", "ソウルから仁川空港へ何時に出るか", "从首尔几点出发去仁川机场")}</a></li></ul>
 <a class="btn wide" href="${up(pre(L) + key)}#/${L}">${X(L, "Open Korea in Order →", "Korea in Orderを開く →", "打开Korea in Order →")}</a>`);
 }
@@ -378,6 +378,27 @@ function lunarNewYearPage(L: PL): Page {
 <ul class="links"><li><a href="../seoul-in-winter/">${X(L, "Seoul in winter: how cold, what to pack", "冬のソウル：寒さと持ち物", "冬天的首尔：有多冷、带什么")}</a></li><li><a href="../seoul-itinerary/">${X(L, "7-day Seoul itinerary", "ソウル7日間プラン", "首尔7日游")}</a></li></ul>`);
 }
 
+/** 김포공항 도착 (일본·대만 등 짧은 노선 일부): 공항철도 일반열차 → 서울역 → 4호선 명동 */
+function gimpoPage(L: PL): Page {
+  const key = "gimpo-airport-to-seoul/";
+  const fare = won(GIMPO.allStopToSeoul);
+  return page(L, key,
+    X(L, "Gimpo Airport (GMP) to Seoul Station and Myeongdong: the train, the fare", "金浦空港（GMP）からソウル駅・明洞へ：電車と運賃", "从金浦机场（GMP）到首尔站和明洞：坐哪趟车、多少钱"),
+    X(L, "Landing at Gimpo, not Incheon? Take the all-stop AREX train to Seoul Station for " + fare + " with a T-money card, then Line 4 two stops to Myeongdong.", "仁川ではなく金浦に着く？空港鉄道の一般列車でソウル駅まで、交通カードで" + fare + "。そこから4号線で2駅、明洞です。", "到的是金浦不是仁川？坐机场铁路普通列车到首尔站，交通卡" + fare + "，再坐4号线两站到明洞。"),
+    `${crumb(L, "../")}
+<h1>${X(L, "Gimpo Airport to Seoul", "金浦空港からソウルへ", "从金浦机场到首尔")}</h1>
+<p class="lead">${X(L, "Seoul has two airports. Check your ticket: <b>GMP</b> is Gimpo, <b>ICN</b> is Incheon. Some short flights, for example from Tokyo Haneda, Osaka Kansai or Taipei Songshan, land at Gimpo.", "ソウルには空港が2つ。航空券を見てください：<b>GMP</b> が金浦、<b>ICN</b> が仁川。羽田・関西・台北松山などからの短い便の一部は金浦に着きます。", "首尔有两个机场。看一下机票：<b>GMP</b> 是金浦，<b>ICN</b> 是仁川。一些短途航班，比如从东京羽田、大阪关西、台北松山出发的，会降落在金浦。")}</p>
+<h2>${X(L, "To Myeongdong, step by step", "明洞まで、順番に", "到明洞，一步一步")}</h2>
+<dl class="rows">
+<div class="row"><dt>${X(L, "1. Walk to Gimpo Airport station", "1. 金浦空港駅へ歩く", "1. 走到金浦机场站")}</dt><dd>${X(L, "Follow the train signs from arrivals. Several lines stop here, including Line 5 and Line 9. You want <b>AREX</b> (Airport Railroad).", "到着ロビーから電車の案内に沿って。5号線・9号線など何本も通っています。乗るのは <b>AREX（空港鉄道）</b>。", "从到达大厅跟着地铁标志走。这里有好几条线，包括5号线和9号线。要坐的是 <b>AREX（机场铁路）</b>。")}</dd></div>
+<div class="row"><dt>${X(L, "2. AREX all-stop train to Seoul Station: " + fare, "2. 空港鉄道 一般列車でソウル駅へ：" + fare, "2. 坐机场铁路普通列车到首尔站：" + fare)}</dt><dd>${X(L, "Adult fare with a T-money card. The Express train does not stop at Gimpo, so take the all-stop one. A single-use card costs " + won(GIMPO.singleExtra) + " more, plus a " + won(GIMPO.deposit) + " deposit you get back at your station.", "大人・交通カードの運賃。直通列車は金浦に止まらないので一般列車に。1回用カードは" + won(GIMPO.singleExtra) + "高く、保証金" + won(GIMPO.deposit) + "は降りた駅で戻ります。", "成人交通卡价格。直达列车不停金浦，要坐普通列车。一次性交通卡贵" + won(GIMPO.singleExtra) + "，押金" + won(GIMPO.deposit) + "在下车的站退还。")}</dd></div>
+<div class="row"><dt>${X(L, "3. Line 4, two stops to Myeongdong", "3. 4号線で2駅、明洞", "3. 4号线坐两站到明洞")}</dt><dd>${X(L, "At Seoul Station change to Line 4 (light blue). Hoehyeon, then Myeongdong.", "ソウル駅で4号線（水色）に乗り換え。会賢の次が明洞。", "在首尔站换4号线（浅蓝色）。会贤的下一站就是明洞。")}</dd></div>
+</dl>
+<p class="fine">${X(L, "Fare source:", "運賃の出典：", "价格来源：")} <a href="${GIMPO.source}" target="_blank" rel="noopener">${X(L, "AREX official fare table", "空港鉄道 公式運賃表", "机场铁路官方票价表")}</a>, ${X(L, "checked", "確認日", "确认日期")} ${GIMPO.checked}. ${X(L, "The Line 4 part is a normal subway fare, added on the same card.", "4号線の分は、同じカードで普通の地下鉄運賃が足されます。", "4号线那段按普通地铁计费，用同一张卡。")}</p>
+<h2>${X(L, "Then what?", "そのあとは", "然后呢")}</h2>
+<ul class="links"><li><a href="../first-day-in-korea/">${X(L, "First day in Korea: money, T-money, eSIM, help", "韓国旅行の初日：お金・T-money・eSIM・困ったとき", "韩国旅行第一天：钱、T-money、eSIM、求助")}</a></li><li><a href="../seoul-itinerary/">${X(L, "7-day Seoul itinerary", "ソウル7日間プラン", "首尔7日游")}</a></li><li><a href="../airport/myeongdong/">${X(L, "Landing at Incheon instead? Incheon to Myeongdong", "仁川に着くなら：仁川から明洞へ", "到的是仁川？仁川机场到明洞")}</a></li></ul>`);
+}
+
 /** 🎲 식당에서 직원 부르기 (12-24 회의 엉뚱한 칸, 2주 동안 방문만 봄) */
 function callBellPage(L: PL): Page {
   const key = "korean-restaurant-call-bell/";
@@ -402,7 +423,7 @@ function callBellPage(L: PL): Page {
 }
 
 export function seoPages(): Page[] {
-  return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), shortTripPage(L, 5), shortTripPage(L, 3), stayPage(L), winterPage(L), lunarNewYearPage(L), callBellPage(L), ...DAYS.map(d => dayPage(L, d)), ...Object.keys(ALT_DAYS).map(n => altDayPage(L, Number(n))), departPage(L)]);
+  return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), shortTripPage(L, 5), shortTripPage(L, 3), stayPage(L), winterPage(L), lunarNewYearPage(L), callBellPage(L), gimpoPage(L), ...DAYS.map(d => dayPage(L, d)), ...Object.keys(ALT_DAYS).map(n => altDayPage(L, Number(n))), departPage(L)]);
 }
 
 const CSS = `:root{--bg:#0e1320;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);--ink:#f3efe7;--soft:rgba(243,239,231,.66);--accent:#8fb7ff;--red:#cd2e3a}

@@ -14,6 +14,9 @@ export const AREX = {
 
 export const SUBWAY_FARE = 1550;
 
+/** 김포공항 → 서울역 공항철도 일반열차 (어른, 교통카드). 공식 운임표에서 2026-12-24 확인. 1회용 카드는 +₩100, 보증금 ₩500 은 내린 역에서 돌려받음 */
+export const GIMPO = { allStopToSeoul: 1750, singleExtra: 100, deposit: 500, checked: "2026-12-24", source: "https://www.airportrailroad.com/train/normal/fare" };
+
 /** 「Ask a local」 질문 받는 구글 폼 (유진님 계정, 응답은 메일 알림). 2026-12-22 */
 export const ASK_URL = "https://docs.google.com/forms/d/e/1FAIpQLScepPjCDcld6rjJtHYc29Q6Kmg-zeAyGws5Gd334b0uu5mGxw/viewform";
 export const BUS = { fare: 17000, b6015: { firstT1: "05:44", lastT1: "23:19", firstT2: "05:24", lastT2: "22:59" } }; // 첫차 2026-12-20 확인(피클) — 5분 늦어짐
