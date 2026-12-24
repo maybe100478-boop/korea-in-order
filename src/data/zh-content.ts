@@ -238,6 +238,10 @@ export const ZH: Record<string, string> = {
   [`No night bus to Seongsu. Take N6703 to Gangbyeon (80 min), then a taxi 10 min.`]: `没有去圣水的夜班巴士。坐N6703到江边（80分钟），再打车10分钟。`,
   [`Check in. The cafes open at ten.`]: `入住。咖啡店10点开门。`,
 
+  [`🎬 KPop Demon Hunters: the round-patterned walkway outside Myeongdong Theater is where the Saja Boys perform “Soda Pop”.`]: `🎬 《KPop猎魔女团》：明洞艺术剧场前圆形花纹的人行道，就是Saja Boys演唱《Soda Pop》的场景。`,
+  [`🎬 KPop Demon Hunters: in Jinu's backstory, his family is invited to live on these palace grounds.`]: `🎬 《KPop猎魔女团》：在Jinu的过去故事里，他的家人被邀请住进这座宫殿。`,
+  [`🎬 KPop Demon Hunters: Rumi and Jinu first meet here and sing “Free” floating above the rooftops.`]: `🎬 《KPop猎魔女团》：Rumi和Jinu第一次相遇、在屋顶上飘浮着唱《Free》的地方。`,
+  [`🎬 KPop Demon Hunters: the tower glowing behind the Saja Boys' “Your Idol” concert (the stadium itself is fictional).`]: `🎬 《KPop猎魔女团》：Saja Boys《Your Idol》演唱会背后发光的那座塔（演出场地是虚构的）。`,
   [`Myeongdong at night`]: `夜晚的明洞`,
   [`Your first night. This street is outside your hotel door.`]: `第一个晚上。一出酒店门就是这条街。`,
   [`Cheonggyecheon stream`]: `清溪川`,

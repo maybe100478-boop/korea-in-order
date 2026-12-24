@@ -429,6 +429,7 @@ function mustSee(lang: Lang, spots: Spot[]): HTMLElement | null {
       h("figcaption", {},
         h("b", {}, pick(lang, x.name)),
         h("span", {}, pick(lang, x.line)),
+        x.screen ? h("span", { class: "screen" }, pick(lang, x.screen.text) + " ", h("a", { href: x.screen.src, target: "_blank", rel: "noopener" }, x.screen.srcName)) : null,
         c ? h("a", { class: "credit", href: c.page, target: "_blank", rel: "noopener" }, `Photo: ${c.artist || "Wikimedia Commons"} · ${c.license}`) : null));
   };
   return h("section", { class: "must-see" }, h("p", { class: "label" }, t(lang, "s5.must_see")), ...spots.map(card));

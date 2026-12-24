@@ -156,3 +156,16 @@ describe("여행자들은 이렇게 말해요", () => {
     expect(VOICES.ko).toBeUndefined();
   });
 });
+
+describe("촬영지 설명 (공식 출처만)", () => {
+  it("screen 이 있는 장소는 공식 https 출처·확인일·3개 언어 글이 있다", async () => {
+    const { SPOTS } = await import("../src/data/spots");
+    const withScreen = Object.values(SPOTS).filter(s => s.screen);
+    expect(withScreen.length).toBeGreaterThan(0);
+    for (const s of withScreen) {
+      expect(s.screen!.src).toMatch(/^https:\/\/www\.netflix\.com\//);
+      expect(s.screen!.checked).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(s.screen!.text.ko && s.screen!.text.en).toBeTruthy();
+    }
+  });
+});

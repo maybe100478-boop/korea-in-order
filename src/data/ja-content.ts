@@ -239,6 +239,10 @@ export const JA: Record<string, string> = {
   [`No night bus to Seongsu. Take N6703 to Gangbyeon (80 min), then a taxi 10 min.`]: `聖水行きの深夜バスはありません。N6703で江辺（80分）、そこからタクシー10分。`,
   [`Check in. The cafes open at ten.`]: `チェックイン。カフェは10時に開きます。`,
 
+  [`🎬 KPop Demon Hunters: the round-patterned walkway outside Myeongdong Theater is where the Saja Boys perform “Soda Pop”.`]: `🎬 KPop Demon Hunters：明洞芸術劇場前の丸い模様の歩道は、サジャ・ボーイズが「Soda Pop」を歌う場面です。`,
+  [`🎬 KPop Demon Hunters: in Jinu's backstory, his family is invited to live on these palace grounds.`]: `🎬 KPop Demon Hunters：ジヌの過去の物語で、家族がこの宮殿に招かれて暮らします。`,
+  [`🎬 KPop Demon Hunters: Rumi and Jinu first meet here and sing “Free” floating above the rooftops.`]: `🎬 KPop Demon Hunters：ルミとジヌが初めて出会い、屋根の上で「Free」を歌う場所です。`,
+  [`🎬 KPop Demon Hunters: the tower glowing behind the Saja Boys' “Your Idol” concert (the stadium itself is fictional).`]: `🎬 KPop Demon Hunters：サジャ・ボーイズ「Your Idol」公演の後ろに光るタワーです（会場は架空）。`,
   [`Myeongdong at night`]: `夜の明洞`,
   [`Your first night. This street is outside your hotel door.`]: `最初の夜。ホテルを出ればこの通りです。`,
   [`Cheonggyecheon stream`]: `清渓川`,
