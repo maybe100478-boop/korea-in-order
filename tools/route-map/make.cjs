@@ -36,8 +36,14 @@ R('<div class="top"><div class="brand">Korea <span>in</span> Order</div>', '<div
 R('<h1 id="h1"></h1>', '<a class="back" id="back" href="/">← Korea in Order</a><h1 id="h1"></h1>');
 R('<p class="fine" id="fine"></p>', '<p class="fine" id="fine"></p>\n  <p class="fine"><a href="/guide/">Seoul guides</a> · <a href="/seoul-itinerary/">7-day Seoul plan</a> · <a href="/first-time-korea-faq/">First-time FAQ</a></p>');
 
-// 4) 언어: ?l=ko 또는 폰 언어 (지금은 영어·한국어, 일본어·중국어는 다음에)
-R("var L = /^ko/i.test(navigator.language || '') ? 'ko' : 'en';", "var qL = (location.search.match(/[?&]l=(en|ko)/) || [])[1]; var L = qL || (/^ko/i.test(navigator.language || '') ? 'ko' : 'en');");
+// 4) 언어: ?l=ko|ja|zh|tw 또는 폰 언어. 일본어·중국어(간체·번체)는 i18n-extra.js 를 끼워 넣음 (12-25)
+const extra = fs.readFileSync(path.join(__dirname, "i18n-extra.js"), "utf8");
+R("var L = /^ko/i.test(navigator.language || '') ? 'ko' : 'en';", extra + "\n  var qL = (location.search.match(/[?&]l=(en|ko|ja|zh|tw)/) || [])[1], nl = (navigator.language || '').toLowerCase();\n  var L = qL || (/^ko/.test(nl) ? 'ko' : /^ja/.test(nl) ? 'ja' : /^zh-(tw|hk|mo|hant)/.test(nl) ? 'tw' : /^zh/.test(nl) ? 'zh' : 'en');");
+R("(L === 'ko' ? it.subKo : it.subEn)", "(it['sub_' + L] || (L === 'ko' ? it.subKo : it.subEn))");
+R('<button data-l="ko">한국어</button>', '<button data-l="ko">한국어</button> <button data-l="ja">日本語</button> <button data-l="zh">简体</button> <button data-l="tw">繁體</button>');
+R("(L === 'ko' ? '칸' : ' slots')", "({ ko: '칸', ja: 'コマ', zh: '个时段', tw: '個時段' }[L] || ' slots')");
+// 언어 단추가 다섯 개라 줄바꿈되게
+h = h.replace("</style>", ".top{ flex-wrap:wrap; gap:6px; } .lang{ display:flex; flex-wrap:wrap; gap:4px; }\n</style>");
 
 fs.mkdirSync(path.join(__dirname, "..", "..", "public", "plan-route"), { recursive: true });
 fs.writeFileSync(path.join(__dirname, "..", "..", "public", "plan-route", "index.html"), h);

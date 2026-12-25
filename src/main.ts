@@ -96,7 +96,7 @@ function homeFeed(L: Lang, choose: (id: Lang) => void): HTMLElement {
     h("h3", {}, tx(c.q)),
     h("p", {}, tx(c.a)),
     c.more ? h("details", {}, h("summary", {}, tx(HOME_TEXT.more)), h("ul", {}, ...c.more.map(m => h("li", {}, tx(m))))) : null,
-    h("div", { class: "hf-bar" }, ...c.links.map(x => h("a", { href: x.href.startsWith("/") ? x.href + (k === "ko" ? "?l=ko" : "") : pre + x.href }, tx(x.label) + " →")))));
+    h("div", { class: "hf-bar" }, ...c.links.map(x => h("a", { href: x.href.startsWith("/") ? x.href + (k === "en" ? "" : "?l=" + k) : pre + x.href }, tx(x.label) + " →")))));
   return h("main", { class: "hf" },
     h("header", { class: "hf-top" }, h("b", { class: "hf-logo" }, h("i", {}, "K"), t(L, "brand.name")), langBar),
     h("div", { class: "hf-head" }, h("h1", {}, tx(HOME_TEXT.title)), h("p", {}, tx(HOME_TEXT.sub))),
