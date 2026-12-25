@@ -40,6 +40,14 @@ export const HOME_CARDS: HomeCard[] = [
     links: [{ href: "seoul-itinerary/", label: { en: "See the 7 days", ko: "7일 일정 보기", ja: "7日間を見る", zh: "看7天行程", tw: "看7天行程" } }]
   },
   {
+    id: "route",
+    flair: { en: "Route", ko: "동선", ja: "ルート", zh: "路线", tw: "路線" },
+    meta: { en: "Map, nights and budget per day", ko: "지도·박 수·하루 예산", ja: "地図・泊数・1日の予算", zh: "地图、住几晚、每天预算", tw: "地圖、住幾晚、每天預算" },
+    q: { en: "Two weeks or more. Which cities, in what order, and how many nights each?", ko: "2주 넘게 가요. 어느 도시를 어떤 순서로, 며칠씩?", ja: "2週間以上。どの都市を、どの順番で、何泊ずつ？", zh: "两周以上。去哪些城市、什么顺序、各住几晚？", tw: "兩週以上。去哪些城市、什麼順序、各住幾晚？" },
+    a: { en: "Tap the cities you want on a map of Korea. We draw the shortest order from your airport, split your nights, and show what your budget means per day.", ko: "한국 지도에서 가고 싶은 도시를 누르세요. 도착 공항부터 가장 짧은 순서로 선을 긋고, 박 수를 나누고, 예산이 하루 얼마인지 보여 드려요.", ja: "韓国の地図で行きたい都市をタップ。空港からいちばん短い順番で線を引き、泊数を分け、予算が1日いくらになるかを表示します。", zh: "在韩国地图上点你想去的城市。我们从你的机场按最短顺序连线、分配住几晚，并显示预算折合每天多少。", tw: "在韓國地圖上點你想去的城市。我們從你的機場按最短順序連線、分配住幾晚，並顯示預算折合每天多少。" },
+    links: [{ href: "/plan-route/", label: { en: "Plan my route on the map", ko: "지도로 동선 짜기", ja: "地図でルートを作る", zh: "在地图上排路线", tw: "在地圖上排路線" } }]
+  },
+  {
     id: "before",
     flair: { en: "Before you fly", ko: "출발 전", ja: "出発前", zh: "出发前", tw: "出發前" },
     meta: { en: "Official sites only", ko: "공식 사이트만", ja: "公式サイトのみ", zh: "只看官方网站", tw: "只看官方網站" },
