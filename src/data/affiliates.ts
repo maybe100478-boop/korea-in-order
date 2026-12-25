@@ -26,7 +26,7 @@ export const OFFERS: Record<string, Offer> = {
   },
   card: {
     id: "card", partner: "Klook",
-    url: { ko: "https://www.klook.com/ko/search/result/?query=korea%20transportation%20card&aid=150212", en: "https://www.klook.com/en-US/search/result/?query=korea%20transportation%20card&aid=150212" },
+    url: { ko: "https://www.klook.com/ko/activity/18054-klook-t-money-card-seoul/?aid=150212", en: "https://www.klook.com/en-US/activity/18054-klook-t-money-card-seoul/?aid=150212" },
     title: { ko: "교통카드 · 충전식 여행카드", en: "Transit card / prepaid travel card" },
     note: { ko: "공항에서 받아 지하철·버스·편의점에 바로.", en: "Pick it up at the airport, use it on subway, bus and stores." }
   },
@@ -39,7 +39,7 @@ export const OFFERS: Record<string, Offer> = {
   },
   cruise: {
     id: "cruise", partner: "Klook",
-    url: { ko: "https://www.klook.com/ko/search/result/?query=han%20river%20cruise&aid=150212", en: "https://www.klook.com/en-US/search/result/?query=han%20river%20cruise&aid=150212" },
+    url: { ko: "https://www.klook.com/ko/activity/6874-eland-han-river-cruise-seoul/?aid=150212", en: "https://www.klook.com/en-US/activity/6874-eland-han-river-cruise-seoul/?aid=150212" },
     title: { ko: "한강 유람선 (저녁)", en: "Han River evening cruise" },
     note: { ko: "강 위에서 보는 서울의 밤. 6일차 강가 저녁과 잘 맞아요.", en: "Seoul at night from the water. Pairs with Day 6 by the river." }
   },
