@@ -36,6 +36,8 @@ export const PALACE = {
 export const JAJANG_MUSEUM = { fee: 1000, hours: "09:00–18:00", lastEntry: "17:30" };
 
 export const SEOUL_SKY = { fee: 33000, hours: "10:30–22:00" };
+// 경복궁 수문장 교대의식 (광화문 앞·월대): 서울시 내 손안에 서울 2026-04-17 기사(현장 안내판) — 무료, 화요일 휴궁, 날씨로 취소될 수 있음. 12-25 확인
+export const GUARD = { change: ["10:00", "14:00"], changeMin: 20, watch: ["11:00", "13:00"], watchMin: 10, drill: ["09:35", "13:35"], drillMin: 15, source: "https://mediahub.seoul.go.kr/archives/2017802", checked: "2026-12-25" };
 
 /** 공식 확인 못 한 값 (화면에 「약」) */
 export const UNVERIFIED = { ktxSuwon: "7,500–8,400", ktxMin: 34 };

@@ -6,7 +6,7 @@
 import { AREAS, naverUrl, type Area } from "../data/areas";
 import { ALT_DAYS, DAYS, planIds, type Day } from "../data/course";
 import { STAYS, STAY_CHECKED, stayHref } from "../data/stay";
-import { CHECKED, DEPART_TABLE, ASK_URL, GIMPO, PALACE, SEOUL_SKY, usd, won } from "../data/facts";
+import { CHECKED, DEPART_TABLE, ASK_URL, GIMPO, PALACE, SEOUL_SKY, GUARD, usd, won } from "../data/facts";
 import { t, type Key } from "../i18n";
 import { hotelHref, HOTEL, offer } from "../data/affiliates";
 import { creditOf, spotImg, spotsFor } from "../data/spots";
@@ -232,7 +232,7 @@ function guidePage(L: PL): Page {
 <h2>${X(L, "Before you fly", "出発前に", "出发前")}</h2><ul class="links"><li><a href="../before-you-fly-korea/">${X(L, "e-Arrival Card, K-ETA, eSIM, apps", "e-Arrival Card・K-ETA・eSIM・アプリ", "e-Arrival Card、K-ETA、eSIM、应用")}</a></li></ul>
 <h2>${X(L, "Your first day", "到着した日", "到达那天")}</h2><ul class="links"><li><a href="../first-day-in-korea/">${X(L, "First day in Korea: money, T-money, eSIM, help", "韓国旅行の初日：お金・T-money・eSIM・困ったとき", "韩国旅行第一天：钱、T-money、eSIM、求助")}</a></li></ul>
 <h2>${X(L, "What to do each day", "毎日の予定", "每天的行程")}</h2><ul class="links"><li><a href="../seoul-itinerary/">${X(L, "7-day Seoul itinerary for first-timers", "はじめてのソウル7日間プラン", "首次首尔7日游")}</a></li><li><a href="../seoul-itinerary-5-days/">${X(L, "Only 5 days", "5日間だけ", "只有5天")}</a> · <a href="../seoul-itinerary-3-days/">${X(L, "Only 3 days", "3日間だけ", "只有3天")}</a></li></ul>
-<h2>${X(L, "Palaces", "王宮", "古宫")}</h2><ul class="links"><li><a href="../seoul-palaces-tickets-closing-days/">${X(L, "Tickets, closing days, winter hours", "料金・休館日・冬の時間", "门票、休息日、冬季时间")}</a></li></ul>
+<h2>${X(L, "Palaces", "王宮", "古宫")}</h2><ul class="links"><li><a href="../seoul-palaces-tickets-closing-days/">${X(L, "Tickets, closing days, winter hours", "料金・休館日・冬の時間", "门票、休息日、冬季时间")}</a></li><li><a href="../gyeongbokgung-royal-guard-changing-ceremony/">${X(L, "Royal guard ceremony times (free)", "守門将交代儀式の時間（無料）", "守门将换岗仪式时间（免费）")}</a></li></ul>
 <h2>${X(L, "Where to sleep", "どこに泊まる", "住哪里")}</h2><ul class="links"><li><a href="../where-to-stay-seoul-first-time/">${X(L, "Myeongdong, and these three hotels", "明洞、この3つのホテル", "明洞，这三家酒店")}</a></li></ul>
 <h2>${X(L, "Coming in winter?", "冬に行くなら", "冬天去？")}</h2><ul class="links"><li><a href="../seoul-in-winter/">${X(L, "Seoul in winter: how cold, what to pack", "冬のソウル：寒さと持ち物", "冬天的首尔：有多冷、带什么")}</a></li><li><a href="../gimpo-airport-to-seoul/">${X(L, "Landing at Gimpo (GMP) instead of Incheon?", "仁川ではなく金浦（GMP）に着くなら", "到的是金浦（GMP）不是仁川？")}</a></li><li><a href="../korean-restaurant-call-bell/">${X(L, "Calling the staff in a restaurant: the bell and jeogiyo", "食堂で店員さんを呼ぶ：ボタンと「チョギヨ」", "在餐厅叫服务员：呼叫铃和「저기요」")}</a></li><li><a href="../lunar-new-year-seoul-2027/">${X(L, "Lunar New Year 2027 (Feb 6–9): what is open", "2027年の旧正月（2月6〜9日）：開いているもの", "2027年春节（2月6日至9日）：什么开门")}</a></li></ul>
 <h2>${X(L, "K-pop, dramas and films", "K-POP・ドラマ・映画", "K-pop、韩剧和电影")}</h2><ul class="links"><li><a href="../kpop-demon-hunters-seoul-locations/">${X(L, "KPop Demon Hunters in Seoul: 9 real places", "KPop Demon Huntersのソウル：本物の場所9か所", "《KPop猎魔女团》首尔9个真实地点")}</a></li><li><a href="../k-drama-filming-locations-seoul/">${X(L, "K-drama filming locations: Itaewon Class, Vincenzo, Our Beloved Summer", "韓国ドラマのロケ地：梨泰院クラス・ヴィンチェンツォ・その年、私たちは", "韩剧取景地：《梨泰院Class》《黑道律师文森佐》《那年，我们的夏天》")}</a></li><li><a href="../kpop-agency-buildings-seoul/">${X(L, "K-pop agency buildings: HYBE, SM, YG, JYP", "K-POP事務所の建物：HYBE・SM・YG・JYP", "K-pop经纪公司大楼：HYBE、SM、YG、JYP")}</a></li></ul>
@@ -562,7 +562,7 @@ ${offerBox(L, "hanbok")}
 <h2>${X(L, "Which palace on which day?", "どの日にどの王宮？", "哪天去哪座宫？")}</h2>
 <ul class="links"><li>${X(L, "Monday: Gyeongbokgung", "月曜：景福宮", "周一：景福宫")}</li><li>${X(L, "Tuesday: Changdeokgung or Deoksugung", "火曜：昌徳宮か徳寿宮", "周二：昌德宫或德寿宫")}</li><li>${X(L, "Other days: Gyeongbokgung in the morning, then Bukchon", "ほかの日：午前に景福宮、そのあと北村", "其他日子：上午景福宫，然后北村")}</li></ul>
 <p class="fine">${X(L, "Gyeongbokgung and Deoksugung checked 2026-12-17, Changdeokgung 2026-12-22 (Royal Palaces and Tombs Center). Holiday rules can differ: see our Lunar New Year 2027 page.", "景福宮・徳寿宮は2026-12-17、昌徳宮は2026-12-22に確認（宮陵遺跡本部）。祝日は別ルールのことも：2027年旧正月のページへ。", "景福宫、德寿宫于2026-12-17确认，昌德宫于2026-12-22确认（宫陵遗迹本部）。节假日可能不同：见2027年春节页面。")}</p>
-<ul class="links"><li><a href="../seoul-itinerary/day-2/">${X(L, "Day 2: Old Seoul (palace morning)", "2日目：古いソウル（午前は王宮）", "第2天：老首尔（上午古宫）")}</a></li><li><a href="../lunar-new-year-seoul-2027/">${X(L, "Lunar New Year 2027: what is open", "2027年の旧正月：開いているもの", "2027年春节：什么开门")}</a></li><li><a href="../kpop-demon-hunters-seoul-locations/">${X(L, "Gyeongbokgung in KPop Demon Hunters", "KPop Demon Huntersの景福宮", "《KPop猎魔女团》里的景福宫")}</a></li></ul>`);
+<ul class="links"><li><a href="../seoul-itinerary/day-2/">${X(L, "Day 2: Old Seoul (palace morning)", "2日目：古いソウル（午前は王宮）", "第2天：老首尔（上午古宫）")}</a></li><li><a href="../gyeongbokgung-royal-guard-changing-ceremony/">${X(L, "Royal guard ceremony at the gate (free)", "正門の守門将交代儀式（無料）", "正门守门将换岗仪式（免费）")}</a></li><li><a href="../lunar-new-year-seoul-2027/">${X(L, "Lunar New Year 2027: what is open", "2027年の旧正月：開いているもの", "2027年春节：什么开门")}</a></li><li><a href="../kpop-demon-hunters-seoul-locations/">${X(L, "Gyeongbokgung in KPop Demon Hunters", "KPop Demon Huntersの景福宮", "《KPop猎魔女团》里的景福宫")}</a></li></ul>`);
 }
 
 /** 🏙 롯데월드타워 서울스카이 (facts.ts SEOUL_SKY — 공식 12-22 확인) + 3일차 바꾸기 코스 + 케데헌 */
@@ -583,8 +583,26 @@ function seoulSkyPage(L: PL): Page {
 <ul class="links"><li><a href="../seoul-itinerary/day-3/swap/">${X(L, "Our plan's \"Seoul from the top\" day", "プランの「上から見るソウル」の日", "行程里的「从高处看首尔」一天")}</a></li><li><a href="../guide/">${X(L, "All Seoul guides", "ソウルガイド一覧", "全部首尔指南")}</a></li></ul>`);
 }
 
+/** 💂 광화문 수문장 교대의식 (facts.ts GUARD — 서울시 포털 2026-04 기사, 12-25 확인) */
+function guardPage(L: PL): Page {
+  const key = "gyeongbokgung-royal-guard-changing-ceremony/";
+  const m = X(L, "min", "分", "分钟");
+  return page(L, key,
+    X(L, "Gyeongbokgung royal guard changing ceremony: times, where to stand, free", "景福宮 守門将交代儀式：時間・見る場所・無料", "景福宫守门将换岗仪式：时间、站哪里看、免费"),
+    X(L, "The Joseon-era guard ceremony at Gwanghwamun Gate: daily times, how long it takes, the Tuesday closure, and how to fit it with a palace visit.", "光化門の朝鮮時代の守門将交代儀式：毎日の時間、所要時間、火曜休み、王宮見学との組み合わせ方。", "光化门前的朝鲜时代守门将换岗仪式：每天的时间、多长、周二休息，以及怎么和游览古宫一起安排。"),
+    `${crumb(L, "../")}
+<h1>${X(L, "Royal guard changing ceremony at Gwanghwamun", "光化門の守門将交代儀式", "光化门守门将换岗仪式")}</h1>
+<p class="lead">${X(L, "Guards in Joseon-era uniforms, drums and horns, right in front of Gyeongbokgung's main gate. It is free, and you do not need a palace ticket to watch.", "朝鮮時代の衣装の守門将、太鼓とラッパ。景福宮の正門の前で、無料・王宮のチケットなしで見られます。", "穿朝鲜时代服装的守门将、鼓和号角，就在景福宫正门前。免费，不用买古宫门票。")}</p>
+<ul class="links"><li><b>${X(L, "Guard changing ceremony", "守門将交代儀式", "守门将换岗仪式")}</b>: ${GUARD.change.join(" · ")} (${GUARD.changeMin} ${m})</li><li>${X(L, "Gate watch ceremony", "光化門把守儀式", "光化门把守仪式")}: ${GUARD.watch.join(" · ")} (${GUARD.watchMin} ${m})</li><li>${X(L, "Open guard training", "守門軍の公開訓練", "守门军公开训练")}: ${GUARD.drill.join(" · ")} (${GUARD.drillMin} ${m})</li><li>${X(L, "Where", "場所", "地点")}: ${X(L, "in front of Gwanghwamun Gate and its stone terrace (Woldae)", "光化門の前と月台", "光化门前和月台")}</li><li>${X(L, "Free", "無料", "免费")} · <b>${X(L, "No ceremony on Tuesdays", "火曜は休み", "周二没有")}</b> (${X(L, "the palace is closed", "王宮の休み", "古宫休息")})</li></ul>
+<p class="box warn">${X(L, "It can be cancelled or changed because of the weather — rain, or a heat wave in summer.", "雨や夏の猛暑など、天気で中止・変更になることがあります。", "下雨或夏天高温时可能取消或改时间。")}</p>
+<h2>${X(L, "How to fit it in", "回り方", "怎么安排")}</h2>
+<ul class="links"><li>${X(L, "Come 10–15 minutes early for the 10:00 ceremony and stand at the front of the terrace. There is a front area for wheelchair users and small children.", "10時の儀式には10〜15分前に着いて月台の前のほうへ。車いす・小さな子ども用の最前列エリアもあります。", "10点的仪式提前10~15分钟到，站在月台前面。最前排有轮椅和小孩专用区。")}</li><li>${X(L, "Then walk through the gate into Gyeongbokgung (ticket needed inside).", "そのあと門をくぐって景福宮へ（中はチケットが必要）。", "然后穿过大门进景福宫（里面要门票）。")} <a href="../seoul-palaces-tickets-closing-days/">${X(L, "Palace tickets and closed days", "王宮の料金と休み", "古宫门票和休息日")} →</a></li></ul>
+<p class="fine">${X(L, "Times, free entry and the Tuesday closure: Seoul Metropolitan Government portal (article of 2026-04-17, from the on-site sign), checked ", "時間・無料・火曜休み：ソウル市公式ポータル（2026-04-17の記事、現地の案内板より）、確認 ", "时间、免费、周二休息：首尔市官方门户（2026-04-17文章，来自现场告示牌），确认于 ")}${GUARD.checked}. ${X(L, "Check before you go.", "行く前に確認を。", "出发前请再确认。")} <a href="${GUARD.source}" target="_blank" rel="noopener">mediahub.seoul.go.kr</a></p>
+<ul class="links"><li><a href="../seoul-itinerary/day-2/">${X(L, "Day 2: Old Seoul (palace morning)", "2日目：古いソウル（午前は王宮）", "第2天：老首尔（上午古宫）")}</a></li><li><a href="../guide/">${X(L, "All Seoul guides", "ソウルガイド一覧", "全部首尔指南")}</a></li></ul>`);
+}
+
 export function seoPages(): Page[] {
-  return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), shortTripPage(L, 5), shortTripPage(L, 3), stayPage(L), winterPage(L), lunarNewYearPage(L), callBellPage(L), kpdhPage(L), kdramaPage(L), kpopAgencyPage(L), transitTourPage(L), palacesPage(L), seoulSkyPage(L), gimpoPage(L), ...DAYS.map(d => dayPage(L, d)), ...Object.keys(ALT_DAYS).map(n => altDayPage(L, Number(n))), departPage(L)]);
+  return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), shortTripPage(L, 5), shortTripPage(L, 3), stayPage(L), winterPage(L), lunarNewYearPage(L), callBellPage(L), kpdhPage(L), kdramaPage(L), kpopAgencyPage(L), transitTourPage(L), palacesPage(L), seoulSkyPage(L), guardPage(L), gimpoPage(L), ...DAYS.map(d => dayPage(L, d)), ...Object.keys(ALT_DAYS).map(n => altDayPage(L, Number(n))), departPage(L)]);
 }
 
 const CSS = `:root{--bg:#0e1320;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);--ink:#f3efe7;--soft:rgba(243,239,231,.66);--accent:#8fb7ff;--red:#cd2e3a}
