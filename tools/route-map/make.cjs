@@ -42,6 +42,11 @@ R("var L = /^ko/i.test(navigator.language || '') ? 'ko' : 'en';", extra + "\n  v
 R("(L === 'ko' ? it.subKo : it.subEn)", "(it['sub_' + L] || (L === 'ko' ? it.subKo : it.subEn))");
 R('<button data-l="ko">한국어</button>', '<button data-l="ko">한국어</button> <button data-l="ja">日本語</button> <button data-l="zh">简体</button> <button data-l="tw">繁體</button>');
 R("(L === 'ko' ? '칸' : ' slots')", "({ ko: '칸', ja: 'コマ', zh: '个时段', tw: '個時段' }[L] || ' slots')");
+// 🎲 팀장 회의 12-25: 외국인이 실제로 어떤 도시·관심사를 고르는지 세기 (GoatCounter 이벤트, 쿠키·개인정보 없음)
+R("function toggle(k){ var i = st.picks.indexOf(k);", "function gcEv(p){ try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: p, title: p, event: true }); } catch (e) {} }\n  function toggle(k){ if (st.picks.indexOf(k) < 0) gcEv('route-city-' + k); var i = st.picks.indexOf(k);");
+R("var k = b.dataset.k, i = st.ints.indexOf(k); st.idk = false;", "var k = b.dataset.k, i = st.ints.indexOf(k); if (i < 0) gcEv('route-int-' + k); st.idk = false;");
+// 첫 화면 세기 (페이지를 열었을 때 한 번)
+h = h.replace("</body>", "<script>(function f(n){ var g = window.goatcounter; if (g && g.count) g.count({ path: '/plan-route/' }); else if (n < 20) setTimeout(function(){ f(n + 1); }, 500); })(0);</script>\n</body>");
 // 언어 단추가 다섯 개라 줄바꿈되게
 h = h.replace("</style>", ".top{ flex-wrap:wrap; gap:6px; } .lang{ display:flex; flex-wrap:wrap; gap:4px; }\n</style>");
 

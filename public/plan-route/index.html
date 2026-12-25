@@ -246,7 +246,7 @@ input[type=number]{ width:110px; background:#fff; color:var(--ink); border:1px s
   function drawWhy(t){
     $('whyH').textContent = t.whyH; $('whyP').textContent = t.whyP; $('idk').textContent = t.idk; $('idk').classList.toggle('on', st.idk);
     $('ints').innerHTML = Object.keys(INT).map(function(k){ return '<button data-k="' + k + '" class="' + (!st.idk && st.ints.indexOf(k) >= 0 ? 'on' : '') + '"><span>' + INT[k].i + '</span>' + INT[k][L] + '</button>'; }).join('');
-    [].forEach.call($('ints').children, function(b){ b.onclick = function(){ var k = b.dataset.k, i = st.ints.indexOf(k); st.idk = false; if (i >= 0) st.ints.splice(i, 1); else st.ints.push(k); even(); save(); draw(); }; });
+    [].forEach.call($('ints').children, function(b){ b.onclick = function(){ var k = b.dataset.k, i = st.ints.indexOf(k); if (i < 0) gcEv('route-int-' + k); st.idk = false; if (i >= 0) st.ints.splice(i, 1); else st.ints.push(k); even(); save(); draw(); }; });
     $('idk').onclick = function(){ st.idk = !st.idk; save(); draw(); };
     var on = st.idk ? [] : st.ints;
     $('subs').innerHTML = on.filter(function(k){ return INT[k].items; }).map(function(k){ var it = INT[k], list = Array.isArray(it.items) ? it.items : it.items[L], q = (st.q[k] || '').toLowerCase(), pick = st.subs[k] || [];
@@ -266,7 +266,8 @@ input[type=number]{ width:110px; background:#fff; color:var(--ink); border:1px s
     var acc = 0; others.forEach(function(x, i){ var nv = i === others.length - 1 ? rest - acc : Math.max(5, Math.round((st.w[x] || 5) / sum * rest / 5) * 5); st.w[x] = nv; acc += nv; }); }
   // 도시마다 하루 3칸(오전·오후·저녁) 중 관심사 비중대로 몇 칸인지
   function mixLine(nights){ if (st.idk || !st.ints.length) return ''; var slots = nights * 3, out = [], used = 0; st.ints.forEach(function(k, i){ var n = i === st.ints.length - 1 ? slots - used : Math.round(slots * (st.w[k] || 0) / 100); used += n; if (n > 0) out.push(INT[k].i + ' ' + INT[k][L] + ' ' + n); }); return out.join(' · '); }
-  function toggle(k){ var i = st.picks.indexOf(k); if (i >= 0) { st.picks.splice(i, 1); delete st.fix[k]; } else st.picks.push(k); save(); draw(); }
+  function gcEv(p){ try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: p, title: p, event: true }); } catch (e) {} }
+  function toggle(k){ if (st.picks.indexOf(k) < 0) gcEv('route-city-' + k); var i = st.picks.indexOf(k); if (i >= 0) { st.picks.splice(i, 1); delete st.fix[k]; } else st.picks.push(k); save(); draw(); }
   $('dMinus').onclick = function(){ if (st.days > 2) { st.days--; st.fix = {}; save(); draw(); } };
   $('dPlus').onclick = function(){ if (st.days < 30) { st.days++; st.fix = {}; save(); draw(); } };
   $('bud').onchange = function(){ st.budget = Math.max(0, +this.value || 0); save(); draw(); }; $('fly').onchange = function(){ st.flight = Math.max(0, +this.value || 0); save(); draw(); };
@@ -275,5 +276,6 @@ input[type=number]{ width:110px; background:#fff; color:var(--ink); border:1px s
   draw();
 })();
 </script>
+<script>(function f(n){ var g = window.goatcounter; if (g && g.count) g.count({ path: '/plan-route/' }); else if (n < 20) setTimeout(function(){ f(n + 1); }, 500); })(0);</script>
 </body>
 </html>
