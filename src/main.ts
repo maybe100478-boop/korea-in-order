@@ -9,6 +9,7 @@ import { codeOf, dowNames, enabledLangs, htmlLang, INTRO_IMAGE, pick, pickList, 
 import { hotelHref, HOTEL, offer } from "./data/affiliates";
 import { creditOf, spotImg, spotsFor, type Spot } from "./data/spots";
 import { STAY_AREA, STAY_CHECKED, STAY_PARTNER, STAYS, stayHref } from "./data/stay";
+import { guidePre, HOME_CARDS, HOME_TEXT, L5of } from "./data/home";
 import { browserStore, makeMemory, todayStr } from "./memory";
 import { dowOfDate, tripStatus } from "./trip";
 import { parse, sideOf, toHash, type Route } from "./routes";
@@ -73,34 +74,39 @@ function intro(): HTMLElement {
   const saved = mem.lang();
   const back = saved && langs.some(l => l.id === saved) ? saved : null;
   const choose = (id: Lang) => { mem.setLang(id); go(toHash({ screen: "split", lang: id })); };
-  const buttons = h("div", { class: langs.length === 1 ? "langs one" : "langs" });
-  for (const l of langs) {
-    const b = h("button", { type: "button", class: "lang" }, l.label, h("small", {}, l.code));
-    b.addEventListener("click", () => choose(l.id));
-    buttons.append(b);
+  // 12-25 유진님 결정: 첫 화면 = 레딧 느낌 질문 피드. 언어는 위 줄에서 바꾸고, 「내 여행 짜기」로 앱에 들어간다
+  return homeFeed(homeLang ?? back ?? "en", choose);
+}
+
+/* ---------- 첫 화면: 처음 가는 사람이 묻는 질문 (레딧 느낌, 유진님 12-25) ---------- */
+let homeLang: Lang | null = null;
+function homeFeed(L: Lang, choose: (id: Lang) => void): HTMLElement {
+  const k = L5of(L), pre = guidePre(L);
+  const tx = (o: Record<string, string>) => o[k] ?? o.en;
+  const langBar = h("div", { class: "hf-langs" });
+  for (const l of enabledLangs()) {
+    const b = h("button", { type: "button", class: l.id === L ? "on" : "", "aria-label": l.label }, l.code);
+    b.addEventListener("click", () => { homeLang = l.id; mem.setLang(l.id); render(); });
+    langBar.append(b);
   }
-  const L: Lang = back ?? "en";
-  let choice: HTMLElement;
-  if (back) {
-    const start = h("button", { type: "button", class: "lang start" }, `${t(back, "s1.continue")} →`);
-    start.addEventListener("click", () => choose(back));
-    const more = h("details", { class: "more-langs" }, h("summary", {}, t(back, "s1.other_lang")), buttons);
-    choice = h("div", {}, start, more);
-  } else {
-    choice = h("div", {}, h("p", { class: "prompt" }, t(L, "s1.lang_prompt")), buttons);
-  }
-  return h("main", { class: "s1" },
-    h("img", { class: "s1-bg", src: INTRO_IMAGE.src, alt: "Gwanghwamun Square at night, Seoul" }),
-    h("div", { class: "s1-top" },
-      h("h1", { class: "brand" }, t(L, "brand.name")),
-      h("p", { class: "tagline" }, t(L, "brand.tagline")),
-      h("p", { class: "subcopy" }, t(L, "s1.subcopy"))),
-    h("div", { class: "s1-bottom" },
-      choice,
-      // 언어를 안 고르고 나가는 사람이 많아서(12-24 회의): 앱 없이 읽는 안내 페이지로 바로
-      h("p", { class: "fine guides" }, "📖 ", ...([["guide/", "Guides"], ["ja/guide/", "日本語"], ["zh/guide/", "简体"], ["tw/guide/", "繁體"]] as const).flatMap(([href, label], i) => [i ? " · " : "", h("a", { href }, label)])),
-      h("p", { class: "fine" }, INTRO_IMAGE.credit),
-      h("p", { class: "fine" }, t(L, "s1.fares_note"))));
+  const plan = h("button", { type: "button", class: "hf-btn" }, tx(HOME_TEXT.plan) + " →");
+  plan.addEventListener("click", () => choose(L));
+  const cards = HOME_CARDS.map(c => h("article", { class: "hf-post" },
+    h("div", { class: "hf-meta" }, h("span", { class: `hf-flair f-${c.id}` }, tx(c.flair)), " · ", tx(c.meta)),
+    h("h3", {}, tx(c.q)),
+    h("p", {}, tx(c.a)),
+    c.more ? h("details", {}, h("summary", {}, tx(HOME_TEXT.more)), h("ul", {}, ...c.more.map(m => h("li", {}, tx(m))))) : null,
+    h("div", { class: "hf-bar" }, ...c.links.map(x => h("a", { href: pre + x.href }, tx(x.label) + " →")))));
+  return h("main", { class: "hf" },
+    h("header", { class: "hf-top" }, h("b", { class: "hf-logo" }, h("i", {}, "K"), t(L, "brand.name")), langBar),
+    h("div", { class: "hf-head" }, h("h1", {}, tx(HOME_TEXT.title)), h("p", {}, tx(HOME_TEXT.sub))),
+    h("div", { class: "hf-main" },
+      h("aside", { class: "hf-side" },
+        h("div", { class: "hf-card" }, h("div", { class: "hf-h" }, tx(HOME_TEXT.about)), h("p", {}, tx(HOME_TEXT.aboutBody)), plan, h("a", { class: "hf-btn o", href: ASK_URL, target: "_blank", rel: "noopener" }, tx(HOME_TEXT.ask))),
+        h("div", { class: "hf-card rules" }, h("div", { class: "hf-h" }, tx(HOME_TEXT.rules)), h("ol", {}, h("li", {}, tx(HOME_TEXT.r1)), h("li", {}, tx(HOME_TEXT.r2)), h("li", {}, tx(HOME_TEXT.r3))))),
+      h("div", { class: "hf-feed" }, ...cards,
+        h("p", { class: "fine" }, "📖 ", ...([["guide/", "Guides"], ["ja/guide/", "日本語"], ["zh/guide/", "简体"], ["tw/guide/", "繁體"]] as const).flatMap(([href, label], i) => [i ? " · " : "", h("a", { href }, label)])),
+        h("p", { class: "fine" }, t(L, "s1.fares_note")))));
 }
 
 /* ---------- S2 분할 화면 ---------- */
