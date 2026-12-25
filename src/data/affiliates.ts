@@ -14,13 +14,13 @@ export type Offer = {
 export const OFFERS: Record<string, Offer> = {
   esim: {
     id: "esim", partner: "Klook",
-    url: { ko: "https://www.klook.com/ko/search/result/?query=korea%20esim&aid=150212", en: "https://www.klook.com/en-US/search/result/?query=korea%20esim&aid=150212" },
+    url: { ko: "https://www.klook.com/ko/activity/109354-south-korea-esim/?aid=150212", en: "https://www.klook.com/en-US/activity/109354-south-korea-esim/?aid=150212" },
     title: { ko: "한국 eSIM (데이터)", en: "Korea eSIM (data)" },
     note: { ko: "출발 전에 사 두면 공항에서 줄 안 서고 내리자마자 인터넷.", en: "Buy before you fly: online the moment you land, no SIM queue." }
   },
   arex: {
     id: "arex", partner: "Klook",
-    url: { ko: "https://www.klook.com/ko/search/result/?query=arex%20express%20train&aid=150212", en: "https://www.klook.com/en-US/search/result/?query=arex%20express%20train&aid=150212" },
+    url: { ko: "https://www.klook.com/ko/activity/1163-airport-to-seoul-city-center-arex-train-incheon/?aid=150212", en: "https://www.klook.com/en-US/activity/1163-airport-to-seoul-city-center-arex-train-incheon/?aid=150212" },
     title: { ko: "공항철도 직통열차 표", en: "AREX Express train ticket" },
     note: { ko: "미리 사면 보통 현장보다 조금 쌉니다. 휴대폰 QR로 바로 탑승.", en: "Usually a little cheaper than at the counter. Board with the QR on your phone." }
   },
@@ -45,7 +45,7 @@ export const OFFERS: Record<string, Offer> = {
   },
   tour: {
     id: "tour", partner: "Klook",
-    url: { ko: "https://www.klook.com/ko/search/result/?query=dmz%20tour&aid=150212", en: "https://www.klook.com/en-US/search/result/?query=dmz%20tour&aid=150212" },
+    url: { ko: "https://www.klook.com/ko/activity/10575-dmz-third-tunnel-tour-seoul/?aid=150212", en: "https://www.klook.com/en-US/activity/10575-dmz-third-tunnel-tour-seoul/?aid=150212" },
     title: { ko: "인기 투어 (DMZ · 궁궐 한복)", en: "Popular tours (DMZ · palace hanbok)" },
     note: { ko: "주말·성수기에는 일찍 마감됩니다.", en: "Weekends and peak season sell out early." }
   }
