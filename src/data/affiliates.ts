@@ -10,40 +10,41 @@ export type Offer = {
   note: { ko: string; en: string };
 };
 
+// 클룩 제휴 가입 12-25 (aid=150212). 지금은 검색 결과로 연결 — 좋은 상품이 정해지면 상품 주소 + ?aid=150212 로 바꿔도 됨
 export const OFFERS: Record<string, Offer> = {
   esim: {
     id: "esim", partner: "Klook",
-    url: { ko: "", en: "" },
+    url: { ko: "https://www.klook.com/ko/search/result/?query=korea%20esim&aid=150212", en: "https://www.klook.com/en-US/search/result/?query=korea%20esim&aid=150212" },
     title: { ko: "한국 eSIM (데이터)", en: "Korea eSIM (data)" },
     note: { ko: "출발 전에 사 두면 공항에서 줄 안 서고 내리자마자 인터넷.", en: "Buy before you fly: online the moment you land, no SIM queue." }
   },
   arex: {
     id: "arex", partner: "Klook",
-    url: { ko: "", en: "" },
+    url: { ko: "https://www.klook.com/ko/search/result/?query=arex%20express%20train&aid=150212", en: "https://www.klook.com/en-US/search/result/?query=arex%20express%20train&aid=150212" },
     title: { ko: "공항철도 직통열차 표", en: "AREX Express train ticket" },
     note: { ko: "미리 사면 보통 현장보다 조금 쌉니다. 휴대폰 QR로 바로 탑승.", en: "Usually a little cheaper than at the counter. Board with the QR on your phone." }
   },
   card: {
     id: "card", partner: "Klook",
-    url: { ko: "", en: "" },
+    url: { ko: "https://www.klook.com/ko/search/result/?query=korea%20transportation%20card&aid=150212", en: "https://www.klook.com/en-US/search/result/?query=korea%20transportation%20card&aid=150212" },
     title: { ko: "교통카드 · 충전식 여행카드", en: "Transit card / prepaid travel card" },
     note: { ko: "공항에서 받아 지하철·버스·편의점에 바로.", en: "Pick it up at the airport, use it on subway, bus and stores." }
   },
   hanbok: {
     id: "hanbok", partner: "Klook",
-    url: { ko: "", en: "" },
+    url: { ko: "https://www.klook.com/ko/search/result/?query=hanbok%20gyeongbokgung&aid=150212", en: "https://www.klook.com/en-US/search/result/?query=hanbok%20gyeongbokgung&aid=150212" },
     title: { ko: "경복궁 앞 한복 대여", en: "Hanbok rental by Gyeongbokgung" },
     note: { ko: "한복을 입으면 궁궐 입장이 무료. 오전에 빌려 궁궐부터.", en: "Wear hanbok and palace entry is free. Rent in the morning, palace first." }
   },
   cruise: {
     id: "cruise", partner: "Klook",
-    url: { ko: "", en: "" },
+    url: { ko: "https://www.klook.com/ko/search/result/?query=han%20river%20cruise&aid=150212", en: "https://www.klook.com/en-US/search/result/?query=han%20river%20cruise&aid=150212" },
     title: { ko: "한강 유람선 (저녁)", en: "Han River evening cruise" },
     note: { ko: "강 위에서 보는 서울의 밤. 6일차 강가 저녁과 잘 맞아요.", en: "Seoul at night from the water. Pairs with Day 6 by the river." }
   },
   tour: {
     id: "tour", partner: "Klook",
-    url: { ko: "", en: "" },
+    url: { ko: "https://www.klook.com/ko/search/result/?query=dmz%20tour&aid=150212", en: "https://www.klook.com/en-US/search/result/?query=dmz%20tour&aid=150212" },
     title: { ko: "인기 투어 (DMZ · 궁궐 한복)", en: "Popular tours (DMZ · palace hanbok)" },
     note: { ko: "주말·성수기에는 일찍 마감됩니다.", en: "Weekends and peak season sell out early." }
   }
