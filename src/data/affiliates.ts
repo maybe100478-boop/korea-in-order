@@ -32,7 +32,8 @@ export const OFFERS: Record<string, Offer> = {
   },
   hanbok: {
     id: "hanbok", partner: "Klook",
-    url: { ko: "https://www.klook.com/ko/search/result/?query=hanbok%20gyeongbokgung&aid=150212", en: "https://www.klook.com/en-US/search/result/?query=hanbok%20gyeongbokgung&aid=150212" },
+    // 12-25: 경복궁 근처 「Dorothy Hanbok」(클룩 4.8/5, 20K+ 예약) 상품 페이지로 — 검색 결과보다 바로 예약
+    url: { ko: "https://www.klook.com/ko/activity/20866-hanbok-rental-chagdeok-palace-dorothy-seoul/?aid=150212", en: "https://www.klook.com/en-US/activity/20866-hanbok-rental-chagdeok-palace-dorothy-seoul/?aid=150212" },
     title: { ko: "경복궁 앞 한복 대여", en: "Hanbok rental by Gyeongbokgung" },
     note: { ko: "한복을 입으면 궁궐 입장이 무료. 오전에 빌려 궁궐부터.", en: "Wear hanbok and palace entry is free. Rent in the morning, palace first." }
   },
