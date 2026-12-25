@@ -62,7 +62,7 @@ function langChip(lang: Lang) {
   return b;
 }
 
-const homeBtn = (lang: Lang) => link(toHash({ screen: "split", lang }), "home", "⌂");
+const homeBtn = (_lang: Lang) => link("#/", "home", "⌂");
 
 /* ---------- S1 언어 고르기 ---------- */
 
@@ -189,7 +189,7 @@ function split(lang: Lang): HTMLElement {
   bg.insertAdjacentHTML("beforeend", TAEGEUK_SVG);
   return h("main", { class: "s2 dark" },
     bg,
-    h("header", { class: "bar" }, langChip(lang), h("span", { class: "grow" }), h("span", { class: "home here", "aria-current": "page" }, "⌂")),
+    h("header", { class: "bar" }, langChip(lang), h("span", { class: "grow" }), homeBtn(lang)),
     tripBanner(lang),
     winterLine(lang, 1),
     seollalLine(lang, 0),
