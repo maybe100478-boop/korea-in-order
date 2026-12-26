@@ -91,16 +91,35 @@ function homeFeed(L: Lang, choose: (id: Lang) => void): HTMLElement {
   }
   const plan = h("button", { type: "button", class: "hf-btn" }, tx(HOME_TEXT.plan) + " →");
   plan.addEventListener("click", () => choose(L));
-  const cards = HOME_CARDS.map(c => h("article", { class: "hf-post" },
-    h("div", { class: "hf-meta" }, h("span", { class: `hf-flair f-${c.id}` }, tx(c.flair)), " · ", tx(c.meta)),
-    h("h3", {}, tx(c.q)),
-    h("p", {}, tx(c.a)),
-    c.more ? h("details", {}, h("summary", {}, tx(HOME_TEXT.more)), h("ul", {}, ...c.more.map(m => h("li", {}, tx(m))))) : null,
-    h("div", { class: "hf-bar" }, ...c.links.map(x => h("a", { href: x.href.startsWith("/") ? x.href + (k === "en" ? "" : "?l=" + k) : pre + x.href }, tx(x.label) + " →")))));
-  return h("main", { class: "hf" },
-    h("header", { class: "hf-top" }, h("b", { class: "hf-logo" }, h("i", {}, "K"), t(L, "brand.name")), langBar),
+  // 12-26 유진님: 레딧처럼 — 왼쪽 메뉴 · 가운데 글 목록(사진 포함) · 오른쪽 안내 칸. 사진은 위키미디어 자유 라이선스(spot-credits.json), 출처 표기
+  const cards = HOME_CARDS.map(c => {
+    const pid = HOME_PHOTO[c.id], cr = pid ? creditOf(pid) : null;
+    return h("article", { class: "hf-post", id: "q-" + c.id },
+      h("div", { class: "hf-meta" }, h("span", { class: `hf-flair f-${c.id}` }, tx(c.flair)), " · ", tx(c.meta)),
+      h("h3", {}, tx(c.q)),
+      pid ? h("figure", { class: "hf-media" }, h("img", { src: spotImg(pid), alt: tx(c.flair), loading: "lazy" }),
+        cr ? h("figcaption", {}, h("a", { href: cr.page, target: "_blank", rel: "noopener" }, `Photo: ${(cr.artist || "Wikimedia Commons").split("\n")[0]} · ${cr.license}`)) : null) : null,
+      h("p", {}, tx(c.a)),
+      c.more ? h("details", {}, h("summary", {}, tx(HOME_TEXT.more)), h("ul", {}, ...c.more.map(m => h("li", {}, tx(m))))) : null,
+      h("div", { class: "hf-bar" }, ...c.links.map(x => h("a", { href: x.href.startsWith("/") ? x.href + (k === "en" ? "" : "?l=" + k) : pre + x.href }, tx(x.label) + " →"))));
+  });
+  const navPlan = h("button", { type: "button", class: "hf-nav-a" }, "🗓️ ", tx(NAV_TXT.plan));
+  navPlan.addEventListener("click", () => choose(L));
+  const nav = h("nav", { class: "hf-nav", "aria-label": "Menu" },
+    h("a", { class: "hf-nav-a on", href: "#top" }, "🏠 ", tx(NAV_TXT.home)), navPlan,
+    h("a", { class: "hf-nav-a", href: ASK_URL, target: "_blank", rel: "noopener" }, "💬 ", tx(HOME_TEXT.ask)),
+    h("div", { class: "hf-nav-h" }, tx(NAV_TXT.topics)),
+    ...HOME_CARDS.map(c => h("a", { class: "hf-nav-a", href: "#q-" + c.id }, h("i", { class: `hf-dot f-${c.id}` }), tx(c.flair))),
+    h("div", { class: "hf-nav-h" }, tx(NAV_TXT.guides)),
+    ...([["guide/", "📖 Guides (EN)"], ["ja/guide/", "📖 日本語ガイド"], ["zh/guide/", "📖 简体指南"], ["tw/guide/", "📖 繁體指南"]] as const).map(([href, label]) => h("a", { class: "hf-nav-a", href }, label)),
+    h("a", { class: "hf-nav-a", href: "#about" }, "ℹ️ ", tx(HOME_TEXT.who)));
+  const topPlan = h("button", { type: "button", class: "hf-top-btn" }, tx(HOME_TEXT.plan));
+  topPlan.addEventListener("click", () => choose(L));
+  return h("main", { class: "hf", id: "top" },
+    h("header", { class: "hf-top" }, h("b", { class: "hf-logo" }, h("i", {}, "K"), t(L, "brand.name")), h("div", { class: "hf-top-r" }, langBar, topPlan)),
     h("div", { class: "hf-head" }, h("h1", {}, tx(HOME_TEXT.title)), h("p", {}, tx(HOME_TEXT.sub))),
     h("div", { class: "hf-main" },
+      nav,
       h("aside", { class: "hf-side" },
         h("div", { class: "hf-card" }, h("div", { class: "hf-h" }, tx(HOME_TEXT.about)), h("p", {}, tx(HOME_TEXT.aboutBody)), plan, h("a", { class: "hf-btn o", href: ASK_URL, target: "_blank", rel: "noopener" }, tx(HOME_TEXT.ask))),
         h("div", { class: "hf-card rules" }, h("div", { class: "hf-h" }, tx(HOME_TEXT.rules)), h("ol", {}, h("li", {}, tx(HOME_TEXT.r1)), h("li", {}, tx(HOME_TEXT.r2)), h("li", {}, tx(HOME_TEXT.r3)), h("li", {}, tx(HOME_TEXT.r4))))),
@@ -109,6 +128,15 @@ function homeFeed(L: Lang, choose: (id: Lang) => void): HTMLElement {
         h("p", { class: "fine" }, "📖 ", ...([["guide/", "Guides"], ["ja/guide/", "日本語"], ["zh/guide/", "简体"], ["tw/guide/", "繁體"]] as const).flatMap(([href, label], i) => [i ? " · " : "", h("a", { href }, label)])),
         h("p", { class: "fine" }, t(L, "s1.fares_note")))));
 }
+
+/** 첫 화면 글마다 붙는 사진 (public/img/spots, 출처는 spot-credits.json) */
+const HOME_PHOTO: Record<string, string> = { airport: "airport", plan: "gyeongbokgung", route: "hwaseong", before: "namsan", palaces: "deoksugung", kculture: "hongdae", winter: "bukchon" };
+const NAV_TXT = {
+  home: { en: "Home", ko: "홈", ja: "ホーム", zh: "首页", tw: "首頁" },
+  plan: { en: "Plan my trip", ko: "내 일정 만들기", ja: "旅のプランを作る", zh: "制定行程", tw: "規劃行程" },
+  topics: { en: "TOPICS", ko: "주제", ja: "トピック", zh: "话题", tw: "話題" },
+  guides: { en: "GUIDES", ko: "안내서", ja: "ガイド", zh: "指南", tw: "指南" }
+} as const;
 
 /* ---------- S2 분할 화면 ---------- */
 

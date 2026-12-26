@@ -507,3 +507,49 @@ body.dark-body { background: #dae0e6; background-image: none; }
 /* 날짜 화면: 카드 위 큰 빈칸 없애기 (어두운 화면 때는 사진이 보이던 자리) */
 .s2.dark .panel.lead { flex: none; min-height: 0; }
 .s2.dark .panel.lead > .grow { display: none; }
+
+/* ---------- 12-26 유진님: 「레딧처럼 좌측 메뉴와 전반적인 레이아웃, 이미지도」 — 넓은 화면은 왼쪽 메뉴 · 가운데 글 목록 · 오른쪽 안내 칸 ---------- */
+.hf-nav { display: none; }
+.hf-top-r { display: flex; align-items: center; gap: 10px; }
+.hf-top-btn { display: none; border: 0; background: #0079d3; color: #fff; border-radius: 20px; padding: 7px 16px; font-weight: 700; font-size: 14px; cursor: pointer; }
+.hf-media { margin: 8px 0 8px; }
+.hf-media img { display: block; width: 100%; height: 190px; object-fit: cover; border-radius: 10px; background: #edeff1; }
+.hf-media figcaption { font-size: 10.5px; color: #878a8c; margin-top: 3px; text-align: right; }
+.hf-media figcaption a { color: #878a8c !important; text-decoration: none; }
+.hf-post { scroll-margin-top: 64px; }
+@media (min-width: 960px) {
+  #app:has(> .hf) { max-width: none; box-shadow: none; background: #dae0e6; }
+  .hf-top { padding: 8px 20px; height: 56px; }
+  .hf-logo { font-size: 19px; }
+  .hf-top-btn { display: inline-block; }
+  .hf-head { padding: 24px 24px 18px; }
+  .hf-head > * { max-width: 1240px; margin-left: auto; margin-right: auto; }
+  .hf-head h1 { font-size: 30px; }
+  .hf-head p { font-size: 15.5px; margin-top: 6px; }
+  .hf-main { max-width: 1000px; margin-top: 20px; padding: 0 24px; grid-template-columns: minmax(0, 1fr) 312px; gap: 24px; align-items: start; }
+  .hf-feed { grid-row: 1; grid-column: 1; }
+  .hf-side { grid-row: 1; grid-column: 2; position: sticky; top: 72px; }
+  .hf-side .rules { display: block; }
+  .hf-post { padding: 12px 18px 8px; margin-bottom: 12px; }
+  .hf-post:hover { border-color: #898989; }
+  .hf-post h3 { font-size: 20px; }
+  .hf-post p { font-size: 15.5px; }
+  .hf-media img { height: 340px; }
+}
+@media (min-width: 1240px) {
+  .hf-main { max-width: 1290px; grid-template-columns: 230px minmax(0, 1fr) 312px; }
+  .hf-nav { display: block; grid-row: 1; grid-column: 1; position: sticky; top: 72px; max-height: calc(100vh - 88px); overflow-y: auto; background: #fff; border: 1px solid #ccc; border-radius: 6px; padding: 8px; }
+  .hf-feed { grid-column: 2; }
+  .hf-side { grid-column: 3; }
+  .hf-nav-a { display: flex; align-items: center; gap: 8px; width: 100%; padding: 9px 12px; border-radius: 8px; border: 0; background: none; color: #1c1c1c !important; font-size: 14.5px; text-align: left; text-decoration: none; cursor: pointer; }
+  .hf-nav-a:hover { background: #f2f4f5; }
+  .hf-nav-a.on { background: #e9f3fc; font-weight: 700; }
+  .hf-nav-h { margin: 14px 12px 4px; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: #878a8c; text-transform: uppercase; border-top: 1px solid #edeff1; padding-top: 12px; }
+  .hf-dot { width: 10px; height: 10px; border-radius: 50%; background: #0079d3; flex: none; }
+}
+.hf-logo { white-space: nowrap; }
+.hf-top-r { min-width: 0; justify-content: flex-end; }
+@media (max-width: 420px) { .hf-logo { font-size: 15px; } .hf-langs button { padding: 3px 7px; font-size: 11px; } }
+@media (min-width: 960px) { .hf-head { padding-left: max(24px, calc((100vw - 1000px) / 2 + 24px)); padding-right: max(24px, calc((100vw - 1000px) / 2 + 24px)); } }
+@media (min-width: 1240px) { .hf-head { padding-left: max(24px, calc((100vw - 1290px) / 2 + 24px)); padding-right: max(24px, calc((100vw - 1290px) / 2 + 24px)); } }
+.f-airport { background: #0079d3; } .f-route { background: #0dd3bb; color: #04332d; }
