@@ -598,3 +598,14 @@ body.dark-body { background: #dae0e6; background-image: none; }
 .choice .badge, .badge { color: #fff !important; }
 .why7 { margin: 4px auto 10px; max-width: 520px; padding: 8px 12px; border-radius: 10px; background: #f0f7fd; color: #1c1c1c; font-size: 13px; line-height: 1.5; text-align: left; }
 .why7 a { color: #576f76 !important; font-size: 12px; }
+/* 12-26: 모든 화면에 왼쪽 메뉴·오른쪽 안내 칸 (PC 1240px 이상) */
+.shell > .hf-nav, .shell > .hf-side { display: none; }
+@media (min-width: 1240px) {
+  #app:has(> .shell) { max-width: 1290px; background: transparent; box-shadow: none; }
+  .shell { display: grid; grid-template-columns: 230px minmax(0, 1fr) 312px; gap: 24px; padding: 20px 24px 40px; align-items: start; }
+  .shell > .hf-nav { display: block; grid-column: 1; grid-row: 1; position: sticky; top: 20px; }
+  .shell > .shell-main { grid-column: 2; grid-row: 1; min-width: 0; background: #dae0e6; }
+  .shell > .hf-side { display: block; grid-column: 3; grid-row: 1; position: sticky; top: 20px; }
+  .shell > .hf-side .rules { display: block; }
+  .shell-main > .bar { position: sticky; top: 0; z-index: 4; border: 1px solid #ccc; border-radius: 6px; }
+}

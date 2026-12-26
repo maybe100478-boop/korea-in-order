@@ -10,6 +10,7 @@ import { CHECKED, DEPART_TABLE, GIMPO, PALACE, SEOUL_SKY, GUARD, usd, won } from
 import { t, type Key } from "../i18n";
 import { hotelHref, HOTEL, offer } from "../data/affiliates";
 import { creditOf, spotImg, spotsFor } from "../data/spots";
+import { HOME_CARDS, HOME_TEXT } from "../data/home";
 import { INTEREST_SPOTS } from "../data/interests";
 import { JA } from "../data/ja-content";
 import { ZH } from "../data/zh-content";
@@ -605,7 +606,8 @@ export function seoPages(): Page[] {
   return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), shortTripPage(L, 5), shortTripPage(L, 3), stayPage(L), winterPage(L), lunarNewYearPage(L), callBellPage(L), kpdhPage(L), kdramaPage(L), kpopAgencyPage(L), transitTourPage(L), palacesPage(L), seoulSkyPage(L), guardPage(L), gimpoPage(L), ...DAYS.map(d => dayPage(L, d)), ...Object.keys(ALT_DAYS).map(n => altDayPage(L, Number(n))), departPage(L)]);
 }
 
-const CSS = `:root{--bg:#dae0e6;--card:#fff;--line:#ccc;--ink:#1c1c1c;--soft:#576f76;--accent:#0079d3;--red:#b3261e}
+const CSS = `.snav,.sbox{display:none}@media(min-width:1240px){.shell{display:grid;grid-template-columns:230px minmax(0,1fr) 312px;gap:24px;max-width:1290px;margin:0 auto;padding:20px 24px 40px;align-items:start}.shell main{margin:0;max-width:none}.snav,.sbox{display:block;position:sticky;top:72px}.snav{background:#fff;border:1px solid #ccc;border-radius:6px;padding:8px}.snav a{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:8px;color:#1c1c1c;text-decoration:none;font-size:14.5px}.snav a:hover{background:#f2f4f5}.snav .h{margin:14px 12px 4px;font-size:11px;font-weight:700;letter-spacing:.08em;color:#878a8c;text-transform:uppercase;border-top:1px solid #edeff1;padding-top:12px}.snav i{width:10px;height:10px;border-radius:50%;background:#0079d3;flex:none}.card{background:#fff;border:1px solid #ccc;border-radius:6px;overflow:hidden;margin-bottom:12px}.card .ch{background:#1f3a8a;color:#fff;font-weight:700;font-size:14px;padding:9px 12px}.card p,.card ol{margin:10px 12px;font-size:14px;line-height:1.5}.card ol{padding-left:30px}.card .b{display:block;margin:8px 12px;text-align:center;background:#0079d3;color:#fff;border-radius:20px;padding:10px;font-weight:700;text-decoration:none}.card .b.o{background:#fff;color:#0079d3;border:1px solid #0079d3}}
+:root{--bg:#dae0e6;--card:#fff;--line:#ccc;--ink:#1c1c1c;--soft:#576f76;--accent:#0079d3;--red:#b3261e}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"Segoe UI",Roboto,"Hiragino Sans","Yu Gothic","Noto Sans KR",sans-serif}
 .topbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px;min-height:52px}
 .top{display:flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;color:var(--ink);white-space:nowrap}.top i{width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px}
@@ -664,10 +666,10 @@ export function renderPage(p: Page): string {
 </head><body>
 <header class="topbar"><a class="top" href="${root}${p.lang === "en" ? "" : "?l=" + p.lang}"><i>K</i>KOREA IN ORDER</a><div class="tr">${other}<a class="plan" href="${root}#/${p.lang}">${PLAN_TXT[p.lang]}</a></div></header>
 <div class="promise">${PROMISE[p.lang]}</div>
-<main>
+<div class="shell">${sideNav(root, p.lang)}<main>
 ${heroFig(root, heroOf(p.key))}
 ${p.body}
-</main>
+</main>${sideBox(root, p.lang)}</div>
 <script data-goatcounter="https://koreainorder.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>
 `;
@@ -683,4 +685,19 @@ export const robots = () => `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xm
 function heroFig(root: string, id: string): string {
   const c = creditOf(id);
   return `<figure class="hero"><img src="${root}${spotImg(id)}" alt="" loading="eager">${c ? `<small><a href="${c.page}" target="_blank" rel="noopener">Photo: ${esc((c.artist || "Wikimedia Commons").split("\n")[0])} · ${esc(c.license)}</a></small>` : ""}</figure>`;
+}
+
+const NAVT: Record<string, Record<PL, string>> = {
+  home: { en: "Home", ja: "ホーム", zh: "首页", tw: "首頁" }, plan: { en: "Plan my trip", ja: "旅のプランを作る", zh: "制定行程", tw: "規劃行程" },
+  week: { en: "The 7-day plan", ja: "7日間のプラン", zh: "7天行程", tw: "7天行程" }, airport: { en: "Airport → hotel", ja: "空港 → ホテル", zh: "机场 → 酒店", tw: "機場 → 飯店" },
+  topics: { en: "Topics", ja: "トピック", zh: "话题", tw: "話題" }, guides: { en: "Guides", ja: "ガイド", zh: "指南", tw: "指南" }
+};
+/** 12-26 유진님: 안내 페이지에도 첫 화면과 같은 왼쪽 메뉴·오른쪽 안내 칸 (PC 1240px 이상) */
+function sideNav(root: string, L: PL): string {
+  const home = root + (L === "en" ? "" : "?l=" + L);
+  const top = (href: string) => href.startsWith("/") ? root + href.slice(1) + (L === "en" ? "" : "?l=" + L) : root + pre(L) + href;
+  return `<nav class="snav" aria-label="Menu"><a href="${home}">🏠 ${NAVT.home[L]}</a><a href="${root}#/${L}">🗓️ ${NAVT.plan[L]}</a><a href="${root}#/${L}/first/7">📅 ${NAVT.week[L]}</a><a href="${root}#/${L}/airport">✈️ ${NAVT.airport[L]}</a><a href="${root}#/${L}/ask">💬 ${esc(HOME_TEXT.ask[L])}</a><div class="h">${NAVT.topics[L]}</div>${HOME_CARDS.map(c => `<a href="${top(c.links[0].href)}"><i></i>${esc(c.flair[L])}</a>`).join("")}<div class="h">${NAVT.guides[L]}</div><a href="${root}guide/">📖 Guides (EN)</a><a href="${root}ja/guide/">📖 日本語ガイド</a><a href="${root}zh/guide/">📖 简体指南</a><a href="${root}tw/guide/">📖 繁體指南</a></nav>`;
+}
+function sideBox(root: string, L: PL): string {
+  return `<aside class="sbox"><div class="card"><div class="ch">${esc(HOME_TEXT.about[L])}</div><p>${esc(HOME_TEXT.aboutBody[L])}</p><a class="b" href="${root}#/${L}">${esc(HOME_TEXT.plan[L])} →</a><a class="b o" href="${root}#/${L}/ask">${esc(HOME_TEXT.ask[L])}</a></div><div class="card"><div class="ch">${esc(HOME_TEXT.rules[L])}</div><ol><li>${esc(HOME_TEXT.r1[L])}</li><li>${esc(HOME_TEXT.r2[L])}</li><li>${esc(HOME_TEXT.r3[L])}</li><li>${esc(HOME_TEXT.r4[L])}</li></ol></div></aside>`;
 }
