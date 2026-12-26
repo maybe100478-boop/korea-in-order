@@ -107,7 +107,7 @@ function homeFeed(L: Lang, choose: (id: Lang) => void): HTMLElement {
   const topPlan = h("button", { type: "button", class: "hf-top-btn" }, tx(HOME_TEXT.plan));
   topPlan.addEventListener("click", () => choose(L));
   return h("main", { class: "hf", id: "top" },
-    h("header", { class: "hf-top" }, h("b", { class: "hf-logo" }, h("i", {}, "K"), t(L, "brand.name")), h("div", { class: "hf-top-r" }, langBar, topPlan)),
+    h("header", { class: "hf-top" }, h("a", { class: "hf-logo", href: "#/", "aria-label": "Home" }, h("i", {}, "K"), t(L, "brand.name")), h("div", { class: "hf-top-r" }, langBar, topPlan)),
     h("div", { class: "hf-head" }, h("h1", {}, tx(HOME_TEXT.title)), h("p", {}, tx(HOME_TEXT.sub))),
     h("div", { class: "hf-main" },
       nav,
@@ -129,6 +129,7 @@ function siteNav(L: Lang, active: string): HTMLElement {
     a("course", toHash({ screen: "course", lang: L, days: 7 }), "📅 ", tx(NAV_TXT.week)),
     a("airport", toHash({ screen: "airport", lang: L }), "✈️ ", tx(NAV_TXT.airport)),
     a("ask", `#/${L}/ask`, "💬 ", tx(HOME_TEXT.ask)),
+    a("book", `#/${L}/book`, "🙋 ", tx(BOOK_TXT.title)),
     h("div", { class: "hf-nav-h" }, tx(NAV_TXT.topics)),
     ...HOME_CARDS.map(c => a("t-" + c.id, topicHref(c.links[0].href), h("i", { class: `hf-dot f-${c.id}` }), tx(c.flair))),
     h("div", { class: "hf-nav-h" }, tx(NAV_TXT.guides)),
@@ -139,6 +140,7 @@ function siteSide(L: Lang, planBtn?: HTMLElement): HTMLElement {
   const plan = planBtn ?? link(toHash({ screen: "split", lang: L }), "hf-btn", tx(HOME_TEXT.plan) + " →");
   return h("aside", { class: "hf-side" },
     h("div", { class: "hf-card" }, h("div", { class: "hf-h" }, tx(HOME_TEXT.about)), h("p", {}, tx(HOME_TEXT.aboutBody)), plan, h("a", { class: "hf-btn o", href: `#/${L}/ask` }, tx(HOME_TEXT.ask))),
+    h("div", { class: "hf-card book-side" }, h("div", { class: "hf-h" }, "🙋 " + tx(BOOK_TXT.title)), h("p", {}, tx(BOOK_TXT.side)), h("a", { class: "hf-btn", href: `#/${L}/book` }, tx(BOOK_TXT.cta) + " →")),
     h("div", { class: "hf-card rules" }, h("div", { class: "hf-h" }, tx(HOME_TEXT.rules)), h("ol", {}, h("li", {}, tx(HOME_TEXT.r1)), h("li", {}, tx(HOME_TEXT.r2)), h("li", {}, tx(HOME_TEXT.r3)), h("li", {}, tx(HOME_TEXT.r4)))));
 }
 
@@ -207,6 +209,65 @@ function pageHero(id: string): HTMLElement {
   const c = creditOf(id);
   return h("figure", { class: "hf-media page-hero" }, h("img", { src: spotImg(id), alt: "", loading: "eager" }),
     c ? h("figcaption", {}, h("a", { href: c.page, target: "_blank", rel: "noopener" }, `Photo: ${(c.artist || "Wikimedia Commons").split("\n")[0]} · ${c.license}`)) : null);
+}
+
+/* ---------- 예약 도와 드려요 (12-27 유진님: 「수요 시험부터 해」) — 결제 없이 신청만, 같은 구글 폼으로. 몇 건 오는지 GoatCounter 「book-sent」로 센다 ---------- */
+const BOOK_TXT = {
+  title: { en: "Booking help", ko: "예약 도와 드려요", ja: "予約のお手伝い", zh: "预约帮忙", tw: "預約幫忙" },
+  side: { en: "Hair salon, personal color, a popular local restaurant — no Korean phone number? Tell us, a local will help. Free while we test.", ko: "미용실, 퍼스널 컬러, 인기 로컬 식당 — 한국 번호가 없나요? 알려 주시면 현지인이 도와 드려요. 시험 기간엔 무료예요.", ja: "美容室、パーソナルカラー、人気の地元の店 — 韓国の電話番号がない？ 教えてください、地元の人が手伝います。テスト期間中は無料。", zh: "美发店、个人色彩诊断、热门本地餐厅 — 没有韩国手机号？告诉我们，当地人来帮忙。测试期间免费。", tw: "美髮店、個人色彩診斷、熱門在地餐廳 — 沒有韓國手機號？告訴我們，當地人來幫忙。測試期間免費。" },
+  cta: { en: "Ask for booking help", ko: "예약 도움 신청", ja: "予約の手伝いを頼む", zh: "申请预约帮忙", tw: "申請預約幫忙" },
+  intro: { en: "Many Korean shops only take bookings with a Korean phone number or through Korean apps. Tell us what you want to book. A local reads every request and replies by email within 2 days: either how to book it yourself, or whether we can help. Free while we test — we never ask for payment here.", ko: "한국 가게는 한국 번호나 한국 앱으로만 예약받는 곳이 많아요. 무엇을 예약하고 싶은지 알려 주세요. 현지인이 하나하나 읽고 2일 안에 이메일로 답해요: 직접 예약하는 방법, 또는 우리가 도와 드릴 수 있는지. 시험 기간엔 무료이고, 여기서 돈을 받지 않아요.", ja: "韓国のお店は、韓国の電話番号や韓国のアプリでしか予約できないことが多いです。予約したいものを教えてください。地元の人がすべて読み、2日以内にメールで返信します：自分で予約する方法か、手伝えるかどうか。テスト期間中は無料、ここで支払いを求めることはありません。", zh: "很多韩国店只接受韩国手机号或韩国App预约。告诉我们你想预约什么。当地人会逐条阅读，2天内用邮件回复：教你自己预约的方法，或告诉你我们能否帮忙。测试期间免费，这里绝不收费。", tw: "很多韓國店只接受韓國手機號或韓國App預約。告訴我們你想預約什麼。當地人會逐條閱讀，2天內用信件回覆：教你自己預約的方法，或告訴你我們能否幫忙。測試期間免費，這裡絕不收費。" },
+  what: { en: "What do you want to book?", ko: "무엇을 예약할까요?", ja: "何を予約しますか？", zh: "想预约什么？", tw: "想預約什麼？" },
+  kinds: { en: "Hair salon|Personal color test|Makeup|Popular restaurant|One-day class (cooking, K-pop dance…)|Photo shoot|Something else", ko: "미용실|퍼스널 컬러 진단|메이크업|인기 식당|원데이 클래스(요리·K-팝 댄스…)|스냅 촬영|그 밖에", ja: "美容室|パーソナルカラー診断|メイク|人気のお店|ワンデークラス（料理・K-POPダンス…）|スナップ撮影|その他", zh: "美发店|个人色彩诊断|化妆|热门餐厅|一日课程（料理、K-pop舞蹈…）|旅拍|其他", tw: "美髮店|個人色彩診斷|化妝|熱門餐廳|一日課程（料理、K-pop舞蹈…）|旅拍|其他" },
+  where: { en: "Area or shop name (if you know it)", ko: "지역이나 가게 이름 (알면)", ja: "エリアや店名（わかれば）", zh: "地区或店名（知道的话）", tw: "地區或店名（知道的話）" },
+  when: { en: "Date you want", ko: "원하는 날짜", ja: "希望日", zh: "想要的日期", tw: "想要的日期" },
+  people: { en: "How many people", ko: "몇 명", ja: "人数", zh: "几位", tw: "幾位" },
+  more: { en: "Anything else (time, budget, language, style…)", ko: "그 밖에 (시간·예산·언어·스타일…)", ja: "その他（時間・予算・言語・スタイル…）", zh: "其他（时间、预算、语言、风格…）", tw: "其他（時間、預算、語言、風格…）" },
+  email: { en: "Your email (so we can reply)", ko: "이메일 (답장받을 곳)", ja: "メール（返信先）", zh: "邮箱（用来回复）", tw: "信箱（用來回覆）" },
+  send: { en: "Send request", ko: "신청 보내기", ja: "申し込む", zh: "提交申请", tw: "送出申請" },
+  note: { en: "We only use your email to reply about this request. Medical procedures are not included.", ko: "이메일은 이 신청 답장에만 써요. 의료 시술은 도와 드리지 않아요.", ja: "メールはこの申し込みの返信にだけ使います。医療施術は対象外です。", zh: "邮箱只用于回复本次申请。不包括医疗项目。", tw: "信箱只用於回覆本次申請。不包括醫療項目。" },
+  thanks: { en: "Got it! A local will email you within 2 days.", ko: "받았어요! 현지인이 2일 안에 이메일로 답해요.", ja: "受け付けました！ 2日以内に地元の人からメールが届きます。", zh: "收到！当地人会在2天内给你发邮件。", tw: "收到！當地人會在2天內寄信給你。" }
+} as const;
+function bookPage(lang: Lang): HTMLElement {
+  const k = L5of(lang), tx = (o: Record<string, string>) => o[k] ?? o.en;
+  const kinds = tx(BOOK_TXT.kinds).split("|"), kindsEn = BOOK_TXT.kinds.en.split("|");
+  let picked = -1;
+  const chips = h("div", { class: "book-kinds", role: "group" });
+  kinds.forEach((label, i) => { const b = h("button", { type: "button", class: "book-kind" }, label) as HTMLButtonElement;
+    b.addEventListener("click", () => { picked = i; chips.querySelectorAll(".book-kind").forEach((x, j) => x.classList.toggle("on", j === i)); }); chips.append(b); });
+  const where = h("input", { id: "bk-where", type: "text", maxlength: "200" }) as HTMLInputElement;
+  const when = h("input", { id: "bk-when", type: "date" }) as HTMLInputElement;
+  const people = h("input", { id: "bk-people", type: "number", min: "1", max: "20", value: "1" }) as HTMLInputElement;
+  const more = h("textarea", { id: "bk-more", rows: "3", maxlength: "1500" }) as HTMLTextAreaElement;
+  const email = h("input", { id: "bk-email", type: "email", required: "", autocomplete: "email", placeholder: "name@example.com" }) as HTMLInputElement;
+  const msg = h("p", { class: "ask-msg", role: "status" });
+  const btn = h("button", { type: "submit", class: "hf-btn ask-send" }, tx(BOOK_TXT.send)) as HTMLButtonElement;
+  const form = h("form", { class: "ask-form" },
+    h("label", {}, tx(BOOK_TXT.what), h("b", { "aria-hidden": "true" }, " *")), chips,
+    h("label", { for: "bk-where" }, tx(BOOK_TXT.where)), where,
+    h("div", { class: "book-row" }, h("div", {}, h("label", { for: "bk-when" }, tx(BOOK_TXT.when)), when), h("div", {}, h("label", { for: "bk-people" }, tx(BOOK_TXT.people)), people)),
+    h("label", { for: "bk-more" }, tx(BOOK_TXT.more)), more,
+    h("label", { for: "bk-email" }, tx(BOOK_TXT.email), h("b", { "aria-hidden": "true" }, " *")), email,
+    btn, msg, h("p", { class: "fine" }, tx(BOOK_TXT.note))) as HTMLFormElement;
+  const done = h("div", { class: "ask-done", hidden: "" }, h("p", { class: "ask-ok" }, "✅ " + tx(BOOK_TXT.thanks)), h("a", { class: "hf-btn o", href: "#/" }, "🏠 Home"));
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (picked < 0) { msg.textContent = tx(BOOK_TXT.what); chips.scrollIntoView({ block: "center" }); return; }
+    if (!email.value.trim()) { email.focus(); return; }
+    btn.disabled = true; msg.textContent = "";
+    const text = ["[BOOKING HELP]", "kind: " + kindsEn[picked], "where: " + (where.value.trim() || "-"), "people: " + (people.value || "1"), "lang: " + lang, "more: " + (more.value.trim() || "-")].join("\n");
+    const body = new URLSearchParams({ "entry.833267821": text, "entry.1417007659": email.value.trim() });
+    if (when.value) { const [y, m, d] = when.value.split("-"); body.set("entry.1775765153_year", y); body.set("entry.1775765153_month", String(+m)); body.set("entry.1775765153_day", String(+d)); }
+    try {
+      await fetch(ASK_URL.replace(/viewform$/, "formResponse"), { method: "POST", mode: "no-cors", body });
+      form.hidden = true; done.hidden = false;
+      countEvent("book-sent-" + kindsEn[picked].split(" ")[0].toLowerCase(), "Booking help sent");
+    } catch { msg.textContent = tx(ASK_TXT.fail); }
+    btn.disabled = false;
+  });
+  return h("main", { class: "hf ask" }, h("div", { class: "ask-wrap" },
+    h("figure", { class: "hf-media ask-hero" }, h("img", { src: spotImg("seongsu"), alt: "", loading: "eager" })),
+    h("section", { class: "hf-card ask-card" }, h("div", { class: "hf-h" }, "🙋 " + tx(BOOK_TXT.title)), h("p", {}, tx(BOOK_TXT.intro)), form, done)));
 }
 
 /* ---------- S2 분할 화면 ---------- */
@@ -771,6 +832,7 @@ function render() {
     case "start": view = start(lang); break;
     case "cards": view = cards(lang); break;
     case "ask": view = askPage(lang); break;
+    case "book": view = bookPage(lang); break;
     default: view = airport(lang, r.area);
   }
   app.classList.add("dark-app");
