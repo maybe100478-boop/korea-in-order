@@ -71,6 +71,7 @@ input[type=number]{ width:110px; background:#fff; color:var(--ink); border:1px s
   </div>
   <div class="box map"><svg id="svg"></svg><div class="chips" id="chips"></div></div>
   <div class="box plan" id="plan"></div>
+  <button class="idk" id="shareImg" style="margin:0 0 12px;border-style:solid"></button>
   <p class="fine" id="fine"></p>
   <p class="fine"><a href="/guide/">Seoul guides</a> · <a href="/seoul-itinerary/">7-day Seoul plan</a> · <a href="/first-time-korea-faq/">First-time FAQ</a></p>
 </div>
@@ -250,7 +251,34 @@ input[type=number]{ width:110px; background:#fff; color:var(--ink); border:1px s
         h += '<div class="leg"><span class="badge">' + (i + 1) + '</span><span class="t"><b>' + CITY[k][L][0] + '</b> <span class="days">' + t.day(a, b) + '</span><small>' + CITY[k][L][1] + '</small>' + (mixLine(nn) ? '<span class="mix">' + t.mix(mixLine(nn)) + ({ ko: '칸', ja: 'コマ', zh: '个时段', tw: '個時段' }[L] || ' slots') + '</span>' : '') + '</span><span class="nights"><button data-k="' + k + '" data-d="-1">−</button><b>' + t.nights(nn) + '</b><button data-k="' + k + '" data-d="1">+</button></span></div>'; });
       h += '<div class="move">✈ ' + t.home + ' · ' + AIR[st.dep][L] + '</div>'; }
     $('plan').innerHTML = h;
+    var SV = { en: '📷 Save my route as an image', ko: '📷 내 동선 이미지로 저장', ja: '📷 ルートを画像で保存', zh: '📷 把路线保存为图片', tw: '📷 把路線儲存為圖片' };
+    $('shareImg').textContent = SV[L] || SV.en; $('shareImg').style.display = seq.length ? '' : 'none';
+    $('shareImg').onclick = function(){ shareImage(seq, n, t); };
     [].forEach.call($('plan').querySelectorAll('.nights button'), function(b){ b.onclick = function(){ var k = b.dataset.k, cur = n[k] + (+b.dataset.d); if (cur < 1) return; st.fix[k] = cur; save(); draw(); }; });
+  }
+  // 동선을 그림 한 장으로 (친구·가족에게 보내기, 12-26 회의)
+  function shareImage(seq, n, t){
+    try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path: 'route-share-image', title: 'route-share-image', event: true }); } catch (e) {}
+    var src = $('svg'), cl = src.cloneNode(true), a = src.querySelectorAll('*'), b = cl.querySelectorAll('*');
+    for (var i = 0; i < a.length; i++) { var cs = getComputedStyle(a[i]); ['fill', 'stroke', 'stroke-width', 'stroke-dasharray', 'opacity', 'font', 'paint-order'].forEach(function(p){ b[i].style.setProperty(p, cs.getPropertyValue(p)); }); }
+    var vb = MAP.viewBox.split(/\s+/).map(Number); cl.setAttribute('xmlns', NS); cl.setAttribute('width', vb[2]); cl.setAttribute('height', vb[3]);
+    var img = new Image(); img.onload = function(){
+      var W = 1080, cs = getComputedStyle(document.body), lines = [];
+      seq.forEach(function(k, i){ if (i > 0) { var mv = (k === 'jeju' || seq[i - 1] === 'jeju') ? '✈ ' + t.fly : (trainLine(seq[i - 1], k) || busLine(seq[i - 1], k)).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); if (mv) lines.push(['m', mv]); } lines.push(['c', (i + 1) + '  ' + CITY[k][L][0] + '  ·  ' + t.nights(n[k])]); });
+      var mapH = Math.round(W * 0.8 * vb[3] / vb[2]), H = 150 + mapH + 40 + lines.length * 52 + 110;
+      var cv = document.createElement('canvas'); cv.width = W; cv.height = H; var c = cv.getContext('2d');
+      c.fillStyle = cs.getPropertyValue('--bg') || '#dae0e6'; c.fillRect(0, 0, W, H);
+      c.fillStyle = cs.getPropertyValue('--ink') || '#1c1c1c'; c.font = '800 54px system-ui, sans-serif'; c.fillText(t.plan(st.days), 60, 100);
+      c.drawImage(img, W * 0.1, 140, W * 0.8, mapH);
+      var y = 140 + mapH + 70;
+      lines.forEach(function(l){ c.font = l[0] === 'c' ? '700 38px system-ui, sans-serif' : '400 28px system-ui, sans-serif'; c.fillStyle = l[0] === 'c' ? (cs.getPropertyValue('--ink') || '#1c1c1c') : (cs.getPropertyValue('--soft') || '#576f76');
+        var s = l[1]; while (c.measureText(s).width > W - 120 && s.length > 4) s = s.slice(0, -2); if (s !== l[1]) s += '…'; c.fillText(s, 60, y); y += 52; });
+      c.fillStyle = cs.getPropertyValue('--accent') || '#0079d3'; c.font = '700 30px system-ui, sans-serif'; c.fillText('koreainorder.com/plan-route', 60, H - 50);
+      cv.toBlob(function(bl){ var file = new File([bl], 'korea-route.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file] }).catch(function(){});
+        else { var u = URL.createObjectURL(bl), ln = document.createElement('a'); ln.href = u; ln.download = 'korea-route.png'; document.body.appendChild(ln); ln.click(); ln.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 3000); } }, 'image/png');
+    };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(cl));
   }
   function drawWhy(t){
     $('whyH').textContent = t.whyH; $('whyP').textContent = t.whyP; $('idk').textContent = t.idk; $('idk').classList.toggle('on', st.idk);
