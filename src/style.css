@@ -592,3 +592,7 @@ body.dark-body { background: #dae0e6; background-image: none; }
 .ask-done { padding: 6px 0 12px; }
 .ask-ok { font-size: 16px !important; font-weight: 700; }
 @media (min-width: 960px) { .ask-hero img { height: 260px; } }
+.page-hero { margin: 0 0 14px; }
+.page-hero img { height: 180px; }
+@media (min-width: 960px) { .page-hero img { height: 260px; } }
+.choice .badge, .badge { color: #fff !important; }

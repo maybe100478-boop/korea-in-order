@@ -187,6 +187,13 @@ function askPage(lang: Lang): HTMLElement {
       h("section", { class: "hf-card ask-card" }, h("div", { class: "hf-h" }, "💬 " + tx(ASK_TXT.title)), h("p", {}, tx(ASK_TXT.intro)), form, done)));
 }
 
+/** 12-26 유진님: 서브 화면에도 사진 — 화면 맨 위 사진 1장 (자유 라이선스, 출처 표기) */
+function pageHero(id: string): HTMLElement {
+  const c = creditOf(id);
+  return h("figure", { class: "hf-media page-hero" }, h("img", { src: spotImg(id), alt: "", loading: "eager" }),
+    c ? h("figcaption", {}, h("a", { href: c.page, target: "_blank", rel: "noopener" }, `Photo: ${(c.artist || "Wikimedia Commons").split("\n")[0]} · ${c.license}`)) : null);
+}
+
 /* ---------- S2 분할 화면 ---------- */
 
 /** 태극 무늬 (빨강·파랑 두 물결). 아주 연하게 깔기만 한다 */
@@ -322,7 +329,7 @@ function length(lang: Lang): HTMLElement {
       h("span", { class: "arrow", "aria-hidden": "true" }, "→")));
   }
   return h("main", { class: "page" },
-    h("div", { class: "page-top" }, h("h1", {}, t(lang, "s3.title")), h("p", { class: "body" }, t(lang, "s3.body"))),
+    h("div", { class: "page-top" }, pageHero("hwaseong"), h("h1", {}, t(lang, "s3.title")), h("p", { class: "body" }, t(lang, "s3.body"))),
     h("div", { class: "page-foot" }, list, h("p", { class: "hint" }, t(lang, "s3.hint")), customLength(lang)));
 }
 
@@ -587,6 +594,7 @@ function airport(lang: Lang, areaId?: string): HTMLElement {
   const termNote = term === "t2" ? h("p", { class: "box caution small" }, t(lang, "s6.t2_bus"))
     : term === "unsure" ? h("p", { class: "hint left" }, t(lang, "s6.unsure_note")) : null;
   const top = h("div", { class: "page-top" },
+    pageHero("airport"),
     crumb(lang, t(lang, "page.airport")),
     h("h1", {}, t(lang, "s6.title")),
     h("p", { class: "label" }, t(lang, "s6.terminal_q")), chips, termNote,
@@ -691,7 +699,7 @@ function start(lang: Lang): HTMLElement {
     forget.after(ask);
   });
   return h("main", { class: "page first-steps" },
-    h("div", { class: "page-top" }, crumb(lang, t(lang, "page.start")), h("h1", {}, t(lang, "s7.title")), h("p", { class: "body" }, t(lang, "s7.sub"))),
+    h("div", { class: "page-top" }, pageHero("namsan"), crumb(lang, t(lang, "page.start")), h("h1", {}, t(lang, "s7.title")), h("p", { class: "body" }, t(lang, "s7.sub"))),
     // 출발 전에 (2026-: 전자입국신고서 의무) · 미리 깔 앱 — 다른 여행 앱들이 꼭 말하는 것
     h("section", { class: "fs-block" }, h("h2", {}, t(lang, "s7.before_title")),
       h("p", { class: "box next small" }, "📶 " + t(lang, "s7.offline")),
