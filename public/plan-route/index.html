@@ -102,7 +102,8 @@ input[type=number]{ width:110px; background:#fff; color:var(--ink); border:1px s
   var BUS = { 'seoul-sokcho': [140, 50, 'Seoul Express Bus Terminal', 'Sokcho', '서울경부 터미널', '속초 터미널'], 'seoul-tongyeong': [250, 15, 'Seoul Express Bus Terminal', 'Tongyeong', '서울경부 터미널', '통영 터미널'],
     // 시외버스: 티머니 시외버스 공식 운행정보(txbus.t-money.co.kr), 2026-12-28 월요일 기준(12-26 확인) — 직행 약 1시간, 돌아가는 편은 1:32~1:46
     'gangneung-sokcho': [60, 20, 'Gangneung Intercity Bus Terminal', 'Sokcho', '강릉시외버스터미널', '속초', 'i'],
-    'sokcho-gangneung': [60, 22, 'Sokcho', 'Gangneung Intercity Bus Terminal', '속초', '강릉시외버스터미널', 'i'] };
+    'sokcho-gangneung': [60, 22, 'Sokcho', 'Gangneung Intercity Bus Terminal', '속초', '강릉시외버스터미널', 'i'],
+    'busan-tongyeong': [144, 25, 'Busan Seobu (Sasang) Terminal', 'Tongyeong', '부산서부(사상) 터미널', '통영', 'i'], 'tongyeong-busan': [91, 31, 'Tongyeong', 'Busan Seobu (Sasang) Terminal', '통영', '부산서부(사상) 터미널', 'i'] };
   var hm = function(x){ return Math.floor(x / 60) + ':' + ('0' + (x % 60)).slice(-2); };
   var trainLine = function(a, b){ var r = TRAIN[a + '-' + b] || TRAIN[b + '-' + a]; if (!r) return ''; var fw = !!TRAIN[a + '-' + b], s1 = L === 'ko' ? r[fw ? 5 : 6] : r[fw ? 3 : 4], s2 = L === 'ko' ? r[fw ? 6 : 5] : r[fw ? 4 : 3];
     return '<div class="move">🚄 KTX ' + s1 + ' → ' + s2 + ' · ' + hm(r[0]) + (r[1] > r[0] ? '–' + hm(r[1]) : '') + ({ ko: ' · 하루 ' + r[2] + '편', ja: ' · 1日 ' + r[2] + '本', zh: ' · 每天 ' + r[2] + ' 班', tw: ' · 每天 ' + r[2] + ' 班' }[L] || ' · ' + r[2] + ' trains a day') + '</div>'; };
