@@ -6,7 +6,7 @@
 import { AREAS, naverUrl, type Area } from "../data/areas";
 import { ALT_DAYS, DAYS, planIds, type Day } from "../data/course";
 import { STAYS, STAY_CHECKED, stayHref } from "../data/stay";
-import { CHECKED, DEPART_TABLE, ASK_URL, GIMPO, PALACE, SEOUL_SKY, GUARD, usd, won } from "../data/facts";
+import { CHECKED, DEPART_TABLE, GIMPO, PALACE, SEOUL_SKY, GUARD, usd, won } from "../data/facts";
 import { t, type Key } from "../i18n";
 import { hotelHref, HOTEL, offer } from "../data/affiliates";
 import { creditOf, spotImg, spotsFor } from "../data/spots";
@@ -276,7 +276,7 @@ function faqPage(L: PL): Page {
 ${body}
 <h2>${X(L, "Still stuck? Ask a local", "それでも迷ったら、現地の人に聞いてください", "还有疑问？问问当地人")}</h2>
 <p>${X(L, "Someone who lives in Korea reads every question. The common ones become answers on this page.", "韓国に住む人がすべての質問を読みます。よくある質問はこのページで答えになります。", "住在韩国的人会读每一个问题。常见的问题会变成这一页的答案。")}</p>
-<p><a href="${ASK_URL}" target="_blank" rel="noopener">${X(L, "Ask your question →", "質問を送る →", "提交你的问题 →")}</a></p>
+<p><a href="${up(pre(L) + key)}#/${L}/ask">${X(L, "Ask your question →", "質問を送る →", "提交你的问题 →")}</a></p>
 <a class="btn wide" href="${up(pre(L) + key)}#/${L}">${X(L, "Show me the 7-day plan →", "7日間のプランを見る →", "查看7天行程 →")}</a>`);
 }
 

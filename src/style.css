@@ -576,3 +576,19 @@ body.dark-body { background: #dae0e6; background-image: none; }
 .home.brandlink i { width: 28px; height: 28px; border-radius: 50%; background: #b3261e; color: #fff; display: grid; place-items: center; font-style: normal; font-size: 14px; }
 .bar.tabs .home.brandlink span { display: none; }
 @media (min-width: 700px) { .bar.tabs .home.brandlink span { display: inline; } }
+/* 12-26: 현지인에게 묻기 — 우리 디자인 폼 */
+
+.ask-wrap { max-width: 680px; margin: 14px auto 0; padding: 0 12px; }
+.ask-hero img { height: 180px; }
+.ask-card p { font-size: 15px; }
+.ask-form { padding: 4px 12px 10px; display: flex; flex-direction: column; }
+.ask-form label { font-weight: 700; font-size: 14px; margin: 12px 0 6px; }
+.ask-form label b { color: #b3261e; }
+.ask-form textarea, .ask-form input { font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid #ccc; border-radius: 10px; background: #f6f7f8; width: 100%; }
+.ask-form textarea:focus, .ask-form input:focus { outline: none; border-color: #0079d3; background: #fff; box-shadow: 0 0 0 3px rgba(0,121,211,.15); }
+.ask-send { width: 100% !important; margin: 16px 0 6px !important; font-size: 16px !important; padding: 13px !important; }
+.ask-send:disabled { opacity: .6; }
+.ask-msg { color: #b3261e; font-size: 14px; margin: 4px 0 !important; }
+.ask-done { padding: 6px 0 12px; }
+.ask-ok { font-size: 16px !important; font-weight: 700; }
+@media (min-width: 960px) { .ask-hero img { height: 260px; } }

@@ -15,7 +15,7 @@
 import { isLang, type Lang } from "./i18n";
 import type { Side } from "./memory";
 
-export type Screen = "intro" | "split" | "length" | "course" | "day" | "route" | "plan" | "saved" | "deeper" | "airport" | "start" | "cards";
+export type Screen = "intro" | "split" | "length" | "course" | "day" | "route" | "plan" | "saved" | "deeper" | "airport" | "start" | "cards" | "ask";
 
 export type Route = { screen: Screen; lang: Lang | null; days?: number; day?: number; area?: string; query?: string };
 
@@ -34,7 +34,7 @@ export function parse(hash: string): Route {
   }
   if (a === "airport") return b ? { screen: "airport", lang, area: b } : { screen: "airport", lang };
   if (a === "plan") return { screen: "plan", lang, query };
-  if (a === "route" || a === "saved" || a === "deeper" || a === "start" || a === "cards") return { screen: a, lang };
+  if (a === "route" || a === "saved" || a === "deeper" || a === "start" || a === "cards" || a === "ask") return { screen: a, lang };
   return { screen: "split", lang };
 }
 

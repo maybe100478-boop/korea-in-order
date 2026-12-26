@@ -107,7 +107,7 @@ function homeFeed(L: Lang, choose: (id: Lang) => void): HTMLElement {
   navPlan.addEventListener("click", () => choose(L));
   const nav = h("nav", { class: "hf-nav", "aria-label": "Menu" },
     h("a", { class: "hf-nav-a on", href: "#top" }, "🏠 ", tx(NAV_TXT.home)), navPlan,
-    h("a", { class: "hf-nav-a", href: ASK_URL, target: "_blank", rel: "noopener" }, "💬 ", tx(HOME_TEXT.ask)),
+    h("a", { class: "hf-nav-a", href: `#/${L}/ask` }, "💬 ", tx(HOME_TEXT.ask)),
     h("div", { class: "hf-nav-h" }, tx(NAV_TXT.topics)),
     ...HOME_CARDS.map(c => h("a", { class: "hf-nav-a", href: "#q-" + c.id }, h("i", { class: `hf-dot f-${c.id}` }), tx(c.flair))),
     h("div", { class: "hf-nav-h" }, tx(NAV_TXT.guides)),
@@ -121,7 +121,7 @@ function homeFeed(L: Lang, choose: (id: Lang) => void): HTMLElement {
     h("div", { class: "hf-main" },
       nav,
       h("aside", { class: "hf-side" },
-        h("div", { class: "hf-card" }, h("div", { class: "hf-h" }, tx(HOME_TEXT.about)), h("p", {}, tx(HOME_TEXT.aboutBody)), plan, h("a", { class: "hf-btn o", href: ASK_URL, target: "_blank", rel: "noopener" }, tx(HOME_TEXT.ask))),
+        h("div", { class: "hf-card" }, h("div", { class: "hf-h" }, tx(HOME_TEXT.about)), h("p", {}, tx(HOME_TEXT.aboutBody)), plan, h("a", { class: "hf-btn o", href: `#/${L}/ask` }, tx(HOME_TEXT.ask))),
         h("div", { class: "hf-card rules" }, h("div", { class: "hf-h" }, tx(HOME_TEXT.rules)), h("ol", {}, h("li", {}, tx(HOME_TEXT.r1)), h("li", {}, tx(HOME_TEXT.r2)), h("li", {}, tx(HOME_TEXT.r3)), h("li", {}, tx(HOME_TEXT.r4))))),
       h("div", { class: "hf-feed" }, ...cards,
         h("section", { class: "hf-card", id: "about" }, h("div", { class: "hf-h" }, tx(HOME_TEXT.who)), h("p", {}, tx(HOME_TEXT.who1)), h("p", {}, tx(HOME_TEXT.who2)), h("p", {}, tx(HOME_TEXT.who3))),
@@ -137,6 +137,55 @@ const NAV_TXT = {
   topics: { en: "TOPICS", ko: "주제", ja: "トピック", zh: "话题", tw: "話題" },
   guides: { en: "GUIDES", ko: "안내서", ja: "ガイド", zh: "指南", tw: "指南" }
 } as const;
+
+/* ---------- 현지인에게 묻기 (12-26 유진님: 구글 폼처럼 보이지 않게 우리 디자인으로 — 받는 곳은 그대로 구글 폼) ---------- */
+const ASK_TXT = {
+  title: { en: "Ask a local", ko: "현지인에게 묻기", ja: "地元の人に聞く", zh: "问问当地人", tw: "問問當地人" },
+  intro: { en: "First time in Korea? Ask anything about your trip. A local living in Korea reads every question. Common ones become answers on this site.", ko: "한국이 처음이세요? 여행에 대해 무엇이든 물어보세요. 한국에 사는 사람이 질문을 하나하나 읽어요. 자주 나오는 질문은 이 사이트의 답이 돼요.", ja: "はじめての韓国？ 旅のことを何でも聞いてください。韓国に住む人がすべての質問を読みます。よくある質問はこのサイトの答えになります。", zh: "第一次来韩国？关于旅行什么都可以问。住在韩国的人会读每一个问题。常见的问题会变成本站的答案。", tw: "第一次來韓國？關於旅行什麼都可以問。住在韓國的人會讀每一個問題。常見的問題會變成本站的答案。" },
+  q: { en: "Your question", ko: "질문", ja: "質問", zh: "你的问题", tw: "你的問題" },
+  qph: { en: "e.g. I land at 9 p.m. at T2. Can I still get to Hongdae by train?", ko: "예: 밤 9시에 2터미널 도착이에요. 홍대까지 기차로 갈 수 있나요?", ja: "例：夜9時に第2ターミナル着。弘大まで電車で行けますか？", zh: "例：晚上9点到2号航站楼，还能坐火车去弘大吗？", tw: "例：晚上9點到2號航廈，還能搭火車去弘大嗎？" },
+  when: { en: "When is your trip? (optional)", ko: "여행 날짜 (선택)", ja: "旅行の日付（任意）", zh: "旅行日期（可不填）", tw: "旅行日期（可不填）" },
+  email: { en: "Your email, if you want a personal reply (optional)", ko: "따로 답장을 원하면 이메일 (선택)", ja: "個別に返信がほしい場合のメール（任意）", zh: "想要单独回复的话，留下邮箱（可不填）", tw: "想要單獨回覆的話，留下信箱（可不填）" },
+  send: { en: "Send my question", ko: "질문 보내기", ja: "質問を送る", zh: "发送问题", tw: "送出問題" },
+  note: { en: "We only use your email to reply. Questions may be shared on the site without your name or email.", ko: "이메일은 답장에만 써요. 질문은 이름·이메일 없이 사이트에 소개될 수 있어요.", ja: "メールは返信にだけ使います。質問は名前・メールなしでサイトに載ることがあります。", zh: "邮箱只用于回复。问题可能会在不显示姓名和邮箱的情况下出现在网站上。", tw: "信箱只用於回覆。問題可能會在不顯示姓名和信箱的情況下出現在網站上。" },
+  thanks: { en: "Thank you! A local will read it. Common questions become answers on the home page.", ko: "고마워요! 현지인이 꼭 읽어요. 자주 나오는 질문은 첫 화면의 답이 돼요.", ja: "ありがとうございます！地元の人が必ず読みます。よくある質問はトップページの答えになります。", zh: "谢谢！当地人一定会读。常见问题会变成首页的答案。", tw: "謝謝！當地人一定會讀。常見問題會變成首頁的答案。" },
+  again: { en: "Ask another question", ko: "질문 하나 더", ja: "もう一つ質問する", zh: "再问一个", tw: "再問一個" },
+  fail: { en: "Could not send. Check your connection and try again.", ko: "보내지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.", ja: "送信できませんでした。接続を確認してもう一度。", zh: "没能发送。请检查网络后再试。", tw: "沒能送出。請檢查網路後再試。" }
+} as const;
+function askPage(lang: Lang): HTMLElement {
+  const k = L5of(lang), tx = (o: Record<string, string>) => o[k] ?? o.en;
+  const q = h("textarea", { id: "ask-q", rows: "5", required: "", maxlength: "2000", placeholder: tx(ASK_TXT.qph) }) as HTMLTextAreaElement;
+  const when = h("input", { id: "ask-when", type: "date" }) as HTMLInputElement;
+  const email = h("input", { id: "ask-email", type: "email", autocomplete: "email", placeholder: "name@example.com" }) as HTMLInputElement;
+  const msg = h("p", { class: "ask-msg", role: "status" });
+  const btn = h("button", { type: "submit", class: "hf-btn ask-send" }, tx(ASK_TXT.send)) as HTMLButtonElement;
+  const form = h("form", { class: "ask-form" },
+    h("label", { for: "ask-q" }, tx(ASK_TXT.q), h("b", { "aria-hidden": "true" }, " *")), q,
+    h("label", { for: "ask-when" }, tx(ASK_TXT.when)), when,
+    h("label", { for: "ask-email" }, tx(ASK_TXT.email)), email,
+    btn, msg, h("p", { class: "fine" }, tx(ASK_TXT.note))) as HTMLFormElement;
+  const done = h("div", { class: "ask-done", hidden: "" }, h("p", { class: "ask-ok" }, "✅ " + tx(ASK_TXT.thanks)),
+    h("button", { type: "button", class: "hf-btn o" }, tx(ASK_TXT.again)), h("a", { class: "hf-btn", href: "#/" }, "🏠 " + tx({ en: "Back to home", ko: "첫 화면으로", ja: "トップへ", zh: "回首页", tw: "回首頁" })));
+  done.querySelector("button")!.addEventListener("click", () => { form.reset(); done.hidden = true; form.hidden = false; q.focus(); });
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (!q.value.trim()) { q.focus(); return; }
+    btn.disabled = true; msg.textContent = "";
+    const body = new URLSearchParams({ "entry.833267821": q.value.trim() });
+    if (when.value) { const [y, m, d] = when.value.split("-"); body.set("entry.1775765153_year", y); body.set("entry.1775765153_month", String(+m)); body.set("entry.1775765153_day", String(+d)); }
+    if (email.value.trim()) body.set("entry.1417007659", email.value.trim());
+    try {
+      await fetch(ASK_URL.replace(/viewform$/, "formResponse"), { method: "POST", mode: "no-cors", body });
+      form.hidden = true; done.hidden = false;
+      (window as unknown as { goatcounter?: { count: (o: object) => void } }).goatcounter?.count({ path: "ask-sent", title: "Ask a local sent", event: true });
+    } catch { msg.textContent = tx(ASK_TXT.fail); }
+    btn.disabled = false;
+  });
+  return h("main", { class: "hf ask" },
+    h("div", { class: "ask-wrap" },
+      h("figure", { class: "hf-media ask-hero" }, h("img", { src: spotImg("bukchon"), alt: "", loading: "eager" })),
+      h("section", { class: "hf-card ask-card" }, h("div", { class: "hf-h" }, "💬 " + tx(ASK_TXT.title)), h("p", {}, tx(ASK_TXT.intro)), form, done)));
+}
 
 /* ---------- S2 분할 화면 ---------- */
 
@@ -653,7 +702,7 @@ function start(lang: Lang): HTMLElement {
     // 「Ask a local」 — 현지인에게 묻기 (구글 폼). 쓸모 먼저: 사람이 무엇을 궁금해하는지 모으는 창구
     h("a", { class: "btn", href: `#/${lang}/cards` }, t(lang, "cards.open")),
     h("section", { class: "fs-block" }, h("h2", {}, t(lang, "ask.title")), h("p", {}, t(lang, "ask.body")),
-      h("a", { class: "btn", href: ASK_URL, target: "_blank", rel: "noopener" }, t(lang, "ask.btn"))),
+      h("a", { class: "btn", href: `#/${lang}/ask` }, t(lang, "ask.btn"))),
     offerCard(lang, "esim"),
     h("section", { class: "fs-block" }, h("h2", {}, t(lang, "s7.apps_title")),
       h("p", {}, t(lang, "s7.app_naver")), h("p", {}, t(lang, "s7.app_papago")), h("p", {}, t(lang, "s7.app_kakaot"))),
@@ -697,6 +746,7 @@ function render() {
     case "day": view = dayPage(lang, r.days ?? 7, r.day ?? 1); break;
     case "start": view = start(lang); break;
     case "cards": view = cards(lang); break;
+    case "ask": view = askPage(lang); break;
     default: view = airport(lang, r.area);
   }
   app.classList.add("dark-app");
