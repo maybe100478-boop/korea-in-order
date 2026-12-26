@@ -86,6 +86,11 @@ input[type=number]{ width:110px; background:#1a2134; color:var(--ink); border:1p
     tongyeong: { p: 'gyeongnam', rec: 1, en: ['Tongyeong', 'Islands and a small harbor.'], ko: ['통영', '섬과 작은 항구.'] },
     jeju: { p: 'jeju', rec: 3, en: ['Jeju', 'A volcanic island. You fly there.'], ko: ['제주', '화산섬. 비행기로 가요.'] }
   };
+  // KTX 시간: 코레일 공식 열차시간표(korail.com, 2026-10-13 게시 파일)에서 「매일」 다니는 열차만 셈 — 가장 빠른 것~보통(가운데 값), 하루 편수. 2026-12-26 확인
+  var TRAIN = { 'seoul-busan': [138, 164, 49, 'Seoul', 'Busan', '서울역', '부산역'], 'seoul-daegu': [98, 115, 50, 'Seoul', 'Dongdaegu', '서울역', '동대구역'], 'seoul-gyeongju': [118, 134, 22, 'Seoul', 'Gyeongju', '서울역', '경주역'], 'daegu-busan': [40, 47, 78, 'Dongdaegu', 'Busan', '동대구역', '부산역'], 'gyeongju-busan': [27, 34, 38, 'Gyeongju', 'Busan', '경주역', '부산역'], 'seoul-jeonju': [88, 103, 18, 'Yongsan', 'Jeonju', '용산역', '전주역'], 'seoul-yeosu': [168, 185, 17, 'Yongsan', 'Yeosu-Expo', '용산역', '여수엑스포역'], 'seoul-gangneung': [111, 123, 14, 'Seoul', 'Gangneung', '서울역', '강릉역'], 'seoul-andong': [114, 116, 10, 'Cheongnyangni', 'Andong', '청량리역', '안동역'] };
+  var hm = function(x){ return Math.floor(x / 60) + ':' + ('0' + (x % 60)).slice(-2); };
+  var trainLine = function(a, b){ var r = TRAIN[a + '-' + b] || TRAIN[b + '-' + a]; if (!r) return ''; var fw = !!TRAIN[a + '-' + b], s1 = L === 'ko' ? r[fw ? 5 : 6] : r[fw ? 3 : 4], s2 = L === 'ko' ? r[fw ? 6 : 5] : r[fw ? 4 : 3];
+    return '<div class="move">🚄 KTX ' + s1 + ' → ' + s2 + ' · ' + hm(r[0]) + (r[1] > r[0] ? '–' + hm(r[1]) : '') + ({ ko: ' · 하루 ' + r[2] + '편', ja: ' · 1日 ' + r[2] + '本', zh: ' · 每天 ' + r[2] + ' 班', tw: ' · 每天 ' + r[2] + ' 班' }[L] || ' · ' + r[2] + ' trains a day') + '</div>'; };
   var INT = {
     kpop: { i: '🎤', en: 'K-pop', ko: 'K-팝', subEn: 'Which artists?', subKo: '어떤 가수?', items: ['BTS', 'SEVENTEEN', 'BLACKPINK', 'Stray Kids', 'TWICE', 'aespa', 'NewJeans', 'ENHYPEN', 'TXT', 'NCT', 'IVE', 'LE SSERAFIM'] },
     food: { i: '🍜', en: 'Food', ko: '음식', subEn: 'What do you want to eat?', subKo: '뭘 먹고 싶어요?', items: { en: ['Korean BBQ', 'Street food', 'Fried chicken', 'Bibimbap', 'Tteokbokki', 'Cold noodles', 'Seafood market', 'Temple food', 'Makgeolli', 'Cafés & desserts'], ko: ['고기 구이', '길거리 음식', '치킨', '비빔밥', '떡볶이', '냉면', '수산시장', '사찰 음식', '막걸리', '카페·디저트'] } },
@@ -101,13 +106,13 @@ input[type=number]{ width:110px; background:#1a2134; color:var(--ink); border:1p
       many: function(c, n){ return c + ' cities for ' + n + ' nights is a lot. Each city needs at least one night — drop a city or add days.'; }, fly: 'fly', to: 'to', home: 'fly home',
       lBud: 'Total budget (whole trip)', lFly: 'Round-trip flights', flyNote: 'Already have tickets? Enter what you paid. Not yet? Enter your best guess — fares change daily, so we never invent an average.', perDay: function(n){ return 'about $' + n + ' a day in Korea'; }, tier: ['Saver — hostels and guesthouses, buses, markets', 'Comfort — mid-range hotels, KTX between cities', 'Treat yourself — nicer hotels, taxis, set-menu dinners'], over: 'Flights take the whole budget. Raise the budget or lower the flight cost.', tierNote: 'Daily-budget levels are our starting suggestion, not official prices. Hotel and train prices will be shown with the date we checked them.',
       whyH: 'What made you want to visit Korea?', whyP: 'Pick one or more. Your trip is built around them.', idk: 'Not sure — just plan my dates', search: 'Search, e.g. a name', mix: function(t){ return 'Your mix here: ' + t; },
-      fine: 'Map: Statistics Korea (KOSTAT) 2013 boundaries via southkorea-maps. Suggested nights are a starting point — change them with + and −. Train and bus times will be added after we check them against official timetables.' },
+      fine: 'Map: Statistics Korea (KOSTAT) 2013 boundaries via southkorea-maps. Suggested nights are a starting point — change them with + and −. KTX times come from the official Korail timetable (checked 2026-12-26, daily trains only). Bus times will be added after we check them.' },
     ko: { h1: '여행 동선 짜기', lead: '가고 싶은 도시를 고르면 순서를 그리고 박 수를 나눠 드려요.', lDays: '여행 길이', lArr: '도착 공항', lDep: '출국 공항', d: function(n){ return n + '일'; },
       none: '지도에서 도시를 눌러 시작하세요.', plan: function(n){ return n + '일 동선'; }, nights: function(n){ return n + '박'; }, day: function(a, b){ return a === b ? a + '일째' : a + '~' + b + '일째'; },
       many: function(c, n){ return n + '박에 ' + c + '개 도시는 많아요. 도시마다 1박은 필요해요 — 도시를 빼거나 날짜를 늘려 주세요.'; }, fly: '비행기', to: '→', home: '출국',
       lBud: '전체 예산 (여행 전체)', lFly: '왕복 비행기 값', flyNote: '표를 이미 샀으면 낸 값을, 아직이면 대략 넣어 주세요. 비행기 값은 날마다 바뀌어서 평균을 지어내지 않아요.', perDay: function(n){ return '한국에서 하루 약 $' + n; }, tier: ['아낌 — 게스트하우스·호스텔, 버스, 시장 밥', '보통 — 중간 호텔, 도시 사이 KTX', '넉넉 — 좋은 호텔, 택시, 코스 저녁'], over: '비행기 값이 예산을 다 써요. 예산을 늘리거나 비행기 값을 줄여 주세요.', tierNote: '하루 예산 단계는 처음 제안이에요(공식 가격 아님). 호텔·기차 값은 확인한 날짜와 함께 보여 드릴게요.',
       whyH: '무엇 때문에 한국에 오고 싶어졌나요?', whyP: '하나 이상 고르세요. 여행이 그걸 중심으로 짜여요.', idk: '잘 모르겠어요 — 날짜만 정해 주세요', search: '검색 (예: 이름)', mix: function(t){ return '이 도시에서: ' + t; },
-      fine: '지도: 통계청(KOSTAT) 2013 행정구역 경계 · southkorea-maps 가공. 박 수는 처음 제안이에요 — + / − 로 바꾸세요. 기차·버스 시간은 공식 시간표로 확인한 뒤 넣을게요.' } };
+      fine: '지도: 통계청(KOSTAT) 2013 행정구역 경계 · southkorea-maps 가공. 박 수는 처음 제안이에요 — + / − 로 바꾸세요. KTX 시간은 코레일 공식 시간표(2026-12-26 확인, 매일 다니는 열차 기준)예요. 버스 시간은 확인한 뒤 넣을게요.' } };
   var L = /^ko/i.test(navigator.language || '') ? 'ko' : 'en';
   var st = { ints: ['kpop', 'food'], subs: { kpop: ['BTS'], food: [] }, w: { kpop: 60, food: 40 }, idk: false, q: {}, budget: 10000, flight: 1500, days: 15, arr: 'ICN', dep: 'ICN', picks: ['seoul', 'gyeongju', 'daegu', 'busan'], fix: {} };
   try { var sv = JSON.parse(localStorage.getItem('kioRoute1') || 'null'); if (sv) st = Object.assign(st, sv); } catch (e) {}
@@ -176,7 +181,7 @@ input[type=number]{ width:110px; background:#1a2134; color:var(--ink); border:1p
     else { h = '<h2>' + t.plan(st.days) + '</h2>' + (seq.length > total ? '<p class="warn">' + t.many(seq.length, total) + '</p>' : '');
       var day = 1;
       seq.forEach(function(k, i){ var nn = n[k], a = day, b = day + nn; day += nn;
-        if (i > 0 && (k === 'jeju' || seq[i - 1] === 'jeju')) h += '<div class="move">✈ ' + t.fly + '</div>';
+        if (i > 0 && (k === 'jeju' || seq[i - 1] === 'jeju')) h += '<div class="move">✈ ' + t.fly + '</div>'; else if (i > 0) h += trainLine(seq[i - 1], k);
         h += '<div class="leg"><span class="badge">' + (i + 1) + '</span><span class="t"><b>' + CITY[k][L][0] + '</b> <span class="days">' + t.day(a, b) + '</span><small>' + CITY[k][L][1] + '</small>' + (mixLine(nn) ? '<span class="mix">' + t.mix(mixLine(nn)) + (L === 'ko' ? '칸' : ' slots') + '</span>' : '') + '</span><span class="nights"><button data-k="' + k + '" data-d="-1">−</button><b>' + t.nights(nn) + '</b><button data-k="' + k + '" data-d="1">+</button></span></div>'; });
       h += '<div class="move">✈ ' + t.home + ' · ' + AIR[st.dep][L] + '</div>'; }
     $('plan').innerHTML = h;
