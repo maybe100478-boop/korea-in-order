@@ -103,8 +103,9 @@ function homeFeed(L: Lang, choose: (id: Lang) => void): HTMLElement {
     h("div", { class: "hf-main" },
       h("aside", { class: "hf-side" },
         h("div", { class: "hf-card" }, h("div", { class: "hf-h" }, tx(HOME_TEXT.about)), h("p", {}, tx(HOME_TEXT.aboutBody)), plan, h("a", { class: "hf-btn o", href: ASK_URL, target: "_blank", rel: "noopener" }, tx(HOME_TEXT.ask))),
-        h("div", { class: "hf-card rules" }, h("div", { class: "hf-h" }, tx(HOME_TEXT.rules)), h("ol", {}, h("li", {}, tx(HOME_TEXT.r1)), h("li", {}, tx(HOME_TEXT.r2)), h("li", {}, tx(HOME_TEXT.r3))))),
+        h("div", { class: "hf-card rules" }, h("div", { class: "hf-h" }, tx(HOME_TEXT.rules)), h("ol", {}, h("li", {}, tx(HOME_TEXT.r1)), h("li", {}, tx(HOME_TEXT.r2)), h("li", {}, tx(HOME_TEXT.r3)), h("li", {}, tx(HOME_TEXT.r4))))),
       h("div", { class: "hf-feed" }, ...cards,
+        h("section", { class: "hf-card", id: "about" }, h("div", { class: "hf-h" }, tx(HOME_TEXT.who)), h("p", {}, tx(HOME_TEXT.who1)), h("p", {}, tx(HOME_TEXT.who2)), h("p", {}, tx(HOME_TEXT.who3))),
         h("p", { class: "fine" }, "📖 ", ...([["guide/", "Guides"], ["ja/guide/", "日本語"], ["zh/guide/", "简体"], ["tw/guide/", "繁體"]] as const).flatMap(([href, label], i) => [i ? " · " : "", h("a", { href }, label)])),
         h("p", { class: "fine" }, t(L, "s1.fares_note")))));
 }

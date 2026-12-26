@@ -95,16 +95,22 @@ export const HOME_CARDS: HomeCard[] = [
 export const guidePre = (lang: Lang) => (lang === "ja" || lang === "zh" || lang === "tw" ? lang + "/" : "");
 export const L5of = (lang: Lang): keyof L5 => (lang === "ko" || lang === "ja" || lang === "zh" || lang === "tw" ? lang : "en");
 
-export const HOME_TEXT: Record<"title" | "sub" | "plan" | "ask" | "rules" | "r1" | "r2" | "r3" | "more" | "about" | "aboutBody", L5> = {
+export const HOME_TEXT: Record<"title" | "sub" | "plan" | "ask" | "rules" | "r1" | "r2" | "r3" | "r4" | "more" | "about" | "aboutBody" | "who" | "who1" | "who2" | "who3", L5> = {
   title: { en: "First trip to Seoul — questions, answered", ko: "서울 첫 여행 — 묻는 것에 답해요", ja: "はじめてのソウル — よくある質問に答えます", zh: "第一次去首尔 — 常见问题解答", tw: "第一次去首爾 — 常見問題解答" },
   sub: { en: "The questions first-timers actually ask, answered with checked facts.", ko: "처음 가는 사람이 실제로 묻는 질문에, 확인한 사실로 답해요.", ja: "はじめての人が実際に聞くことに、確認した事実で答えます。", zh: "第一次去的人真正会问的问题，用核实过的事实回答。", tw: "第一次去的人真正會問的問題，用核實過的事實回答。" },
   plan: { en: "Plan my trip", ko: "내 여행 짜기", ja: "旅行プランを作る", zh: "安排我的旅行", tw: "安排我的旅行" },
   ask: { en: "Ask a local", ko: "물어보기", ja: "地元の人に聞く", zh: "问当地人", tw: "問當地人" },
   rules: { en: "Our rules", ko: "우리 규칙", ja: "わたしたちのルール", zh: "我们的规则", tw: "我們的規則" },
-  r1: { en: "Official sources only. Every fare and opening day has a source and a date.", ko: "공식 자료만. 요금·여는 날마다 출처와 확인 날짜.", ja: "公式資料だけ。料金も開館日も出典と確認日つき。", zh: "只用官方资料。每个票价和开放日都有来源和日期。", tw: "只用官方資料。每個票價和開放日都有來源和日期。" },
+  r1: { en: "Fares and opening days are checked against official sources, with the date we checked.", ko: "요금과 여는 날은 공식 자료로 확인하고, 확인한 날짜를 적어요.", ja: "料金と開館日は公式資料で確認し、確認日を書いています。", zh: "票价和开放日以官方资料核对，并注明核对日期。", tw: "票價和開放日以官方資料核對，並註明核對日期。" },
   r2: { en: "One answer, not 50 options.", ko: "선택지 50개 대신 답 하나.", ja: "50の選択肢ではなく、答えは1つ。", zh: "一个答案，不是50个选项。", tw: "一個答案，不是50個選項。" },
   r3: { en: "Affiliate links are marked.", ko: "제휴 링크는 표시해요.", ja: "アフィリエイトリンクは明記します。", zh: "联盟链接会标明。", tw: "聯盟連結會標明。" },
+  r4: { en: "We don't sell tickets or rooms ourselves.", ko: "표나 숙소를 직접 팔지 않아요.", ja: "チケットや宿を自分たちで販売しません。", zh: "我们自己不卖门票，也不卖住宿。", tw: "我們自己不賣門票，也不賣住宿。" },
   more: { en: "See the full answer", ko: "답 더 보기", ja: "くわしく見る", zh: "看完整回答", tw: "看完整回答" },
   about: { en: "About this guide", ko: "이 안내는", ja: "このガイドについて", zh: "关于本指南", tw: "關於本指南" },
-  aboutBody: { en: "A free plan for your first trip to Seoul: what to do each day, how to get there, what it costs.", ko: "서울 첫 여행을 위한 무료 일정: 날마다 뭘 하고, 어떻게 가고, 얼마 드는지.", ja: "はじめてのソウル旅行のための無料プラン：毎日なにをするか、行き方、費用。", zh: "首尔首次旅行的免费行程：每天做什么、怎么去、花多少钱。", tw: "首爾首次旅行的免費行程：每天做什麼、怎麼去、花多少錢。" }
+  aboutBody: { en: "A free plan for your first trip to Seoul: what to do each day, how to get there, what it costs.", ko: "서울 첫 여행을 위한 무료 일정: 날마다 뭘 하고, 어떻게 가고, 얼마 드는지.", ja: "はじめてのソウル旅行のための無料プラン：毎日なにをするか、行き方、費用。", zh: "首尔首次旅行的免费行程：每天做什么、怎么去、花多少钱。", tw: "首爾首次旅行的免費行程：每天做什麼、怎麼去、花多少錢。" },
+  // 사이트 소개 (12-26 유진님): 제휴 수수료를 받으므로 「수익을 추구하지 않는다」고 쓰지 않는다
+  who: { en: "About Korea in Order", ko: "사이트 소개", ja: "このサイトについて", zh: "关于本站", tw: "關於本站" },
+  who1: { en: "A guide for first-time visitors to Korea. We're not a travel agency, and we don't sell tickets or rooms ourselves.", ko: "한국이 처음인 분들을 위한 안내 사이트예요. 저희는 여행사가 아니고, 표나 숙소를 직접 팔지 않아요.", ja: "はじめて韓国を訪れる人のための案内サイトです。旅行会社ではなく、チケットや宿を自分たちで販売することはありません。", zh: "这是为第一次来韩国的人做的指南网站。我们不是旅行社，自己不卖门票，也不卖住宿。", tw: "這是為第一次來韓國的人做的指南網站。我們不是旅行社，自己不賣門票，也不賣住宿。" },
+  who2: { en: "We check fares, opening days and transport details against official sources such as the Korea Tourism Organization, government agencies and each place's own website, and we note the date we checked. Things can change, so please check again before you go.", ko: "요금, 여는 날, 교통 정보는 한국관광공사, 정부 기관, 각 시설 홈페이지 같은 공식 자료로 확인하고 확인한 날짜를 적어요. 바뀔 수 있으니 가기 전에 한 번 더 확인해 주세요.", ja: "料金・開館日・交通の情報は、韓国観光公社、政府機関、各施設の公式サイトなどの公式資料で確認し、確認日を書いています。変わることがあるので、行く前にもう一度確認してください。", zh: "票价、开放日和交通信息，我们以韩国观光公社、政府机构、各景点官网等官方资料核对，并注明核对日期。信息可能会变，出发前请再确认一次。", tw: "票價、開放日和交通資訊，我們以韓國觀光公社、政府機構、各景點官網等官方資料核對，並註明核對日期。資訊可能會變，出發前請再確認一次。" },
+  who3: { en: "Some booking links are affiliate links: we may earn a small commission, at no extra cost to you. We're independent and not affiliated with the Korean government or the Korea Tourism Organization.", ko: "일부 예약 링크는 제휴 링크라서 저희가 작은 수수료를 받을 수 있지만, 내시는 가격은 같아요. 개인이 운영하는 사이트로, 정부나 한국관광공사와는 관계가 없어요.", ja: "一部の予約リンクはアフィリエイトリンクで、私たちに少額の手数料が入ることがあります（料金は同じです）。個人が運営するサイトで、韓国政府や韓国観光公社とは関係ありません。", zh: "部分预订链接是推广链接，我们可能会得到少量佣金，您支付的价格不变。本站由个人运营，与韩国政府和韩国观光公社没有关系。", tw: "部分預訂連結是推廣連結，我們可能會得到少量佣金，您支付的價格不變。本站由個人營運，與韓國政府和韓國觀光公社沒有關係。" }
 };
