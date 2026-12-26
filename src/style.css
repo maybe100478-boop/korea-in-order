@@ -596,3 +596,5 @@ body.dark-body { background: #dae0e6; background-image: none; }
 .page-hero img { height: 180px; }
 @media (min-width: 960px) { .page-hero img { height: 260px; } }
 .choice .badge, .badge { color: #fff !important; }
+.why7 { margin: 4px auto 10px; max-width: 520px; padding: 8px 12px; border-radius: 10px; background: #f0f7fd; color: #1c1c1c; font-size: 13px; line-height: 1.5; text-align: left; }
+.why7 a { color: #576f76 !important; font-size: 12px; }
