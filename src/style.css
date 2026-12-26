@@ -553,3 +553,26 @@ body.dark-body { background: #dae0e6; background-image: none; }
 @media (min-width: 960px) { .hf-head { padding-left: max(24px, calc((100vw - 1000px) / 2 + 24px)); padding-right: max(24px, calc((100vw - 1000px) / 2 + 24px)); } }
 @media (min-width: 1240px) { .hf-head { padding-left: max(24px, calc((100vw - 1290px) / 2 + 24px)); padding-right: max(24px, calc((100vw - 1290px) / 2 + 24px)); } }
 .f-airport { background: #0079d3; } .f-route { background: #0dd3bb; color: #04332d; }
+/* 12-26: 「내 여행 짜기」 — 사진 + 날짜 칩(3~14일), PC 에서는 앱 화면도 넓게 */
+.s2-hero { margin: 0 0 12px; position: relative; }
+.s2-hero img { display: block; width: 100%; height: 170px; object-fit: cover; border-radius: 10px; }
+.s2-hero figcaption { position: absolute; left: 10px; bottom: 10px; right: 10px; color: #fff; font-weight: 700; font-size: 14px; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
+.dchips-wrap { margin-top: 14px; text-align: center; }
+.dchips-h { font-size: 14px; font-weight: 700; color: #1c1c1c; margin: 0 0 8px; }
+.dchips { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.dchip { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 54px; border: 1px solid #ccc; border-radius: 10px; background: #fff; color: #1c1c1c !important; font-size: 20px; font-weight: 700; line-height: 1.1; text-decoration: none; }
+.dchip small { font-size: 11px; font-weight: 500; color: #576f76; }
+.dchip:hover { border-color: #0079d3; }
+.dchip.on { background: #0079d3; border-color: #0079d3; color: #fff !important; }
+.dchip.on small { color: #e6f1fb; }
+.dchips-note { font-size: 12px; color: #576f76; margin: 10px 4px 6px; line-height: 1.45; }
+@media (min-width: 960px) {
+  #app:not(:has(> .hf)) { max-width: 760px; }
+  .s2-hero img { height: 260px; }
+  .s2.dark .panel.lead { padding: 28px 32px; }
+}
+/* 12-26: 앱 화면 위 막대도 첫 화면처럼 K 로고 (왼쪽) */
+.home.brandlink { width: auto; height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 8px 0 4px; font-size: 15px; font-weight: 700; color: #1c1c1c; white-space: nowrap; }
+.home.brandlink i { width: 28px; height: 28px; border-radius: 50%; background: #b3261e; color: #fff; display: grid; place-items: center; font-style: normal; font-size: 14px; }
+.bar.tabs .home.brandlink span { display: none; }
+@media (min-width: 700px) { .bar.tabs .home.brandlink span { display: inline; } }

@@ -62,7 +62,7 @@ function langChip(lang: Lang) {
   return b;
 }
 
-const homeBtn = (_lang: Lang) => link("#/", "home", "⌂");
+const homeBtn = (_lang: Lang) => link("#/", "home brandlink", h("i", {}, "K"), h("span", {}, "KOREA IN ORDER"));
 
 /* ---------- S1 언어 고르기 ---------- */
 
@@ -193,14 +193,20 @@ function split(lang: Lang): HTMLElement {
   const see = link(toHash({ screen: "course", lang, days: 7 }), "cta", L("s2.first.see7"), h("span", { "aria-hidden": "true" }, "→"));
   const answer = h("div", { class: "dp answer" }, h("div", { class: "dp-row" },
     h("span", { class: "dp-main" }, h("span", { class: "dp-num" }, "7"), h("span", { class: "dp-unit" }, L("s2.first.unit")))));
-  const shorter = h("nav", { class: "shorter" },
-    h("span", {}, L("s2.first.less")),
-    link(toHash({ screen: "course", lang, days: 5 }), "sub", L("s2.first.day5")),
-    link(toHash({ screen: "course", lang, days: 3 }), "sub", L("s2.first.day3")),
+  // 12-26 유진님: 「더 적거나 많은 일정을 고르는 칸이 너무 없어」 → 3~14일 바로 고르기 칩. 7일은 추천(평균 체재 6.5~6.7일, 문체부 외래관광객조사)
+  const k5 = L5of(lang), tx5 = (o: Record<string, string>) => o[k5] ?? o.en;
+  const chip = (n: number) => link(toHash({ screen: "course", lang, days: n }), n === 7 ? "dchip on" : "dchip", String(n), h("small", {}, n === 1 ? L("s2.first.unit_one") : L("s2.first.unit")));
+  const shorter = h("div", { class: "dchips-wrap" },
+    h("p", { class: "dchips-h" }, tx5(SPLIT_TXT.other)),
+    h("nav", { class: "dchips" }, ...[3, 4, 5, 6, 7, 8, 9, 10, 12, 14].map(chip)),
+    h("p", { class: "dchips-note" }, tx5(SPLIT_TXT.why7)),
     link(toHash({ screen: "length", lang }), "sub", L("s2.first.other")));
+  const hero = h("figure", { class: "s2-hero" }, h("img", { src: spotImg("gyeongbokgung"), alt: "", loading: "eager" }),
+    h("figcaption", {}, tx5(SPLIT_TXT.promise)));
 
   const first = h("section", { class: "panel lead", "aria-labelledby": "p-first" },
     h("div", { class: "grow" }),
+    hero,
     h("h2", { id: "p-first" }, L("s2.first.title")),
     h("p", { class: "body pitch" }, L("s2.first.verdict")),
     answer,
@@ -218,13 +224,19 @@ function split(lang: Lang): HTMLElement {
   bg.insertAdjacentHTML("beforeend", TAEGEUK_SVG);
   return h("main", { class: "s2 dark" },
     bg,
-    h("header", { class: "bar" }, langChip(lang), h("span", { class: "grow" }), homeBtn(lang)),
+    h("header", { class: "bar" }, homeBtn(lang), h("span", { class: "grow" }), langChip(lang)),
     tripBanner(lang),
     winterLine(lang, 1),
     seollalLine(lang, 0),
     first,
     guideLine(lang));
 }
+
+const SPLIT_TXT = {
+  other: { en: "Different length? Pick your days", ko: "더 짧게·길게? 날짜를 고르세요", ja: "日数を変える？ 日数を選んでください", zh: "天数不同？选你的天数", tw: "天數不同？選你的天數" },
+  why7: { en: "Why 7? Visitors to Korea stay about a week on average (6.5–6.7 days, Korea's official visitor survey 2024–2025).", ko: "왜 7일? 한국에 오는 외국인은 평균 약 일주일 머물러요 (6.5~6.7일, 문체부 외래관광객조사 2024~2025).", ja: "なぜ7日？ 韓国を訪れる人の平均滞在は約1週間です（6.5〜6.7日、韓国政府の外国人観光客調査 2024〜2025）。", zh: "为什么是7天？来韩国的游客平均停留约一周（6.5~6.7天，韩国官方外国游客调查 2024~2025）。", tw: "為什麼是7天？來韓國的遊客平均停留約一週（6.5~6.7天，韓國官方外國遊客調查 2024~2025）。" },
+  promise: { en: "The classic first-trip route, in order. Just follow it.", ko: "처음 가는 대표 코스, 순서대로. 따라만 오세요.", ja: "はじめての定番コースを順番どおりに。そのまま辿るだけ。", zh: "第一次的经典路线，按顺序走。照着走就行。", tw: "第一次的經典路線，按順序走。照著走就行。" }
+} as const;
 
 /* ---------- 탭 바 (S3 이후 공통) ---------- */
 
@@ -239,10 +251,11 @@ function tabBar(r: Route & { lang: Lang }) {
   const home = homeBtn(r.lang);
   home.setAttribute("aria-label", t(r.lang, "tab.home_a11y"));
   return h("header", { class: "bar tabs" },
+    home,
     tab("first", toHash({ screen: "course", lang: r.lang, days: r.screen === "course" || r.screen === "day" ? r.days ?? 7 : 7 }), t(r.lang, "tab.course")),
     tab("airport", toHash({ screen: "airport", lang: r.lang }), t(r.lang, "tab.airport")),
     tab("start", toHash({ screen: "start", lang: r.lang }), t(r.lang, "tab.start")),
-    h("span", { class: "grow" }), home, langChip(r.lang));
+    h("span", { class: "grow" }), langChip(r.lang));
 }
 
 /** 공용 화면 위에 「어느 쪽에서 왔는지」 */
