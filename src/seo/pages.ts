@@ -605,22 +605,44 @@ export function seoPages(): Page[] {
   return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), shortTripPage(L, 5), shortTripPage(L, 3), stayPage(L), winterPage(L), lunarNewYearPage(L), callBellPage(L), kpdhPage(L), kdramaPage(L), kpopAgencyPage(L), transitTourPage(L), palacesPage(L), seoulSkyPage(L), guardPage(L), gimpoPage(L), ...DAYS.map(d => dayPage(L, d)), ...Object.keys(ALT_DAYS).map(n => altDayPage(L, Number(n))), departPage(L)]);
 }
 
-const CSS = `:root{--bg:#0e1320;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);--ink:#f3efe7;--soft:rgba(243,239,231,.66);--accent:#8fb7ff;--red:#cd2e3a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Yu Gothic",sans-serif}
-main{max-width:680px;margin:0 auto;padding:20px 16px 56px}a{color:var(--accent)}h1{font-size:26px;line-height:1.25;margin:8px 0 6px}h2{font-size:18px;margin:28px 0 8px}
-.top{display:flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;color:var(--ink)}.top img{width:22px;height:22px}.topbar{display:flex;justify-content:space-between;align-items:center}.lang{font-size:14px;color:var(--soft)}
+const CSS = `:root{--bg:#dae0e6;--card:#fff;--line:#ccc;--ink:#1c1c1c;--soft:#576f76;--accent:#0079d3;--red:#b3261e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"Segoe UI",Roboto,"Hiragino Sans","Yu Gothic","Noto Sans KR",sans-serif}
+.topbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px;min-height:52px}
+.top{display:flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;color:var(--ink);white-space:nowrap}.top i{width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px}
+.tr{display:flex;align-items:center;gap:10px;min-width:0}.lang{font-size:13px;color:var(--soft)}.lang a{color:var(--soft)}.plan{background:var(--accent);color:#fff!important;border-radius:20px;padding:7px 14px;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+.promise{background:#fff;border-bottom:1px solid var(--line);padding:8px 16px;font-size:13.5px;color:var(--soft);text-align:center}.promise b{color:var(--ink)}
+main{max-width:760px;margin:16px auto 40px;padding:20px 22px 28px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+@media(max-width:800px){main{margin:10px 8px 28px;padding:16px 14px 22px}.lang{display:none}}
+a{color:var(--accent)}h1{font-size:27px;line-height:1.25;margin:8px 0 6px}h2{font-size:19px;margin:28px 0 8px}
+.hero{margin:10px 0 14px}.hero img{display:block;width:100%;height:300px;object-fit:cover;border-radius:10px;background:#edeff1}.hero small{display:block;text-align:right;font-size:10.5px;color:#878a8c;margin-top:3px}.hero small a{color:#878a8c}@media(max-width:800px){.hero img{height:190px}}
 .crumb,.meta,.fine{color:var(--soft);font-size:14px}.lead{color:var(--soft)}
-.steps,.days{list-style:none;padding:0;margin:0}.steps li{display:flex;gap:12px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--card);margin:8px 0}
+.steps,.days{list-style:none;padding:0;margin:0}.steps li{display:flex;gap:12px;padding:12px;border:1px solid #e1e4e6;border-radius:8px;background:#f8f9fa;margin:8px 0}
 .steps .n,.steps .t{flex:none;min-width:28px;font-weight:700;color:var(--accent)}.steps p{margin:4px 0 0;color:var(--soft)}
-.rows{margin:0}.row{padding:10px 0;border-bottom:1px solid var(--line)}.row dt{font-weight:700}.row dd{margin:2px 0 0;color:var(--soft)}.row.warn dt{color:var(--red)}
-.box{padding:12px;border-left:3px solid var(--accent);background:var(--card);border-radius:4px}.box.warn{border-color:var(--red)}.box b{margin-right:6px}
+.rows{margin:0}.row{padding:10px 0;border-bottom:1px solid #edeff1}.row dt{font-weight:700}.row dd{margin:2px 0 0;color:var(--soft)}.row.warn dt{color:var(--red)}
+.box{padding:12px;border-left:3px solid var(--accent);background:#f0f7fd;border-radius:4px}.box.warn{border-color:var(--red);background:#fdf1f0}.box b{margin-right:6px}
 .driver{margin:14px 0;padding:12px;border:1px dashed var(--line);border-radius:8px;text-align:center}.driver small{display:block;color:var(--soft)}.driver b{font-size:30px}
-.btn{display:inline-block;margin:14px 0 0;padding:12px 16px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}.btn.wide{display:block;text-align:center}
-.links{padding-left:18px}.links li{margin:6px 0}.days li a{display:block;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--card);margin:8px 0;text-decoration:none;color:var(--ink)}.days span{display:block;color:var(--soft);font-size:14px}
-.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th,.tbl td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}.tbl th{color:var(--soft);font-weight:600}
-.spot{margin:14px 0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}.spot img{width:100%;height:auto;display:block}.spot figcaption{padding:10px 12px;color:var(--soft)}.spot figcaption b{color:var(--ink);display:block}.spot small{display:block;margin-top:4px;font-size:11px}.spot small a{color:var(--soft)}
+.btn{display:inline-block;margin:14px 0 0;padding:12px 18px;border-radius:24px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none}.btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}.btn.wide{display:block;text-align:center}
+.links{padding-left:18px}.links li{margin:6px 0}.days li a{display:block;padding:12px 14px;border:1px solid #e1e4e6;border-radius:8px;background:#fff;margin:8px 0;text-decoration:none;color:var(--ink)}.days li a:hover{border-color:#898989}.days span{display:block;color:var(--soft);font-size:14px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th,.tbl td{padding:8px 6px;border-bottom:1px solid #edeff1;text-align:left}.tbl th{color:var(--soft);font-weight:600}
+.spot{margin:14px 0;border:1px solid #e1e4e6;border-radius:8px;overflow:hidden;background:#fff}.spot img{width:100%;height:auto;display:block}.spot figcaption{padding:10px 12px;color:var(--soft)}.spot figcaption b{color:var(--ink);display:block}.spot small{display:block;margin-top:4px;font-size:11px}.spot small a{color:var(--soft)}
 .pager{display:flex;justify-content:space-between;margin-top:20px}
-.offer{display:block;margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--card)}.offer>*{display:block}.offer-label{margin:0;font-size:12px;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}.offer span{color:var(--soft);margin:4px 0}.offer small{color:var(--soft);margin-top:8px}`;
+.offer{display:block;margin:16px 0;padding:14px;border:1px solid #e1e4e6;border-radius:8px;background:#f8f9fa}.offer>*{display:block}.offer-label{margin:0;font-size:12px;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}.offer span{color:var(--soft);margin:4px 0}.offer small{color:var(--soft);margin-top:8px}`;
+
+/** 12-26 유진님: 서브 화면에도 사진 — 페이지마다 맞는 자유 라이선스 사진 1장 (spot-credits.json 출처 표기) */
+const HERO_BY_DAY: Record<string, string> = { "1": "myeongdong", "2": "gyeongbokgung", "3": "seongsu", "4": "hongdae", "5": "hwaseong", "6": "cheonggyecheon", "7": "airport" };
+function heroOf(key: string): string {
+  const d = key.match(/seoul-itinerary\/day-(\d+)/); if (d) return HERO_BY_DAY[d[1]] ?? "gyeongbokgung";
+  const rules: [RegExp, string][] = [[/airport|gimpo|transit/, "airport"], [/before-you-fly|first-time-korea-faq/, "namsan"], [/palaces/, "deoksugung"], [/guard/, "guard"], [/winter|lunar/, "bukchon"], [/kpop|k-drama/, "hongdae"], [/where-to-stay|first-day/, "myeongdong"], [/call-bell/, "gwangjang"], [/lotte|sky/, "banpo"], [/3-days|5-days/, "hwaseong"]];
+  for (const [re, id] of rules) if (re.test(key)) return id;
+  return "gyeongbokgung";
+}
+const PROMISE: Record<PL, string> = {
+  en: "<b>The classic first-trip route, in order.</b> The places most first-timers go, with fares and times we checked. Just follow it.",
+  ja: "<b>はじめての定番コースを、順番どおりに。</b>多くの人が行く場所を、確認済みの料金・時間で。そのまま辿るだけ。",
+  zh: "<b>第一次的经典路线，按顺序走。</b>大多数人第一次都会去的地方，票价和时间都核实过。照着走就行。",
+  tw: "<b>第一次的經典路線，按順序走。</b>大多數人第一次都會去的地方，票價和時間都核實過。照著走就行。"
+};
+const PLAN_TXT: Record<PL, string> = { en: "Plan my trip", ja: "旅のプランを作る", zh: "制定行程", tw: "規劃行程" };
 
 export function renderPage(p: Page): string {
   const root = up(p.path);
@@ -636,11 +658,14 @@ export function renderPage(p: Page): string {
 <meta name="description" content="${esc(p.description)}">
 <link rel="canonical" href="${url}">${alt}
 <meta property="og:type" content="article"><meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.description)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}og.jpg"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0e1320"><link rel="icon" href="${root}icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="${root}icon.svg" type="image/svg+xml">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>${FAQ_LD.has(p.path) ? `<script type="application/ld+json">${JSON.stringify(FAQ_LD.get(p.path)).replace(/</g, "\\u003c")}</script>` : ""}
 <style>${CSS}</style>
-</head><body><main>
-<div class="topbar"><a class="top" href="${root}#/${p.lang}"><img src="${root}icon.svg" alt="">Korea in Order</a>${other}</div>
+</head><body>
+<header class="topbar"><a class="top" href="${root}${p.lang === "en" ? "" : "?l=" + p.lang}"><i>K</i>KOREA IN ORDER</a><div class="tr">${other}<a class="plan" href="${root}#/${p.lang}">${PLAN_TXT[p.lang]}</a></div></header>
+<div class="promise">${PROMISE[p.lang]}</div>
+<main>
+${heroFig(root, heroOf(p.key))}
 ${p.body}
 </main>
 <script data-goatcounter="https://koreainorder.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -654,3 +679,8 @@ export function sitemap(pages: Page[]): string {
 }
 
 export const robots = () => `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`;
+
+function heroFig(root: string, id: string): string {
+  const c = creditOf(id);
+  return `<figure class="hero"><img src="${root}${spotImg(id)}" alt="" loading="eager">${c ? `<small><a href="${c.page}" target="_blank" rel="noopener">Photo: ${esc((c.artist || "Wikimedia Commons").split("\n")[0])} · ${esc(c.license)}</a></small>` : ""}</figure>`;
+}

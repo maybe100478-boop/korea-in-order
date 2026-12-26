@@ -96,8 +96,8 @@ export const guidePre = (lang: Lang) => (lang === "ja" || lang === "zh" || lang 
 export const L5of = (lang: Lang): keyof L5 => (lang === "ko" || lang === "ja" || lang === "zh" || lang === "tw" ? lang : "en");
 
 export const HOME_TEXT: Record<"title" | "sub" | "plan" | "ask" | "rules" | "r1" | "r2" | "r3" | "r4" | "more" | "about" | "aboutBody" | "who" | "who1" | "who2" | "who3", L5> = {
-  title: { en: "First trip to Seoul — questions, answered", ko: "서울 첫 여행 — 묻는 것에 답해요", ja: "はじめてのソウル — よくある質問に答えます", zh: "第一次去首尔 — 常见问题解答", tw: "第一次去首爾 — 常見問題解答" },
-  sub: { en: "The questions first-timers actually ask, answered with checked facts.", ko: "처음 가는 사람이 실제로 묻는 질문에, 확인한 사실로 답해요.", ja: "はじめての人が実際に聞くことに、確認した事実で答えます。", zh: "第一次去的人真正会问的问题，用核实过的事实回答。", tw: "第一次去的人真正會問的問題，用核實過的事實回答。" },
+  title: { en: "Your first Seoul trip — the classic route, in order", ko: "서울 첫 여행 — 대표 코스를 순서대로", ja: "はじめてのソウル — 定番コースを順番どおりに", zh: "第一次去首尔 — 经典路线按顺序走", tw: "第一次去首爾 — 經典路線按順序走" },
+  sub: { en: "The places most first-timers go, in an order that works, with fares and times we checked. Just follow it.", ko: "처음 오는 사람이 가장 많이 가는 곳을 헤매지 않는 순서로. 요금·시간은 확인한 그대로예요. 따라만 오세요.", ja: "はじめての人がいちばん多く行く場所を、迷わない順番で。料金と時間は確認済み。そのまま辿るだけです。", zh: "第一次去的人最常去的地方，按不走冤枉路的顺序。票价和时间都核实过，照着走就行。", tw: "第一次去的人最常去的地方，按不走冤枉路的順序。票價和時間都核實過，照著走就行。" },
   plan: { en: "Plan my trip", ko: "내 여행 짜기", ja: "旅行プランを作る", zh: "安排我的旅行", tw: "安排我的旅行" },
   ask: { en: "Ask a local", ko: "물어보기", ja: "地元の人に聞く", zh: "问当地人", tw: "問當地人" },
   rules: { en: "Our rules", ko: "우리 규칙", ja: "わたしたちのルール", zh: "我们的规则", tw: "我們的規則" },
