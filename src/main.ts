@@ -283,7 +283,7 @@ function driverBox(lang: Lang, ko: string): HTMLElement {
   const msg = h("p", { class: "hint left", role: "status" });
   const full = h("button", { type: "button", class: "sub-btn" }, "🚕 " + tx(DRV_TXT.full));
   full.addEventListener("click", () => {
-    const o = h("div", { class: "card-full", role: "dialog" }, h("div", { class: "cf-ko", lang: "ko" }, ko + "\n(으)로 가 주세요."), h("div", { class: "cf-sub" }, lang === "ko" ? "" : "Please take me here."), h("div", { class: "cf-close" }, t(lang, "cards.close")));
+    const o = h("div", { class: "card-full", role: "dialog" }, h("div", { class: "cf-ko", lang: "ko" }, ko + euro(ko) + " 가 주세요."), h("div", { class: "cf-sub" }, lang === "ko" ? "" : "Please take me here."), h("div", { class: "cf-close" }, t(lang, "cards.close")));
     o.addEventListener("click", () => o.remove()); document.body.append(o); countEvent("driver-full", "Show driver full");
   });
   const copy = h("button", { type: "button", class: "sub-btn" }, "📋 " + tx(DRV_TXT.copy));
