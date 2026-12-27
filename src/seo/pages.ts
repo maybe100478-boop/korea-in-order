@@ -237,7 +237,7 @@ function guidePage(L: PL): Page {
 <h2>${X(L, "Where to sleep", "どこに泊まる", "住哪里")}</h2><ul class="links"><li><a href="../where-to-stay-seoul-first-time/">${X(L, "Myeongdong, and these three hotels", "明洞、この3つのホテル", "明洞，这三家酒店")}</a></li></ul>
 <h2>${X(L, "Coming in winter?", "冬に行くなら", "冬天去？")}</h2><ul class="links"><li><a href="../seoul-in-winter/">${X(L, "Seoul in winter: how cold, what to pack", "冬のソウル：寒さと持ち物", "冬天的首尔：有多冷、带什么")}</a></li><li><a href="../gimpo-airport-to-seoul/">${X(L, "Landing at Gimpo (GMP) instead of Incheon?", "仁川ではなく金浦（GMP）に着くなら", "到的是金浦（GMP）不是仁川？")}</a></li><li><a href="../korean-restaurant-call-bell/">${X(L, "Calling the staff in a restaurant: the bell and jeogiyo", "食堂で店員さんを呼ぶ：ボタンと「チョギヨ」", "在餐厅叫服务员：呼叫铃和「저기요」")}</a></li><li><a href="../lunar-new-year-seoul-2027/">${X(L, "Lunar New Year 2027 (Feb 6–9): what is open", "2027年の旧正月（2月6〜9日）：開いているもの", "2027年春节（2月6日至9日）：什么开门")}</a></li></ul>
 <h2>${X(L, "K-pop, dramas and films", "K-POP・ドラマ・映画", "K-pop、韩剧和电影")}</h2><ul class="links"><li><a href="../kpop-demon-hunters-seoul-locations/">${X(L, "KPop Demon Hunters in Seoul: 9 real places", "KPop Demon Huntersのソウル：本物の場所9か所", "《KPop猎魔女团》首尔9个真实地点")}</a></li><li><a href="../k-drama-filming-locations-seoul/">${X(L, "K-drama filming locations: Itaewon Class, Vincenzo, Our Beloved Summer", "韓国ドラマのロケ地：梨泰院クラス・ヴィンチェンツォ・その年、私たちは", "韩剧取景地：《梨泰院Class》《黑道律师文森佐》《那年，我们的夏天》")}</a></li><li><a href="../kpop-agency-buildings-seoul/">${X(L, "K-pop agency buildings: HYBE, SM, YG, JYP", "K-POP事務所の建物：HYBE・SM・YG・JYP", "K-pop经纪公司大楼：HYBE、SM、YG、JYP")}</a></li></ul>
-<h2>${X(L, "Going home", "帰国の日", "回国那天")}</h2><ul class="links"><li><a href="../seoul-to-incheon-airport/">${X(L, "When to leave Seoul for Incheon Airport", "ソウルから仁川空港へ何時に出るか", "从首尔几点出发去仁川机场")}</a></li><li><a href="../incheon-airport-transit-tour/">${X(L, "Just a layover? Incheon Airport transit tour", "乗り継ぎだけ？仁川空港トランジットツアー", "只是转机？仁川机场转机旅游")}</a></li></ul>
+<h2>${X(L, "Going home", "帰国の日", "回国那天")}</h2><ul class="links"><li><a href="../korea-tax-refund/">${X(L, "Tax refund: at the store or at the airport", "免税：お店か空港で", "退税：在店里或机场")}</a></li><li><a href="../seoul-to-incheon-airport/">${X(L, "When to leave Seoul for Incheon Airport", "ソウルから仁川空港へ何時に出るか", "从首尔几点出发去仁川机场")}</a></li><li><a href="../incheon-airport-transit-tour/">${X(L, "Just a layover? Incheon Airport transit tour", "乗り継ぎだけ？仁川空港トランジットツアー", "只是转机？仁川机场转机旅游")}</a></li></ul>
 <a class="btn wide" href="${up(pre(L) + key)}#/${L}">${X(L, "Open Korea in Order →", "Korea in Orderを開く →", "打开Korea in Order →")}</a>`);
 }
 
@@ -427,6 +427,37 @@ function callBellPage(L: PL): Page {
 <ul class="links"><li><a href="../first-day-in-korea/">${X(L, "First day in Korea: money, T-money, eSIM, help", "韓国旅行の初日：お金・T-money・eSIM・困ったとき", "韩国旅行第一天：钱、T-money、eSIM、求助")}</a></li><li><a href="../seoul-itinerary/">${X(L, "7-day Seoul itinerary", "ソウル7日間プラン", "首尔7日游")}</a></li></ul>`);
 }
 
+/** 🧾 외국인 세금 환급 (12-27 「KIO 바로 할 것」③) — 한국관광공사 VISITKOREA 공식 페이지(2026-10-19 갱신)만, 2026-12-27 확인 */
+const TAX_SRC = "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140736&menuSn=489";
+function taxRefundPage(L: PL): Page {
+  const key = "korea-tax-refund/";
+  return page(L, key,
+    X(L, "Korea tax refund for tourists: 15,000 won minimum, store or airport", "韓国の免税（タックスリファンド）：15,000ウォンから、お店か空港で", "韩国游客退税：15,000韩元起，在店里或机场办"),
+    X(L, "How tourists get the VAT back in Korea: the 15,000 won minimum, instant refund at the store (under 1,000,000 won a payment, 5,000,000 won a trip), and what to do at Incheon Airport.", "韓国で観光客が付加価値税を取り戻す方法：15,000ウォン以上、お店での即時還付（1回100万ウォン未満・旅行全体で500万ウォンまで）、仁川空港での手順。", "游客在韩国怎么退增值税：15,000韩元起、店内即时退税（单笔不到100万韩元、整趟500万韩元以内）、仁川机场怎么办。"),
+    `${crumb(L, "../")}
+<h1>${X(L, "Tax refund in Korea, in order", "韓国の免税、順番どおりに", "韩国退税，按顺序来")}</h1>
+<p class="lead">${X(L, "Shops with a <b>Tax Free</b> or <b>Tax Refund</b> sign give the tax back to tourists. Bring your passport when you shop.", "<b>Tax Free</b>・<b>Tax Refund</b>の表示があるお店では、観光客に税金が戻ります。買い物にはパスポートを持って行きましょう。", "挂着 <b>Tax Free</b> 或 <b>Tax Refund</b> 标志的店，会把税退给游客。购物时带上护照。")}</p>
+<div class="box"><b>${X(L, "Who can", "対象", "谁可以")}</b>${X(L, "Non-Korean citizens staying in Korea for less than 6 months. Goods must be new and unused, and you must leave Korea within 3 months of buying them.", "韓国滞在6か月未満の外国籍の方。商品は未使用の新品で、購入から3か月以内に出国すること。", "在韩国停留不到6个月的外国人。商品必须是全新未使用的，并且要在购买后3个月内离开韩国。")}</div>
+<h2>${X(L, "1. At the store", "1. お店で", "1. 在店里")}</h2>
+<ul class="links">
+<li>${X(L, "Each receipt must be <b>15,000 won or more</b>.", "1枚のレシートが<b>15,000ウォン以上</b>であること。", "每张收据要 <b>15,000韩元以上</b>。")}</li>
+<li>${X(L, "<b>Instant refund</b>: many shops take the tax off right at the till. Each payment must be under 1,000,000 won, and up to 5,000,000 won for your whole trip.", "<b>即時還付</b>：多くのお店ではレジでその場で税金を引いてくれます。1回の支払いが100万ウォン未満、旅行全体で500万ウォンまで。", "<b>即时退税</b>：很多店在收银台直接扣掉税。单笔付款要不到100万韩元，整趟旅行最多500万韩元。")}</li>
+<li>${X(L, "Otherwise the shop gives you a <b>refund receipt</b>. Keep it with the goods.", "それ以外はお店で<b>還付レシート</b>をもらいます。商品と一緒に保管を。", "否则店家会给你一张<b>退税单</b>。和商品放在一起。")}</li>
+</ul>
+<h2>${X(L, "2. Downtown refund booths (optional)", "2. 市内の還付カウンター（任意）", "2. 市区退税柜台（可选）")}</h2>
+<p>${X(L, "Big shopping streets have refund booths. Bring the goods, the refund receipt, your passport and an international credit card. Each booth only refunds its own company's receipts, and you still show the receipt at the airport when you leave.", "大きな繁華街には還付カウンターがあります。商品・還付レシート・パスポート・国際クレジットカードを持って行きます。カウンターは自社のレシートだけ扱います。出国時に空港でレシートを見せるのは同じです。", "大型商圈有退税柜台。带上商品、退税单、护照和国际信用卡。每个柜台只退自家公司的单子，离境时在机场还是要出示退税单。")}</p>
+<h2>${X(L, "3. At Incheon Airport, before you check your bag", "3. 仁川空港で、荷物を預ける前に", "3. 在仁川机场，托运行李之前")}</h2>
+<ol class="steps">
+<li><span class="n">1</span><div>${X(L, "Check in, but <b>do not drop your bag yet</b>. Have the receipts ready.", "チェックインしても、<b>荷物はまだ預けない</b>。レシートを用意。", "办值机，但<b>先别托运行李</b>。把单子准备好。")}</div></li>
+<li><span class="n">2</span><div>${X(L, "Show the goods and receipts to customs to get the export approval stamp.", "商品とレシートを税関に見せて、輸出承認のスタンプをもらう。", "把商品和单子给海关看，盖出口确认章。")}</div></li>
+<li><span class="n">3</span><div>${X(L, "Drop the bag at the oversized baggage counter.", "大型手荷物カウンターで荷物を預ける。", "在大件行李柜台托运。")}</div></li>
+<li><span class="n">4</span><div>${X(L, "After security, get the money at a refund counter or kiosk in the duty free area (passport + receipt).", "保安検査のあと、免税エリアの還付カウンターかキオスクで受け取る（パスポート＋レシート）。", "过安检后，在免税区的退税柜台或自助机领钱（护照＋单子）。")}</div></li>
+</ol>
+<p class="fine">${X(L, "Counter locations change, so look for the Tax Refund signs on the day. If no counter is open, write your details on the receipt and drop it in the box; a card refund takes 1–2 months.", "カウンターの場所は変わることがあるので、当日Tax Refundの表示を探してください。開いていなければレシートに情報を書いて専用ボックスへ。カード還付は1〜2か月かかります。", "柜台位置会变，当天找 Tax Refund 的标志。如果没开门，在单子上写好信息投进专用箱，退到卡上要1到2个月。")}</p>
+<p class="fine">${X(L, "Source: Korea Tourism Organization, VISITKOREA \"Duty Free &amp; Tax Refunds\" (updated 2026-10-19), checked 2026-12-27.", "出典：韓国観光公社 VISITKOREA「Duty Free &amp; Tax Refunds」（2026-10-19更新）、2026-12-27確認。", "来源：韩国观光公社 VISITKOREA「Duty Free &amp; Tax Refunds」（2026-10-19 更新），2026-12-27 核对。")} <a href="${TAX_SRC}" rel="noopener" target="_blank">VISITKOREA</a></p>
+<ul class="links"><li><a href="../seoul-to-incheon-airport/">${X(L, "When to leave Seoul for Incheon Airport", "ソウルから仁川空港へ何時に出るか", "从首尔几点出发去仁川机场")}</a></li><li><a href="../first-day-in-korea/">${X(L, "First day in Korea: money, T-money, eSIM, help", "韓国旅行の初日：お金・T-money・eSIM・困ったとき", "韩国旅行第一天：钱、T-money、eSIM、求助")}</a></li></ul>`);
+}
+
 /** 🎬 케이팝 데몬 헌터스 서울 장소 (넷플릭스 공식 Tudum 2025-12-05 글만, 2026-12-24 확인) — 관심사 맞춤 일정 4단계 첫 페이지 */
 const KPDH_SRC = "https://www.netflix.com/tudum/articles/kpop-demon-hunters-locations-guide";
 function kpdhPage(L: PL): Page {
@@ -603,7 +634,7 @@ function guardPage(L: PL): Page {
 }
 
 export function seoPages(): Page[] {
-  return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), shortTripPage(L, 5), shortTripPage(L, 3), stayPage(L), winterPage(L), lunarNewYearPage(L), callBellPage(L), kpdhPage(L), kdramaPage(L), kpopAgencyPage(L), transitTourPage(L), palacesPage(L), seoulSkyPage(L), guardPage(L), gimpoPage(L), ...DAYS.map(d => dayPage(L, d)), ...Object.keys(ALT_DAYS).map(n => altDayPage(L, Number(n))), departPage(L)]);
+  return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), shortTripPage(L, 5), shortTripPage(L, 3), stayPage(L), winterPage(L), lunarNewYearPage(L), callBellPage(L), taxRefundPage(L), kpdhPage(L), kdramaPage(L), kpopAgencyPage(L), transitTourPage(L), palacesPage(L), seoulSkyPage(L), guardPage(L), gimpoPage(L), ...DAYS.map(d => dayPage(L, d)), ...Object.keys(ALT_DAYS).map(n => altDayPage(L, Number(n))), departPage(L)]);
 }
 
 const CSS = `.snav,.sbox{display:none}@media(min-width:1240px){.shell{display:grid;grid-template-columns:230px minmax(0,1fr) 312px;gap:24px;max-width:1290px;margin:0 auto;padding:20px 24px 40px;align-items:start}.shell main{margin:0;max-width:none}.snav,.sbox{display:block;position:sticky;top:72px}.snav{background:#fff;border:1px solid #ccc;border-radius:6px;padding:8px}.snav a{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:8px;color:#1c1c1c;text-decoration:none;font-size:14.5px}.snav a:hover{background:#f2f4f5}.snav .h{margin:14px 12px 4px;font-size:11px;font-weight:700;letter-spacing:.08em;color:#878a8c;text-transform:uppercase;border-top:1px solid #edeff1;padding-top:12px}.snav i{width:10px;height:10px;border-radius:50%;background:#0079d3;flex:none}.card{background:#fff;border:1px solid #ccc;border-radius:6px;overflow:hidden;margin-bottom:12px}.card .ch{background:#1f3a8a;color:#fff;font-weight:700;font-size:14px;padding:9px 12px}.card p,.card ol{margin:10px 12px;font-size:14px;line-height:1.5}.card ol{padding-left:30px}.card .b{display:block;margin:8px 12px;text-align:center;background:#0079d3;color:#fff;border-radius:20px;padding:10px;font-weight:700;text-decoration:none}.card .b.o{background:#fff;color:#0079d3;border:1px solid #0079d3}}
@@ -634,7 +665,7 @@ a{color:var(--accent)}h1{font-size:27px;line-height:1.25;margin:8px 0 6px}h2{fon
 const HERO_BY_DAY: Record<string, string> = { "1": "myeongdong", "2": "gyeongbokgung", "3": "seongsu", "4": "hongdae", "5": "hwaseong", "6": "cheonggyecheon", "7": "airport" };
 function heroOf(key: string): string {
   const d = key.match(/seoul-itinerary\/day-(\d+)/); if (d) return HERO_BY_DAY[d[1]] ?? "gyeongbokgung";
-  const rules: [RegExp, string][] = [[/airport|gimpo|transit/, "airport"], [/before-you-fly|first-time-korea-faq/, "namsan"], [/palaces/, "deoksugung"], [/guard/, "guard"], [/winter|lunar/, "bukchon"], [/kpop|k-drama/, "hongdae"], [/where-to-stay|first-day/, "myeongdong"], [/call-bell/, "gwangjang"], [/lotte|sky/, "banpo"], [/3-days|5-days/, "hwaseong"]];
+  const rules: [RegExp, string][] = [[/airport|gimpo|transit/, "airport"], [/before-you-fly|first-time-korea-faq/, "namsan"], [/palaces/, "deoksugung"], [/guard/, "guard"], [/winter|lunar/, "bukchon"], [/kpop|k-drama/, "hongdae"], [/where-to-stay|first-day/, "myeongdong"], [/call-bell/, "gwangjang"], [/tax-refund/, "myeongdong"], [/lotte|sky/, "banpo"], [/3-days|5-days/, "hwaseong"]];
   for (const [re, id] of rules) if (re.test(key)) return id;
   return "gyeongbokgung";
 }
