@@ -617,3 +617,4 @@ body.dark-body { background: #dae0e6; background-image: none; }
 .book-row > div { display: flex; flex-direction: column; }
 .book-side .hf-h { background: #0b7a4b; }
 .hf-logo { color: #1c1c1c !important; text-decoration: none; cursor: pointer; }
+.drv-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; } .cf-ko { white-space: pre-line; }

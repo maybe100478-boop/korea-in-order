@@ -270,6 +270,27 @@ function bookPage(lang: Lang): HTMLElement {
     h("section", { class: "hf-card ask-card" }, h("div", { class: "hf-h" }, "🙋 " + tx(BOOK_TXT.title)), h("p", {}, tx(BOOK_TXT.intro)), form, done)));
 }
 
+/** 12-27: 「택시 기사님께 보여 주기」 — 누르면 화면 가득 크게 + 한글 복사(지도·택시 앱에 붙여넣기) */
+const DRV_TXT = {
+  full: { en: "Show full screen", ko: "크게 보여 주기", ja: "大きく見せる", zh: "全屏显示", tw: "全螢幕顯示" },
+  copy: { en: "Copy Korean", ko: "한글 복사", ja: "韓国語をコピー", zh: "复制韩文", tw: "複製韓文" },
+  copied: { en: "Copied — paste it into Naver Map or Kakao T", ko: "복사했어요 — 네이버 지도·카카오 T 에 붙여 넣으세요", ja: "コピーしました — Naver地図・Kakao Tに貼り付け", zh: "已复制 — 粘贴到Naver地图或Kakao T", tw: "已複製 — 貼到Naver地圖或Kakao T" }
+} as const;
+/** 받침에 따라 「으로/로」 (ㄹ 받침은 「로」) */
+const euro = (w: string) => { const c = w.charCodeAt(w.length - 1) - 0xac00; if (c < 0 || c > 11171) return "(으)로"; const jong = c % 28; return jong === 0 || jong === 8 ? "로" : "으로"; };
+function driverBox(lang: Lang, ko: string): HTMLElement {
+  const k = L5of(lang), tx = (o: Record<string, string>) => o[k] ?? o.en;
+  const msg = h("p", { class: "hint left", role: "status" });
+  const full = h("button", { type: "button", class: "sub-btn" }, "🚕 " + tx(DRV_TXT.full));
+  full.addEventListener("click", () => {
+    const o = h("div", { class: "card-full", role: "dialog" }, h("div", { class: "cf-ko", lang: "ko" }, ko + "\n(으)로 가 주세요."), h("div", { class: "cf-sub" }, lang === "ko" ? "" : "Please take me here."), h("div", { class: "cf-close" }, t(lang, "cards.close")));
+    o.addEventListener("click", () => o.remove()); document.body.append(o); countEvent("driver-full", "Show driver full");
+  });
+  const copy = h("button", { type: "button", class: "sub-btn" }, "📋 " + tx(DRV_TXT.copy));
+  copy.addEventListener("click", async () => { try { await navigator.clipboard.writeText(ko); msg.textContent = "✅ " + tx(DRV_TXT.copied); countEvent("driver-copy", "Copy Korean"); } catch { msg.textContent = ko; } });
+  return h("div", { class: "show-driver" }, h("p", { class: "label" }, t(lang, "s6.show_driver")), h("p", { class: "big-ko", lang: "ko" }, ko), h("div", { class: "drv-btns" }, full, copy), msg);
+}
+
 /* ---------- S2 분할 화면 ---------- */
 
 /** 태극 무늬 (빨강·파랑 두 물결). 아주 연하게 깔기만 한다 */
@@ -703,7 +724,7 @@ function airport(lang: Lang, areaId?: string): HTMLElement {
       offerCard(lang, "arex"),
       h("div", { class: "box next" }, h("b", {}, t(lang, "s5.next")), h("span", {}, pick(lang, area.next))),
       hotelCard(lang, area),
-      h("div", { class: "show-driver" }, h("p", { class: "label" }, t(lang, "s6.show_driver")), h("p", { class: "big-ko", lang: "ko" }, area.naver)),
+      driverBox(lang, area.naver),
       h("a", { class: "cta wide", href: naverUrl(area.naver), target: "_blank", rel: "noopener" }, t(lang, "s6.open_map")),
       h("p", { class: "hint left" }, t(lang, "s6.map_keyword", { kw: area.naver })),
       h("p", { class: "fine dark" }, t(lang, "s6.planned")),
