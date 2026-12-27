@@ -104,11 +104,20 @@ function homeFeed(L: Lang, choose: (id: Lang) => void): HTMLElement {
       h("div", { class: "hf-bar" }, ...c.links.map(x => h("a", { href: x.href.startsWith("/") ? x.href + (k === "en" ? "" : "?l=" + k) : pre + x.href }, tx(x.label) + " →"))));
   });
   const nav = siteNav(L, "home");
+  // 12-27 매일 개선 (참고: Klook·Airbnb 첫 화면의 가로 분류 줄): 폰에선 왼쪽 메뉴가 안 보이니 첫 화면 위에 손가락으로 넘기는 주제 줄
+  const go = (id: string) => () => { document.getElementById("q-" + id)?.scrollIntoView({ behavior: "smooth", block: "start" }); countEvent("chip-" + id, "Home topic chip"); };
+  const chip = (label: string, onClick: () => void) => { const b = h("button", { type: "button", class: "hf-chip" }, label); b.addEventListener("click", onClick); return b; };
+  const chips = h("nav", { class: "hf-chips", "aria-label": tx(NAV_TXT.topics) },
+    link(toHash({ screen: "course", lang: L, days: 7 }), "hf-chip on", "📅 " + tx(NAV_TXT.week)),
+    ...HOME_CARDS.map(c => chip(tx(c.flair), go(c.id))),
+    link(pre + "korea-tax-refund/", "hf-chip", "🧾 " + tx(TAX_TXT)),
+    link(`#/${L}/ask`, "hf-chip", "💬 " + tx(HOME_TEXT.ask)));
   const topPlan = h("button", { type: "button", class: "hf-top-btn" }, tx(HOME_TEXT.plan));
   topPlan.addEventListener("click", () => choose(L));
   return h("main", { class: "hf", id: "top" },
     h("header", { class: "hf-top" }, h("a", { class: "hf-logo", href: "#/", "aria-label": "Home" }, h("i", {}, "K"), t(L, "brand.name")), h("div", { class: "hf-top-r" }, langBar, topPlan)),
     h("div", { class: "hf-head" }, h("h1", {}, tx(HOME_TEXT.title)), h("p", {}, tx(HOME_TEXT.sub))),
+    chips,
     h("div", { class: "hf-main" },
       nav,
       siteSide(L, plan),
@@ -119,6 +128,7 @@ function homeFeed(L: Lang, choose: (id: Lang) => void): HTMLElement {
 }
 
 /** 12-26 유진님: 「메인 화면 말고 다른 페이지에 가도 좌우 레이아웃이 따라왔으면」 — 왼쪽 메뉴·오른쪽 안내 칸을 모든 화면에서 같이 쓴다 (PC 1240px 이상에서만 보임) */
+const TAX_TXT = { en: "Tax refund", ko: "세금 환급", ja: "免税", zh: "退税", tw: "退稅" };
 function siteNav(L: Lang, active: string): HTMLElement {
   const k = L5of(L), pre = guidePre(L), tx = (o: Record<string, string>) => o[k] ?? o.en;
   const a = (id: string, href: string, ...kids: Child[]) => h("a", { class: id === active ? "hf-nav-a on" : "hf-nav-a", href }, ...kids);
