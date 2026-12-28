@@ -116,7 +116,7 @@ function homeFeed(L: Lang, choose: (id: Lang) => void): HTMLElement {
   topPlan.addEventListener("click", () => choose(L));
   return h("main", { class: "hf", id: "top" },
     h("header", { class: "hf-top" }, h("a", { class: "hf-logo", href: "#/", "aria-label": "Home" }, h("i", {}, "K"), t(L, "brand.name")), h("div", { class: "hf-top-r" }, langBar, topPlan)),
-    h("div", { class: "hf-head" }, h("h1", {}, tx(HOME_TEXT.title)), h("p", {}, tx(HOME_TEXT.sub))),
+    h("div", { class: "hf-head" }, h("h1", {}, tx(HOME_TEXT.title)), h("p", {}, tx(HOME_TEXT.sub)), seoulNow(L)),
     chips,
     h("div", { class: "hf-main" },
       nav,
@@ -129,6 +129,18 @@ function homeFeed(L: Lang, choose: (id: Lang) => void): HTMLElement {
 
 /** 12-26 유진님: 「메인 화면 말고 다른 페이지에 가도 좌우 레이아웃이 따라왔으면」 — 왼쪽 메뉴·오른쪽 안내 칸을 모든 화면에서 같이 쓴다 (PC 1240px 이상에서만 보임) */
 const TAX_TXT = { en: "Tax refund", ko: "세금 환급", ja: "免税", zh: "退税", tw: "退稅" };
+/** 12-28 매일 개선 (참고: VisitSeoul 머리말의 현재 기온): 첫 화면에 「지금 서울 — 시각 · 기온」. 기온은 Open-Meteo(무료, CC BY 4.0) — 못 받으면 시각만 */
+const NOW_TXT = { now: { en: "Seoul now", ko: "지금 서울", ja: "いまのソウル", zh: "首尔现在", tw: "首爾現在" }, cold: { en: "Cold — what to pack", ko: "추워요 — 옷 챙기기", ja: "寒いです — 持ち物", zh: "很冷 — 带什么", tw: "很冷 — 帶什麼" } };
+function seoulNow(L: Lang): HTMLElement {
+  const k = L5of(L), tx = (o: Record<string, string>) => o[k] ?? o.en;
+  const time = h("b", {}, ""), temp = h("span", {}, ""), src = h("a", { class: "sn-src", href: "https://open-meteo.com/", target: "_blank", rel: "noopener", hidden: "" }, "Open-Meteo"), tip = h("a", { class: "sn-tip", href: guidePre(L) + "seoul-in-winter/", hidden: "" }, tx(NOW_TXT.cold) + " →");
+  const tick = () => { time.textContent = new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit" }); };
+  tick(); setInterval(tick, 30000);
+  fetch("https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.978&current=temperature_2m&timezone=Asia%2FSeoul")
+    .then(r => r.json()).then(j => { const c = Math.round(j?.current?.temperature_2m); if (Number.isFinite(c)) { temp.textContent = " · " + c + "°C"; src.removeAttribute("hidden"); if (c <= 5) tip.removeAttribute("hidden"); } }).catch(() => {});
+  return h("p", { class: "seoul-now" }, "🕒 " + tx(NOW_TXT.now) + " ", time, temp, " ", src, " ", tip);
+}
+
 function siteNav(L: Lang, active: string): HTMLElement {
   const k = L5of(L), pre = guidePre(L), tx = (o: Record<string, string>) => o[k] ?? o.en;
   const a = (id: string, href: string, ...kids: Child[]) => h("a", { class: id === active ? "hf-nav-a on" : "hf-nav-a", href }, ...kids);

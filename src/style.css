@@ -625,3 +625,6 @@ body.dark-body { background: #dae0e6; background-image: none; }
 .hf-chip:hover{border-color:#0079d3;color:#0079d3}.hf-chip.on{background:#0079d3;border-color:#0079d3;color:#fff}
 @media(min-width:1240px){.hf-chips{display:none}}
 .hf-post{scroll-margin-top:60px}
+/* 12-28 지금 서울 시각·기온 */
+.seoul-now{margin:8px 0 0;font-size:14px;color:#576f76}.seoul-now b{color:#1c1c1c}.seoul-now .sn-tip{margin-left:6px;font-weight:700;color:#0079d3;text-decoration:none;white-space:nowrap}
+.seoul-now .sn-src{font-size:11px;color:#878a8c}
