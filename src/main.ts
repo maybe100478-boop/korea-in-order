@@ -128,7 +128,7 @@ function homeFeed(L: Lang, choose: (id: Lang) => void): HTMLElement {
 }
 
 /** 12-26 유진님: 「메인 화면 말고 다른 페이지에 가도 좌우 레이아웃이 따라왔으면」 — 왼쪽 메뉴·오른쪽 안내 칸을 모든 화면에서 같이 쓴다 (PC 1240px 이상에서만 보임) */
-/** 12-30 매일 개선 (참고: Lonely Planet 나라 페이지의 「Things to know · Money · Get connected」 묶음 — 구조만): 흩어진 생활 안내를 첫 화면 한 칸에 타일로 */
+/** 12-29 매일 개선 (참고: Lonely Planet 나라 페이지의 「Things to know · Money · Get connected」 묶음 — 구조만): 흩어진 생활 안내를 첫 화면 한 칸에 타일로 */
 const KNOW_TXT = { en: "Things to know", ko: "알아 둘 것", ja: "知っておくこと", zh: "须知", tw: "須知" };
 const KNOW: [string, string, Record<string, string>][] = [
   ["before-you-fly-korea/", "🛂", { en: "Before you fly", ko: "출발 전 준비", ja: "出発前の準備", zh: "出发前准备", tw: "出發前準備" }],
