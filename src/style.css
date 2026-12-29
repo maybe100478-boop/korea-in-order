@@ -634,4 +634,4 @@ body.dark-body { background: #dae0e6; background-image: none; }
 .know-a { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 10px; border: 1px solid #d6dbe6; border-radius: 6px; color: #1a1a1b; text-decoration: none; font-size: 14px; font-weight: 600; line-height: 1.25; background: #f7f9fc; }
 .know-a:hover, .know-a:focus-visible { border-color: #0079d3; background: #eef5fd; }
 .know-i { font-size: 22px; flex: none; }
-@media (min-width: 700px) { .know-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 700px) { .know-grid { grid-template-columns: repeat(4, 1fr); } .know-a { font-size: 13px; } }

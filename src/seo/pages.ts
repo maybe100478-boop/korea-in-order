@@ -238,6 +238,7 @@ function guidePage(L: PL): Page {
 <h2>${X(L, "Where to sleep", "どこに泊まる", "住哪里")}</h2><ul class="links"><li><a href="../where-to-stay-seoul-first-time/">${X(L, "Myeongdong, and these three hotels", "明洞、この3つのホテル", "明洞，这三家酒店")}</a></li></ul>
 <h2>${X(L, "Coming in winter?", "冬に行くなら", "冬天去？")}</h2><ul class="links"><li><a href="../seoul-in-winter/">${X(L, "Seoul in winter: how cold, what to pack", "冬のソウル：寒さと持ち物", "冬天的首尔：有多冷、带什么")}</a></li><li><a href="../new-years-eve-seoul-bosingak-bell/">${X(L, "New Year's Eve: Bosingak bell, last trains at 2 a.m.", "大晦日：普信閣の鐘、終電は午前2時", "跨年：普信阁敲钟，末班车凌晨2点")}</a></li><li><a href="../gimpo-airport-to-seoul/">${X(L, "Landing at Gimpo (GMP) instead of Incheon?", "仁川ではなく金浦（GMP）に着くなら", "到的是金浦（GMP）不是仁川？")}</a></li><li><a href="../korean-restaurant-call-bell/">${X(L, "Calling the staff in a restaurant: the bell and jeogiyo", "食堂で店員さんを呼ぶ：ボタンと「チョギヨ」", "在餐厅叫服务员：呼叫铃和「저기요」")}</a></li><li><a href="../lunar-new-year-seoul-2027/">${X(L, "Lunar New Year 2027 (Feb 6–9): what is open", "2027年の旧正月（2月6〜9日）：開いているもの", "2027年春节（2月6日至9日）：什么开门")}</a></li></ul>
 <h2>${X(L, "K-pop, dramas and films", "K-POP・ドラマ・映画", "K-pop、韩剧和电影")}</h2><ul class="links"><li><a href="../kpop-demon-hunters-seoul-locations/">${X(L, "KPop Demon Hunters in Seoul: 9 real places", "KPop Demon Huntersのソウル：本物の場所9か所", "《KPop猎魔女团》首尔9个真实地点")}</a></li><li><a href="../k-drama-filming-locations-seoul/">${X(L, "K-drama filming locations: Itaewon Class, Vincenzo, Our Beloved Summer", "韓国ドラマのロケ地：梨泰院クラス・ヴィンチェンツォ・その年、私たちは", "韩剧取景地：《梨泰院Class》《黑道律师文森佐》《那年，我们的夏天》")}</a></li><li><a href="../kpop-agency-buildings-seoul/">${X(L, "K-pop agency buildings: HYBE, SM, YG, JYP", "K-POP事務所の建物：HYBE・SM・YG・JYP", "K-pop经纪公司大楼：HYBE、SM、YG、JYP")}</a></li></ul>
+<h2>${X(L, "Apps", "アプリ", "应用")}</h2><ul class="links"><li><a href="../naver-map-without-korean-number/">${X(L, "NAVER Map in English, and booking without a Korean number", "NAVERマップの使い方と、韓国の番号なしでの予約", "NAVER地图怎么用，没有韩国手机号怎么预订")}</a></li></ul>
 <h2>${X(L, "Beyond Seoul", "ソウルの外へ", "首尔以外")}</h2><ul class="links"><li><a href="../ktx-from-seoul-busan-gyeongju/">${X(L, "Busan, Gyeongju, Jeonju by KTX: times, stations, booking", "釜山・慶州・全州へKTXで：時間・駅・予約", "坐KTX去釜山、庆州、全州：时间、车站、订票")}</a></li></ul>
 <h2>${X(L, "Food", "食事", "吃饭")}</h2><ul class="links"><li><a href="../korean-menu-names/">${X(L, "Reading a Korean menu: 55 dishes", "韓国のメニューを読む：55品", "看懂韩国菜单：55道菜")}</a></li></ul>
 <h2>${X(L, "Money", "お金", "钱")}</h2><ul class="links"><li><a href="../paying-in-korea/">${X(L, "Paying in Korea: cards, T-money, Climate Card, cash", "韓国での支払い：カード・T-money・気候同行カード・現金", "在韩国付钱：信用卡、T-money、气候同行卡、现金")}</a></li></ul>
@@ -355,6 +356,45 @@ function winterPage(L: PL): Page {
 <h2>${X(L, "When it is too cold, swap the day", "寒すぎる日は、その日を入れ替え", "太冷的时候，换一天的行程")}</h2>
 <p>${X(L, "Our 7-day plan has a swap plan for days 2 to 5. A good cold-day pick:", "7日間プランの2〜5日目には入れ替えプランがあります。寒い日のおすすめ：", "7天行程的第2到第5天都有替换方案。冷天推荐：")}</p>
 <ul class="links"><li><a href="../seoul-itinerary/day-4/swap/">${X(L, "Starfield Library, Bongeunsa and COEX: an easy bad-weather day", "ピョルマダン図書館・奉恩寺・COEX：天気が悪くても大丈夫な日", "星空图书馆、奉恩寺和COEX：天气不好也没关系的一天")}</a></li><li><a href="../seoul-itinerary/">${X(L, "7-day Seoul itinerary", "ソウル7日間プラン", "首尔7日游")}</a></li></ul>`);
+}
+
+/** 네이버 지도 + 한국 번호 없이 예약 (12-29): 네이버 공식 보도자료(2024-10-02, 2024-12-30, 2026-06-09, 06-10) + map.naver.com 직접 시험(12-29) */
+function naverPage(L: PL): Page {
+  const key = "naver-map-without-korean-number/";
+  const N = "https://www.navercorp.com/en/media/pressReleasesDetail?seq=";
+  return page(L, key,
+    X(L, "NAVER Map in English, and booking without a Korean phone number", "NAVERマップを日本語で使う・韓国の電話番号なしで予約する", "用中文使用NAVER地图，没有韩国手机号也能预订"),
+    X(L, "Use NAVER Map in English, Japanese or Chinese. Since June 2026, visitors can verify with a passport to book restaurants, order and pay without a Korean phone number.", "NAVERマップは日本語・英語・中国語に対応。2026年6月からはパスポート認証で、韓国の電話番号がなくてもお店の予約・注文・支払いができます。", "NAVER地图支持中文、英文、日文。2026年6月起，用护照认证后，没有韩国手机号也能预订餐厅、点餐和付款。"),
+    `${crumb(L, "../")}
+<h1>${X(L, "NAVER Map, set up for visitors", "旅行者のためのNAVERマップ", "游客怎么用NAVER地图")}</h1>
+<p class="lead">${X(L, "Install the app before you fly and set it to your language. If you want to book popular restaurants, verify your passport once in the app.", "出発前にアプリを入れて、言語を日本語に。人気店を予約したいなら、アプリでパスポート認証を1回。", "出发前装好App，把语言设成中文。想订热门餐厅的话，在App里做一次护照认证。")}</p>
+<h2>${X(L, "1. Use the app, not the website", "1. ウェブではなくアプリで", "1. 用App，不要用网页")}</h2>
+<dl class="rows">
+<div class="row"><dt>${X(L, "Four languages in the app", "アプリは4言語", "App有四种语言")}</dt><dd>${X(L, "Korean, English, Japanese and Chinese. It follows your phone's language, or you can change it in the app's settings.", "韓国語・英語・日本語・中国語。スマホの言語に合わせて表示され、アプリの設定でも変えられます。", "韩文、英文、日文、中文。会跟随手机语言，也可以在App设置里改。")}</dd></div>
+<div class="row"><dt>${X(L, "The website was in Korean when we tried it", "ウェブ版は試したとき韓国語だけでした", "我们试的时候网页版只有韩文")}</dt><dd>${X(L, "We opened map.naver.com in an English browser on December 29, 2026, and every menu was still Korean.", "2026年12月29日に英語のブラウザで map.naver.com を開いても、メニューはすべて韓国語でした。", "2026年12月29日用英文浏览器打开map.naver.com，菜单还是全韩文。")}</dd></div>
+</dl>
+<h2>${X(L, "2. Search so it finds the place", "2. 見つかる検索のしかた", "2. 怎么搜才搜得到")}</h2>
+<dl class="rows">
+<div class="row"><dt>${X(L, "Landmark names in English work", "有名な場所は英語名でOK", "景点英文名可以搜")}</dt><dd>${X(L, "\"Gyeongbokgung Palace\" gave us the right place first.", "「Gyeongbokgung Palace」で、いちばん上に景福宮が出ました。", "搜“Gyeongbokgung Palace”，第一个就是景福宫。")}</dd></div>
+<div class="row"><dt>${X(L, "Descriptions may not", "説明のような検索は苦手", "描述性的词不一定行")}</dt><dd>${X(L, "\"vegan restaurant Hongdae\" gave us no results on the website. Copy the Korean name of a place when you have it. That is the surest search.", "ウェブ版で「vegan restaurant Hongdae」は0件でした。韓国語の店名があればコピーして検索するのがいちばん確実。", "在网页版搜“vegan restaurant Hongdae”没有结果。有韩文店名就复制韩文搜，最可靠。")}</dd></div>
+<div class="row"><dt>${X(L, "Read local reviews", "地元の人の口コミも読める", "可以看当地人的评论")}</dt><dd>${X(L, "Korean text reviews and restaurant filters are translated in the app.", "アプリでは韓国語の口コミとお店の絞り込みが翻訳されます。", "App会翻译韩文评论和餐厅筛选条件。")}</dd></div>
+</dl>
+<h2>${X(L, "3. Book without a Korean phone number", "3. 韓国の電話番号なしで予約する", "3. 没有韩国手机号也能预订")}</h2>
+<p>${X(L, "This used to be the wall most visitors hit. NAVER opened Passport Verification on June 4, 2026.", "以前は多くの旅行者がここでつまずきました。NAVERは2026年6月4日にパスポート認証を始めました。", "以前很多游客卡在这一步。NAVER从2026年6月4日开始提供护照认证。")}</p>
+<dl class="rows">
+<div class="row"><dt>${X(L, "Who can use it", "使える人", "谁可以用")}</dt><dd>${X(L, "Anyone with a passport issued outside Korea.", "韓国以外で発行されたパスポートを持つ人。", "持有韩国以外签发护照的人。")}</dd></div>
+<div class="row"><dt>${X(L, "What it opens", "できること", "能做什么")}</dt><dd>${X(L, "NAVER Booking, NAVER Order and payment through NAVER Map.", "NAVERマップからの予約（NAVER Booking）・注文（NAVER Order）・支払い。", "通过NAVER地图预订（NAVER Booking）、点餐（NAVER Order）和付款。")}</dd></div>
+<div class="row"><dt>${X(L, "How", "やり方", "怎么做")}</dt><dd>${X(L, "On your phone, with your passport. NAVER says you do not need to contact customer support. Do it before you head out, not at the restaurant door.", "スマホとパスポートだけ。NAVERによると問い合わせは不要。お店の前ではなく、出かける前に済ませて。", "用手机和护照就行。NAVER表示不用联系客服。最好出门前先做好，别等到了店门口。")}</dd></div>
+</dl>
+<p class="fine">${X(L, "We have not tested Passport Verification ourselves, because we hold Korean passports. NAVER's announcement does not list which foreign cards are accepted.", "パスポート認証は私たち自身では試せていません（韓国のパスポートのため）。使える海外カードの種類はNAVERの発表に書かれていません。", "我们持韩国护照，所以没能亲自测试护照认证。NAVER的公告没有写支持哪些境外卡。")}</p>
+<h2>${X(L, "4. Still stuck?", "4. それでも困ったら", "4. 还是不行？")}</h2>
+<ul class="links">
+<li>${X(L, "Ask your hotel front desk to call the restaurant.", "ホテルのフロントに電話をお願いする。", "请酒店前台帮忙打电话。")}</li>
+<li>${X(L, "Call 1330, the Korea Travel Helpline, for travel questions in English, Japanese or Chinese. From abroad: +82-2-1330.", "旅行の質問は1330（韓国旅行ヘルプライン、日本語OK）へ。海外からは +82-2-1330。", "旅行问题可以打1330韩国旅游咨询热线（有中文）。从国外打 +82-2-1330。")}</li>
+<li><a href="/#/${L}/book">${X(L, "Ask us for booking help (free while we test)", "予約の手伝いを頼む（お試し中は無料）", "找我们帮忙预订（测试期间免费）")}</a></li>
+</ul>
+<ul class="links"><li><a href="../korean-menu-names/">${X(L, "Reading a Korean menu: 55 dishes", "韓国のメニューを読む：55品", "看懂韩国菜单：55道菜")}</a></li><li><a href="../ktx-from-seoul-busan-gyeongju/">${X(L, "Trains also need no Korean number", "列車の予約も韓国の番号はいりません", "订火车票也不需要韩国手机号")}</a></li></ul>
+<p class="fine">${X(L, "Sources: NAVER press releases", "出典：NAVERのプレスリリース", "来源：NAVER新闻稿")} <a href="${N}10034413" target="_blank" rel="noopener">2026-06-09</a> · <a href="${N}32216" target="_blank" rel="noopener">2024-12-30</a> · <a href="${N}32081" target="_blank" rel="noopener">2024-10-02</a>. ${X(L, "Checked 2026-12-29.", "2026-12-29確認。", "2026-12-29确认。")}</p>`);
 }
 
 /** 지방 가기 (12-29): 시간·편수는 코레일 공식 시간표(2026-10-13 게시, 매일 열차), 코버스·티머니 공식 조회 = plan-route 와 같은 값. 예매·패스·환불은 korail.com 외국인용 공지(2026-11-20, 12-04, 12-19) */
@@ -791,7 +831,7 @@ function guardPage(L: PL): Page {
 }
 
 export function seoPages(): Page[] {
-  return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), shortTripPage(L, 5), shortTripPage(L, 3), stayPage(L), winterPage(L), nyePage(L), payPage(L), menuPage(L), trainsPage(L), lunarNewYearPage(L), callBellPage(L), taxRefundPage(L), kpdhPage(L), kdramaPage(L), kpopAgencyPage(L), transitTourPage(L), palacesPage(L), seoulSkyPage(L), guardPage(L), gimpoPage(L), ...DAYS.map(d => dayPage(L, d)), ...Object.keys(ALT_DAYS).map(n => altDayPage(L, Number(n))), departPage(L)]);
+  return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), shortTripPage(L, 5), shortTripPage(L, 3), stayPage(L), winterPage(L), nyePage(L), payPage(L), menuPage(L), trainsPage(L), naverPage(L), lunarNewYearPage(L), callBellPage(L), taxRefundPage(L), kpdhPage(L), kdramaPage(L), kpopAgencyPage(L), transitTourPage(L), palacesPage(L), seoulSkyPage(L), guardPage(L), gimpoPage(L), ...DAYS.map(d => dayPage(L, d)), ...Object.keys(ALT_DAYS).map(n => altDayPage(L, Number(n))), departPage(L)]);
 }
 
 const CSS = `.snav,.sbox{display:none}@media(min-width:1240px){.shell{display:grid;grid-template-columns:230px minmax(0,1fr) 312px;gap:24px;max-width:1290px;margin:0 auto;padding:20px 24px 40px;align-items:start}.shell main{margin:0;max-width:none}.snav,.sbox{display:block;position:sticky;top:72px}.snav{background:#fff;border:1px solid #ccc;border-radius:6px;padding:8px}.snav a{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:8px;color:#1c1c1c;text-decoration:none;font-size:14.5px}.snav a:hover{background:#f2f4f5}.snav .h{margin:14px 12px 4px;font-size:11px;font-weight:700;letter-spacing:.08em;color:#878a8c;text-transform:uppercase;border-top:1px solid #edeff1;padding-top:12px}.snav i{width:10px;height:10px;border-radius:50%;background:#0079d3;flex:none}.card{background:#fff;border:1px solid #ccc;border-radius:6px;overflow:hidden;margin-bottom:12px}.card .ch{background:#1f3a8a;color:#fff;font-weight:700;font-size:14px;padding:9px 12px}.card p,.card ol{margin:10px 12px;font-size:14px;line-height:1.5}.card ol{padding-left:30px}.card .b{display:block;margin:8px 12px;text-align:center;background:#0079d3;color:#fff;border-radius:20px;padding:10px;font-weight:700;text-decoration:none}.card .b.o{background:#fff;color:#0079d3;border:1px solid #0079d3}}

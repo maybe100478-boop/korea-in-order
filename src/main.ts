@@ -133,6 +133,8 @@ const KNOW_TXT = { en: "Things to know", ko: "알아 둘 것", ja: "知ってお
 const KNOW: [string, string, Record<string, string>][] = [
   ["before-you-fly-korea/", "🛂", { en: "Before you fly", ko: "출발 전 준비", ja: "出発前の準備", zh: "出发前准备", tw: "出發前準備" }],
   ["paying-in-korea/", "💳", { en: "Paying", ko: "돈 내기", ja: "支払い", zh: "付钱", tw: "付錢" }],
+  ["naver-map-without-korean-number/", "🗺️", { en: "NAVER Map, booking", ko: "네이버 지도·예약", ja: "NAVERマップ・予約", zh: "NAVER地图·预订", tw: "NAVER地圖·預訂" }],
+  ["ktx-from-seoul-busan-gyeongju/", "🚄", { en: "KTX to Busan", ko: "KTX로 지방 가기", ja: "KTXで地方へ", zh: "坐KTX去釜山", tw: "搭KTX去釜山" }],
   ["korean-menu-names/", "🍜", { en: "Reading a menu", ko: "메뉴판 읽기", ja: "メニューを読む", zh: "看懂菜单", tw: "看懂菜單" }],
   ["korean-restaurant-call-bell/", "🔔", { en: "Calling the staff", ko: "직원 부르기", ja: "店員を呼ぶ", zh: "叫服务员", tw: "叫服務員" }],
   ["korea-tax-refund/", "🧾", { en: "Tax refund", ko: "세금 환급", ja: "免税", zh: "退税", tw: "退稅" }],
