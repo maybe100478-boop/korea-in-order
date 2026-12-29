@@ -628,3 +628,10 @@ body.dark-body { background: #dae0e6; background-image: none; }
 /* 12-28 지금 서울 시각·기온 */
 .seoul-now{margin:8px 0 0;font-size:14px;color:#576f76}.seoul-now b{color:#1c1c1c}.seoul-now .sn-tip{margin-left:6px;font-weight:700;color:#0079d3;text-decoration:none;white-space:nowrap}
 .seoul-now .sn-src{font-size:11px;color:#878a8c}
+
+/* 12-30 첫 화면 「알아 둘 것」 타일 */
+.know-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 10px 12px 12px; }
+.know-a { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 10px; border: 1px solid #d6dbe6; border-radius: 6px; color: #1a1a1b; text-decoration: none; font-size: 14px; font-weight: 600; line-height: 1.25; background: #f7f9fc; }
+.know-a:hover, .know-a:focus-visible { border-color: #0079d3; background: #eef5fd; }
+.know-i { font-size: 22px; flex: none; }
+@media (min-width: 700px) { .know-grid { grid-template-columns: repeat(3, 1fr); } }

@@ -121,13 +121,28 @@ function homeFeed(L: Lang, choose: (id: Lang) => void): HTMLElement {
     h("div", { class: "hf-main" },
       nav,
       siteSide(L, plan),
-      h("div", { class: "hf-feed" }, ...cards,
+      h("div", { class: "hf-feed" }, cards[0], knowCard(L), ...cards.slice(1),
         h("section", { class: "hf-card", id: "about" }, h("div", { class: "hf-h" }, tx(HOME_TEXT.who)), h("p", {}, tx(HOME_TEXT.who1)), h("p", {}, tx(HOME_TEXT.who2)), h("p", {}, tx(HOME_TEXT.who3))),
         h("p", { class: "fine" }, "📖 ", ...([["guide/", "Guides"], ["ja/guide/", "日本語"], ["zh/guide/", "简体"], ["tw/guide/", "繁體"]] as const).flatMap(([href, label], i) => [i ? " · " : "", h("a", { href }, label)])),
         h("p", { class: "fine" }, t(L, "s1.fares_note")))));
 }
 
 /** 12-26 유진님: 「메인 화면 말고 다른 페이지에 가도 좌우 레이아웃이 따라왔으면」 — 왼쪽 메뉴·오른쪽 안내 칸을 모든 화면에서 같이 쓴다 (PC 1240px 이상에서만 보임) */
+/** 12-30 매일 개선 (참고: Lonely Planet 나라 페이지의 「Things to know · Money · Get connected」 묶음 — 구조만): 흩어진 생활 안내를 첫 화면 한 칸에 타일로 */
+const KNOW_TXT = { en: "Things to know", ko: "알아 둘 것", ja: "知っておくこと", zh: "须知", tw: "須知" };
+const KNOW: [string, string, Record<string, string>][] = [
+  ["before-you-fly-korea/", "🛂", { en: "Before you fly", ko: "출발 전 준비", ja: "出発前の準備", zh: "出发前准备", tw: "出發前準備" }],
+  ["paying-in-korea/", "💳", { en: "Paying", ko: "돈 내기", ja: "支払い", zh: "付钱", tw: "付錢" }],
+  ["korean-menu-names/", "🍜", { en: "Reading a menu", ko: "메뉴판 읽기", ja: "メニューを読む", zh: "看懂菜单", tw: "看懂菜單" }],
+  ["korean-restaurant-call-bell/", "🔔", { en: "Calling the staff", ko: "직원 부르기", ja: "店員を呼ぶ", zh: "叫服务员", tw: "叫服務員" }],
+  ["korea-tax-refund/", "🧾", { en: "Tax refund", ko: "세금 환급", ja: "免税", zh: "退税", tw: "退稅" }],
+  ["first-time-korea-faq/", "❓", { en: "First-timer FAQ", ko: "처음 질문 모음", ja: "初めての質問集", zh: "第一次常见问题", tw: "第一次常見問題" }]
+];
+function knowCard(L: Lang): HTMLElement {
+  const k = L5of(L), pre = guidePre(L), tx = (o: Record<string, string>) => o[k] ?? o.en;
+  return h("section", { class: "hf-card know", id: "know" }, h("div", { class: "hf-h" }, "🧳 " + tx(KNOW_TXT)),
+    h("div", { class: "know-grid" }, ...KNOW.map(([href, ic, label]) => h("a", { class: "know-a", href: pre + href }, h("span", { class: "know-i", "aria-hidden": "true" }, ic), h("span", {}, tx(label))))));
+}
 const TAX_TXT = { en: "Tax refund", ko: "세금 환급", ja: "免税", zh: "退税", tw: "退稅" };
 /** 12-28 매일 개선 (참고: VisitSeoul 머리말의 현재 기온): 첫 화면에 「지금 서울 — 시각 · 기온」. 기온은 Open-Meteo(무료, CC BY 4.0) — 못 받으면 시각만 */
 const NOW_TXT = { now: { en: "Seoul now", ko: "지금 서울", ja: "いまのソウル", zh: "首尔现在", tw: "首爾現在" }, cold: { en: "Cold — what to pack", ko: "추워요 — 옷 챙기기", ja: "寒いです — 持ち物", zh: "很冷 — 带什么", tw: "很冷 — 帶什麼" } };
