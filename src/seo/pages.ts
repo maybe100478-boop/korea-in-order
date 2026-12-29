@@ -838,7 +838,7 @@ const CSS = `.snav,.sbox{display:none}@media(min-width:1240px){.shell{display:gr
 :root{--bg:#dae0e6;--card:#fff;--line:#ccc;--ink:#1c1c1c;--soft:#576f76;--accent:#0079d3;--red:#b3261e}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"Segoe UI",Roboto,"Hiragino Sans","Yu Gothic","Noto Sans KR",sans-serif}
 .topbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px;min-height:52px}
-.top{display:flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;color:var(--ink);white-space:nowrap}.top i{width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px}
+.top{display:flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;color:var(--ink);white-space:nowrap}.logo-mark{width:32px;height:32px;flex:none;display:block}
 .tr{display:flex;align-items:center;gap:10px;min-width:0}.lang{font-size:13px;color:var(--soft)}.lang a{color:var(--soft)}.plan{background:var(--accent);color:#fff!important;border-radius:20px;padding:7px 14px;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
 .promise{background:#fff;border-bottom:1px solid var(--line);padding:8px 16px;font-size:13.5px;color:var(--soft);text-align:center}.promise b{color:var(--ink)}
 main{max-width:760px;margin:16px auto 40px;padding:20px 22px 28px;background:var(--card);border:1px solid var(--line);border-radius:8px}
@@ -892,7 +892,7 @@ export function renderPage(p: Page): string {
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>${FAQ_LD.has(p.path) ? `<script type="application/ld+json">${JSON.stringify(FAQ_LD.get(p.path)).replace(/</g, "\\u003c")}</script>` : ""}
 <style>${CSS}</style>
 </head><body>
-<header class="topbar"><a class="top" href="${root}${p.lang === "en" ? "" : "?l=" + p.lang}"><i>K</i>KOREA IN ORDER</a><div class="tr">${other}<a class="plan" href="${root}#/${p.lang}">${PLAN_TXT[p.lang]}</a></div></header>
+<header class="topbar"><a class="top" href="${root}${p.lang === "en" ? "" : "?l=" + p.lang}"><img class="logo-mark" src="${root}icon.svg" alt="" width="32" height="32">KOREA IN ORDER</a><div class="tr">${other}<a class="plan" href="${root}#/${p.lang}">${PLAN_TXT[p.lang]}</a></div></header>
 <div class="promise">${PROMISE[p.lang]}</div>
 <div class="shell">${sideNav(root, p.lang)}<main>
 ${heroFig(root, heroOf(p.key))}

@@ -62,7 +62,7 @@ function langChip(lang: Lang) {
   return b;
 }
 
-const homeBtn = (_lang: Lang) => link("#/", "home brandlink", h("i", {}, "K"), h("span", {}, "KOREA IN ORDER"));
+const homeBtn = (_lang: Lang) => link("#/", "home brandlink", h("img", { class: "logo-mark", src: "icon.svg", alt: "", width: "32", height: "32" }), h("span", {}, "KOREA IN ORDER"));
 
 /* ---------- S1 언어 고르기 ---------- */
 
@@ -115,7 +115,7 @@ function homeFeed(L: Lang, choose: (id: Lang) => void): HTMLElement {
   const topPlan = h("button", { type: "button", class: "hf-top-btn" }, tx(HOME_TEXT.plan));
   topPlan.addEventListener("click", () => choose(L));
   return h("main", { class: "hf", id: "top" },
-    h("header", { class: "hf-top" }, h("a", { class: "hf-logo", href: "#/", "aria-label": "Home" }, h("i", {}, "K"), t(L, "brand.name")), h("div", { class: "hf-top-r" }, langBar, topPlan)),
+    h("header", { class: "hf-top" }, h("a", { class: "hf-logo", href: "#/", "aria-label": "Home" }, h("img", { class: "logo-mark", src: "icon.svg", alt: "", width: "32", height: "32" }), t(L, "brand.name")), h("div", { class: "hf-top-r" }, langBar, topPlan)),
     h("div", { class: "hf-head" }, h("h1", {}, tx(HOME_TEXT.title)), h("p", {}, tx(HOME_TEXT.sub)), seoulNow(L)),
     chips,
     h("div", { class: "hf-main" },
