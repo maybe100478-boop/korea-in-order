@@ -238,6 +238,7 @@ function guidePage(L: PL): Page {
 <h2>${X(L, "Where to sleep", "どこに泊まる", "住哪里")}</h2><ul class="links"><li><a href="../where-to-stay-seoul-first-time/">${X(L, "Myeongdong, and these three hotels", "明洞、この3つのホテル", "明洞，这三家酒店")}</a></li></ul>
 <h2>${X(L, "Coming in winter?", "冬に行くなら", "冬天去？")}</h2><ul class="links"><li><a href="../seoul-in-winter/">${X(L, "Seoul in winter: how cold, what to pack", "冬のソウル：寒さと持ち物", "冬天的首尔：有多冷、带什么")}</a></li><li><a href="../new-years-eve-seoul-bosingak-bell/">${X(L, "New Year's Eve: Bosingak bell, last trains at 2 a.m.", "大晦日：普信閣の鐘、終電は午前2時", "跨年：普信阁敲钟，末班车凌晨2点")}</a></li><li><a href="../gimpo-airport-to-seoul/">${X(L, "Landing at Gimpo (GMP) instead of Incheon?", "仁川ではなく金浦（GMP）に着くなら", "到的是金浦（GMP）不是仁川？")}</a></li><li><a href="../korean-restaurant-call-bell/">${X(L, "Calling the staff in a restaurant: the bell and jeogiyo", "食堂で店員さんを呼ぶ：ボタンと「チョギヨ」", "在餐厅叫服务员：呼叫铃和「저기요」")}</a></li><li><a href="../lunar-new-year-seoul-2027/">${X(L, "Lunar New Year 2027 (Feb 6–9): what is open", "2027年の旧正月（2月6〜9日）：開いているもの", "2027年春节（2月6日至9日）：什么开门")}</a></li></ul>
 <h2>${X(L, "K-pop, dramas and films", "K-POP・ドラマ・映画", "K-pop、韩剧和电影")}</h2><ul class="links"><li><a href="../kpop-demon-hunters-seoul-locations/">${X(L, "KPop Demon Hunters in Seoul: 9 real places", "KPop Demon Huntersのソウル：本物の場所9か所", "《KPop猎魔女团》首尔9个真实地点")}</a></li><li><a href="../k-drama-filming-locations-seoul/">${X(L, "K-drama filming locations: Itaewon Class, Vincenzo, Our Beloved Summer", "韓国ドラマのロケ地：梨泰院クラス・ヴィンチェンツォ・その年、私たちは", "韩剧取景地：《梨泰院Class》《黑道律师文森佐》《那年，我们的夏天》")}</a></li><li><a href="../kpop-agency-buildings-seoul/">${X(L, "K-pop agency buildings: HYBE, SM, YG, JYP", "K-POP事務所の建物：HYBE・SM・YG・JYP", "K-pop经纪公司大楼：HYBE、SM、YG、JYP")}</a></li></ul>
+<h2>${X(L, "Beyond Seoul", "ソウルの外へ", "首尔以外")}</h2><ul class="links"><li><a href="../ktx-from-seoul-busan-gyeongju/">${X(L, "Busan, Gyeongju, Jeonju by KTX: times, stations, booking", "釜山・慶州・全州へKTXで：時間・駅・予約", "坐KTX去釜山、庆州、全州：时间、车站、订票")}</a></li></ul>
 <h2>${X(L, "Food", "食事", "吃饭")}</h2><ul class="links"><li><a href="../korean-menu-names/">${X(L, "Reading a Korean menu: 55 dishes", "韓国のメニューを読む：55品", "看懂韩国菜单：55道菜")}</a></li></ul>
 <h2>${X(L, "Money", "お金", "钱")}</h2><ul class="links"><li><a href="../paying-in-korea/">${X(L, "Paying in Korea: cards, T-money, Climate Card, cash", "韓国での支払い：カード・T-money・気候同行カード・現金", "在韩国付钱：信用卡、T-money、气候同行卡、现金")}</a></li></ul>
 <h2>${X(L, "Going home", "帰国の日", "回国那天")}</h2><ul class="links"><li><a href="../korea-tax-refund/">${X(L, "Tax refund: at the store or at the airport", "免税：お店か空港で", "退税：在店里或机场")}</a></li><li><a href="../seoul-to-incheon-airport/">${X(L, "When to leave Seoul for Incheon Airport", "ソウルから仁川空港へ何時に出るか", "从首尔几点出发去仁川机场")}</a></li><li><a href="../incheon-airport-transit-tour/">${X(L, "Just a layover? Incheon Airport transit tour", "乗り継ぎだけ？仁川空港トランジットツアー", "只是转机？仁川机场转机旅游")}</a></li></ul>
@@ -354,6 +355,62 @@ function winterPage(L: PL): Page {
 <h2>${X(L, "When it is too cold, swap the day", "寒すぎる日は、その日を入れ替え", "太冷的时候，换一天的行程")}</h2>
 <p>${X(L, "Our 7-day plan has a swap plan for days 2 to 5. A good cold-day pick:", "7日間プランの2〜5日目には入れ替えプランがあります。寒い日のおすすめ：", "7天行程的第2到第5天都有替换方案。冷天推荐：")}</p>
 <ul class="links"><li><a href="../seoul-itinerary/day-4/swap/">${X(L, "Starfield Library, Bongeunsa and COEX: an easy bad-weather day", "ピョルマダン図書館・奉恩寺・COEX：天気が悪くても大丈夫な日", "星空图书馆、奉恩寺和COEX：天气不好也没关系的一天")}</a></li><li><a href="../seoul-itinerary/">${X(L, "7-day Seoul itinerary", "ソウル7日間プラン", "首尔7日游")}</a></li></ul>`);
+}
+
+/** 지방 가기 (12-29): 시간·편수는 코레일 공식 시간표(2026-10-13 게시, 매일 열차), 코버스·티머니 공식 조회 = plan-route 와 같은 값. 예매·패스·환불은 korail.com 외국인용 공지(2026-11-20, 12-04, 12-19) */
+function trainsPage(L: PL): Page {
+  const key = "ktx-from-seoul-busan-gyeongju/";
+  const K = "https://www.korail.com/global/eng/siteInfo/notice/";
+  const BUS = "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140657";
+  const hm = (m: number) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`;
+  const T: [[string, string, string], [string, string, string], number, number, number][] = [
+    [["Busan", "釜山", "釜山"], ["Seoul Station", "ソウル駅", "首尔站"], 138, 164, 49],
+    [["Gyeongju", "慶州", "庆州"], ["Seoul Station", "ソウル駅", "首尔站"], 118, 134, 22],
+    [["Daegu (Dongdaegu)", "大邱（東大邱駅）", "大邱（东大邱站）"], ["Seoul Station", "ソウル駅", "首尔站"], 98, 115, 50],
+    [["Gangneung", "江陵", "江陵"], ["Seoul Station", "ソウル駅", "首尔站"], 111, 123, 14],
+    [["Jeonju", "全州", "全州"], ["Yongsan Station", "龍山駅", "龙山站"], 88, 103, 18],
+    [["Yeosu (Yeosu-Expo)", "麗水（麗水エキスポ駅）", "丽水（丽水世博站）"], ["Yongsan Station", "龍山駅", "龙山站"], 168, 185, 17],
+    [["Andong", "安東", "安东"], ["Cheongnyangni Station", "清凉里駅", "清凉里站"], 114, 116, 10]
+  ];
+  const rows = T.map(([c, st, a, b, n]) => `<div class="row"><dt>${X(L, c[0], c[1], c[2])} · ${hm(a)}–${hm(b)}</dt><dd>${X(L, `From ${st[0]}, ${n} trains a day`, `${st[1]}から、1日${n}本`, `从${st[2]}出发，每天${n}班`)}</dd></div>`).join("\n");
+  return page(L, key,
+    X(L, "Seoul to Busan, Gyeongju and Jeonju by KTX: times, stations, booking", "ソウルから釜山・慶州・全州へKTXで：所要時間・駅・予約", "首尔坐KTX去釜山、庆州、全州：时间、车站、订票"),
+    X(L, "Seoul to Busan takes 2:18 to 2:44 by KTX, Gyeongju about 2 hours. Which Seoul station to use, booking two months ahead with a foreign card, KORAIL PASS prices, and 2027 Lunar New Year ticket dates.", "ソウル〜釜山はKTXで2:18〜2:44、慶州は約2時間。出発駅、海外カードでの2か月前からの予約、KORAIL PASSの料金、2027年ソルラルの切符の注意まで。", "首尔到釜山坐KTX要2:18到2:44，庆州约2小时。从哪个车站出发、用境外信用卡提前两个月订票、KORAIL PASS价格、2027年春节车票注意事项。"),
+    `${crumb(L, "../")}
+<h1>${X(L, "Leaving Seoul by train", "ソウルから列車で出かける", "从首尔坐火车去别的城市")}</h1>
+<p class="lead">${X(L, "Pick the city, go to the right Seoul station, and book on the official KORAIL website. You need an email address and a credit card, not a Korean phone number.", "行き先を決めて、正しい出発駅へ。予約はKORAILの公式サイトで。必要なのはメールアドレスとクレジットカードだけ、韓国の電話番号はいりません。", "选好城市，去对的车站，在KORAIL官网订票。只要邮箱和信用卡，不需要韩国手机号。")}</p>
+<h2>${X(L, "1. How long it takes, and which station", "1. 所要時間と出発駅", "1. 要多久，从哪个站出发")}</h2>
+<dl class="rows">
+${rows}
+</dl>
+<p class="fine">${X(L, "KTX, fastest to typical time (hours:minutes), counting trains that run every day. Seoul has several stations, so check the name on your ticket. Some fast trains also leave from Suseo Station in the south of the city.", "KTXの最速〜標準の時間（時:分）、毎日走る列車だけを数えました。ソウルには駅がいくつもあるので、切符の駅名を確認。市の南側の水西（スソ）駅から出る高速列車もあります。", "KTX最快到一般所需时间（时:分），只算每天都开的车次。首尔有好几个火车站，请看清车票上的站名。城南的水西站也有高铁出发。")}</p>
+<h2>${X(L, "2. Book the ticket", "2. 切符を予約する", "2. 订票")}</h2>
+<p><a href="https://www.korail.com/global/${L === "ja" ? "jpn" : L === "zh" ? "chn" : "eng"}/main" target="_blank" rel="noopener">${X(L, "KORAIL official website for foreigners", "外国人向けKORAIL公式サイト", "面向外国人的KORAIL官网")}</a></p>
+<dl class="rows">
+<div class="row"><dt>${X(L, "Opens two months before departure", "出発の2か月前から", "出发前两个月开始")}</dt><dd>${X(L, "It was one month until October 1, 2026, so older guides are out of date.", "2026年10月1日より前は1か月前でした。古い案内にはまだそう書いてあります。", "2026年10月1日以前是提前一个月，所以旧攻略已经过时。")}</dd></div>
+<div class="row"><dt>${X(L, "Foreign credit cards work", "海外のクレジットカードOK", "可以用境外信用卡")}</dt><dd>${X(L, "No membership needed. You enter an email address and a password. Write both down, because you need them to see your ticket again.", "会員登録は不要。メールアドレスとパスワードを入力します。あとで切符を見るのに必要なのでメモしておいて。", "不用注册会员，输入邮箱和密码即可。之后查看车票还要用，请记下来。")}</dd></div>
+<div class="row"><dt>${X(L, "Show the original ticket, not a screenshot", "スクリーンショットではなく元の切符を", "出示原始车票，不要用截图")}</dt><dd>${X(L, "No printing needed, but a screenshot or photo may not be accepted on the train.", "印刷は不要。ただしスクリーンショットや写真は認められないことがあります。", "不用打印，但截图或照片可能不被承认。")}</dd></div>
+<div class="row"><dt>${X(L, "Plans changed?", "予定が変わったら", "行程变了？")}</dt><dd>${X(L, "Refund it in MY TICKET before departure. Monday to Thursday it is free until 3 hours before. Friday to Sunday and on holidays it costs 400 won up to 2 days before, 5% the day before, then 10% and 20%.", "出発前ならMY TICKETから払い戻し。月〜木は3時間前まで無料。金〜日と祝日は2日前まで400ウォン、前日5%、当日は10%、3時間前からは20%。", "出发前在MY TICKET里退票。周一到周四，开车3小时前免费。周五到周日和节假日，2天前收400韩元，前一天5%，当天10%，3小时内20%。")}</dd></div>
+</dl>
+<h2>${X(L, "3. Traveling in February 2027? Read this first", "3. 2027年2月に行くなら先に確認", "3. 2027年2月去的话，先看这里")}</h2>
+<dl class="rows">
+<div class="row"><dt>${X(L, "Feb 5–9 (Lunar New Year)", "2月5〜9日（ソルラル）", "2月5日至9日（春节）")}</dt><dd>${X(L, "These tickets go on sale separately in January 2027. KORAIL had not named the day when we checked.", "この期間の切符は2027年1月に別に発売されます。確認した時点で発売日はまだ発表されていません。", "这几天的车票在2027年1月单独发售。我们查的时候还没公布具体日期。")}</dd></div>
+<div class="row"><dt>${X(L, "Feb 19 and later", "2月19日以降", "2月19日及以后")}</dt><dd>${X(L, "Not on sale yet. KORAIL is reviewing the timetable and will announce the new opening date.", "まだ発売前です。KORAILがダイヤの調整を検討中で、発売日はあらためて発表されます。", "还没开售。KORAIL正在调整时刻表，开售日期会另行公布。")}</dd></div>
+</dl>
+<h2>${X(L, "4. Is the KORAIL PASS worth it?", "4. KORAIL PASSは得？", "4. KORAIL PASS划算吗？")}</h2>
+<p>${X(L, "For foreign visitors only. You choose 2 to 5 travel days within 10 days. It suits a trip with several cities. For one return trip, compare it with normal tickets first.", "外国人旅行者専用。10日間のうち2〜5日を選んで使います。いくつもの町を回る人向き。1往復だけなら、ふつうの切符と比べてから。", "只卖给外国游客。在10天内选2到5天使用。适合去好几个城市的人。只往返一次的话，先和普通车票比一比。")}</p>
+<dl class="rows">
+<div class="row"><dt>${X(L, "Adult (13+)", "大人（13歳以上）", "成人（13岁以上）")}</dt><dd>${X(L, "2 days 131,000 won · 3 days 186,000 · 4 days 234,000 · 5 days 275,000. Children 6–12 pay about half.", "2日 131,000ウォン・3日 186,000・4日 234,000・5日 275,000。6〜12歳は約半額。", "2天131,000韩元·3天186,000·4天234,000·5天275,000。6到12岁约半价。")}</dd></div>
+<div class="row"><dt>${X(L, "Still reserve a seat", "座席の予約は別に必要", "还是要订座位")}</dt><dd>${X(L, "Up to two seats a day, in MY TICKET. The pass does not cover subways, city buses or temporary tourist trains.", "MY TICKETで1日2席まで。地下鉄・市内バス・臨時の観光列車には使えません。", "在MY TICKET里，每天最多两个座位。不能坐地铁、市内公交和临时观光列车。")}</dd></div>
+</dl>
+<h2>${X(L, "5. No KTX? Take the bus", "5. KTXがない町へはバスで", "5. 没有KTX的地方坐巴士")}</h2>
+<dl class="rows">
+<div class="row"><dt>${X(L, "Sokcho (Seoraksan) · about 2:20", "束草（雪岳山）・約2:20", "束草（雪岳山）·约2:20")}</dt><dd>${X(L, "Express bus from Seoul Express Bus Terminal, subway Lines 3, 7 and 9.", "ソウル高速バスターミナル（地下鉄3・7・9号線）から高速バス。", "从首尔高速巴士客运站（地铁3、7、9号线）坐高速巴士。")}</dd></div>
+<div class="row"><dt>${X(L, "Tongyeong · about 4:10", "統営・約4:10", "统营·约4:10")}</dt><dd>${X(L, "Same terminal. From Busan, intercity buses leave from Seobu (Sasang) Terminal.", "同じターミナルから。釜山からは西部（沙上）ターミナルの市外バス。", "同一个客运站。从釜山出发的话，在西部（沙上）客运站坐城际巴士。")}</dd></div>
+<div class="row"><dt>${X(L, "Buy at the terminal", "切符はターミナルで", "在客运站买票")}</dt><dd>${X(L, "Counter or kiosk, by cash or card. Buses have no toilet, but longer routes stop at a rest area.", "窓口か券売機で、現金かカード。車内にトイレはありませんが、長い路線は休憩所に止まります。", "柜台或自助机，现金或刷卡。车上没有厕所，但长途车会在服务区停车。")}</dd></div>
+</dl>
+<ul class="links"><li><a href="/plan-route/${L === "en" ? "" : "?l=" + L}">${X(L, "Put your cities on the map and split the nights", "行きたい町を地図で選んで泊数を決める", "在地图上选城市、分配住几晚")}</a></li><li><a href="../lunar-new-year-seoul-2027/">${X(L, "Seoul during Lunar New Year 2027", "2027年ソルラルのソウル", "2027年春节的首尔")}</a></li><li><a href="../paying-in-korea/">${X(L, "Paying in Korea", "韓国での支払い", "在韩国付钱")}</a></li></ul>
+<p class="fine">${X(L, "Sources:", "出典：", "来源：")} KORAIL <a href="https://www.korail.com/global/eng/siteInfo/notice" target="_blank" rel="noopener">${X(L, "booking, change and refund guides (Nov 20, 2026)", "予約・変更・払い戻し案内（2026-11-20）", "订票、改签、退票说明（2026-11-20）")}</a> · <a href="${K}26862" target="_blank" rel="noopener">KORAIL PASS</a> · <a href="${K}26981" target="_blank" rel="noopener">${X(L, "Lunar New Year notice", "ソルラルのお知らせ", "春节公告")}</a> · <a href="${K}27181" target="_blank" rel="noopener">${X(L, "February 19 notice", "2月19日以降のお知らせ", "2月19日公告")}</a> · <a href="${BUS}" target="_blank" rel="noopener">${X(L, "Korea Tourism Organization: buses", "韓国観光公社：バス", "韩国观光公社：巴士")}</a>. ${X(L, "Train times: official KORAIL timetable (checked 2026-12-26). Bus times: KOBUS and T-money (checked 2026-12-26). The rest checked 2026-12-29.", "列車の時間はKORAIL公式時刻表（2026-12-26確認）、バスはKOBUSとT-money（2026-12-26確認）。ほかは2026-12-29確認。", "火车时间来自KORAIL官方时刻表（2026-12-26确认），巴士来自KOBUS和T-money（2026-12-26确认）。其他内容2026-12-29确认。")}</p>`);
 }
 
 /** 메뉴판 읽기 (12-29): 이름·로마자·영어/일본어/중국어는 한식진흥원 「한식메뉴 외국어표기법」 그대로 (MENU_SRC) */
@@ -476,6 +533,7 @@ function lunarNewYearPage(L: PL): Page {
 <h2>${X(L, "How to plan around it", "予定の立て方", "怎么安排")}</h2>
 <ul class="links">
 <li>${X(L, "Trains and buses out of Seoul fill up early, because many Koreans go to their hometowns. If you want a day trip, book seats early or pick a day outside Feb 6–9.", "多くの人が帰省するので、ソウルから出る列車やバスは早く埋まります。日帰り旅行をするなら早めに予約するか、2月6〜9日以外の日に。", "很多韩国人回老家，离开首尔的火车和巴士很早就满了。想一日游的话，要早点订票，或者选2月6日至9日以外的日子。")}</li>
+<li>${X(L, "Train tickets for Feb 5–9 go on sale separately in January 2027 (KORAIL notice, Dec 4, 2026).", "2月5〜9日の列車の切符は2027年1月に別に発売されます（KORAIL、2026-12-04のお知らせ）。", "2月5日至9日的火车票在2027年1月单独发售（KORAIL 2026-12-04公告）。")} <a href="../ktx-from-seoul-busan-gyeongju/">${X(L, "How to book trains", "列車の予約方法", "怎么订火车票")}</a></li>
 <li>${X(L, "Many small family restaurants and market stalls close for a day or more, most often on Seollal itself. Have a backup meal near your hotel. Convenience stores stay open.", "小さな家族経営の食堂や市場の店は、1日以上休むところが多く、いちばん多いのはソルラル当日です。ホテルの近くで食べられる場所を考えておくと安心。コンビニは開いています。", "很多家庭小餐馆和市场摊位会休息一天或更久，最常见的是春节当天。最好在酒店附近准备一个备选的吃饭地方。便利店照常营业。")}</li>
 <li>${X(L, "A palace day fits the holiday well. Our day 2 is palaces in the morning:", "王宮の日は連休にぴったり。私たちの2日目は午前に王宮です：", "宫殿日很适合假期。我们的第2天上午就是宫殿：")} <a href="../seoul-itinerary/day-2/">${X(L, "Day 2: Old Seoul", "2日目：古いソウル", "第2天：老首尔")}</a></li>
 </ul>
@@ -733,7 +791,7 @@ function guardPage(L: PL): Page {
 }
 
 export function seoPages(): Page[] {
-  return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), shortTripPage(L, 5), shortTripPage(L, 3), stayPage(L), winterPage(L), nyePage(L), payPage(L), menuPage(L), lunarNewYearPage(L), callBellPage(L), taxRefundPage(L), kpdhPage(L), kdramaPage(L), kpopAgencyPage(L), transitTourPage(L), palacesPage(L), seoulSkyPage(L), guardPage(L), gimpoPage(L), ...DAYS.map(d => dayPage(L, d)), ...Object.keys(ALT_DAYS).map(n => altDayPage(L, Number(n))), departPage(L)]);
+  return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), shortTripPage(L, 5), shortTripPage(L, 3), stayPage(L), winterPage(L), nyePage(L), payPage(L), menuPage(L), trainsPage(L), lunarNewYearPage(L), callBellPage(L), taxRefundPage(L), kpdhPage(L), kdramaPage(L), kpopAgencyPage(L), transitTourPage(L), palacesPage(L), seoulSkyPage(L), guardPage(L), gimpoPage(L), ...DAYS.map(d => dayPage(L, d)), ...Object.keys(ALT_DAYS).map(n => altDayPage(L, Number(n))), departPage(L)]);
 }
 
 const CSS = `.snav,.sbox{display:none}@media(min-width:1240px){.shell{display:grid;grid-template-columns:230px minmax(0,1fr) 312px;gap:24px;max-width:1290px;margin:0 auto;padding:20px 24px 40px;align-items:start}.shell main{margin:0;max-width:none}.snav,.sbox{display:block;position:sticky;top:72px}.snav{background:#fff;border:1px solid #ccc;border-radius:6px;padding:8px}.snav a{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:8px;color:#1c1c1c;text-decoration:none;font-size:14.5px}.snav a:hover{background:#f2f4f5}.snav .h{margin:14px 12px 4px;font-size:11px;font-weight:700;letter-spacing:.08em;color:#878a8c;text-transform:uppercase;border-top:1px solid #edeff1;padding-top:12px}.snav i{width:10px;height:10px;border-radius:50%;background:#0079d3;flex:none}.card{background:#fff;border:1px solid #ccc;border-radius:6px;overflow:hidden;margin-bottom:12px}.card .ch{background:#1f3a8a;color:#fff;font-weight:700;font-size:14px;padding:9px 12px}.card p,.card ol{margin:10px 12px;font-size:14px;line-height:1.5}.card ol{padding-left:30px}.card .b{display:block;margin:8px 12px;text-align:center;background:#0079d3;color:#fff;border-radius:20px;padding:10px;font-weight:700;text-decoration:none}.card .b.o{background:#fff;color:#0079d3;border:1px solid #0079d3}}
