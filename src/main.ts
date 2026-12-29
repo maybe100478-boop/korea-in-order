@@ -403,6 +403,7 @@ function split(lang: Lang): HTMLElement {
     tripBanner(lang),
     winterLine(lang, 1),
     seollalLine(lang, 0),
+    nyeLine(lang, 0),
     first,
     guideLine(lang));
 }
@@ -606,6 +607,7 @@ function dayPage(lang: Lang, days: number, n: number): HTMLElement {
       table ? h("div", {}, h("p", { class: "label" }, t(lang, "s5.depart_title")), table) : null,
       winterLine(lang, n),
       seollalLine(lang, n),
+      nyeLine(lang, n),
       day.rain ? h("p", { class: "rain" }, "☂ " + t(lang, "s5.rain", { alt: pick(lang, day.rain) })) : null,
       alt ? null : voicesBox(lang, day.id),
       ...(alt ? [] : dayOffers(lang, day.id)),
@@ -629,19 +631,22 @@ function guideLine(lang: Lang): HTMLElement {
   return h("p", { class: "rain" }, h("a", { href: `${pre}guide/` }, "📖 " + t(lang, "s2.guides")));
 }
 
-/** 설 연휴 2027 (2/6~9): 그날(n일째)이 연휴에 걸리면 한 줄, n=0(첫 화면)이면 여행 날짜 중 하루라도 걸리면 → lunar-new-year-seoul-2027/ */
-const SEOLLAL = ["2027-02-06", "2027-02-09"];
-function seollalLine(lang: Lang, n: number): HTMLElement | null {
+/** 날짜가 정해진 행사·연휴 줄: 그날(n일째)이 기간에 걸리면 한 줄, n=0(첫 화면)이면 여행 날짜 중 하루라도 걸리면 → 그 안내 페이지
+ * 설 연휴 2027 (2/6~9) → lunar-new-year-seoul-2027/ · 제야의 종 (12/31, 서울시 12-28 발표) → new-years-eve-seoul-bosingak-bell/ */
+const SEOLLAL = ["2027-02-06", "2027-02-09"], NYE = ["2026-12-31", "2026-12-31"];
+function dateLine(lang: Lang, n: number, range: string[], href: string, icon: string, key: "s5.seollal" | "s5.nye"): HTMLElement | null {
   const trip = mem.tripDate();
   const land = trip?.land;
   if (!land) return null;
   const at = (k: number) => { const d = new Date(land + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + k); return d.toISOString().slice(0, 10); };
-  const inHol = (x: string) => x >= SEOLLAL[0] && x <= SEOLLAL[1];
+  const inHol = (x: string) => x >= range[0] && x <= range[1];
   const hit = n > 0 ? inHol(at(n - 1)) : Array.from({ length: trip!.days }, (_, k) => k).some(k => inHol(at(k)));
   if (!hit) return null;
   const pre = lang === "ja" || lang === "zh" || lang === "tw" ? lang + "/" : "";
-  return h("p", { class: "rain" }, h("a", { href: `${pre}lunar-new-year-seoul-2027/` }, "🧧 " + t(lang, "s5.seollal")));
+  return h("p", { class: "rain" }, h("a", { href: `${pre}${href}` }, icon + " " + t(lang, key)));
 }
+const seollalLine = (lang: Lang, n: number) => dateLine(lang, n, SEOLLAL, "lunar-new-year-seoul-2027/", "🧧", "s5.seollal");
+const nyeLine = (lang: Lang, n: number) => dateLine(lang, n, NYE, "new-years-eve-seoul-bosingak-bell/", "🔔", "s5.nye");
 
 /** 「여기는 꼭」: 그날의 꼭 볼 곳 사진 (진짜 사진, 출처 표기) */
 function mustSee(lang: Lang, spots: Spot[]): HTMLElement | null {
