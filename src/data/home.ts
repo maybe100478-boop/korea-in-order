@@ -87,7 +87,7 @@ export const HOME_CARDS: HomeCard[] = [
     meta: { en: "Korea Meteorological Administration", ko: "기상청 평년값", ja: "気象庁の平年値", zh: "韩国气象厅平年值", tw: "韓國氣象廳平年值" },
     q: { en: "How cold is Seoul in January?", ko: "1월 서울은 얼마나 추워요?", ja: "1月のソウルはどれくらい寒い？", zh: "首尔1月有多冷？", tw: "首爾1月有多冷？" },
     a: { en: "January averages −1.9 °C and the air is dry. Layers you can take off indoors, gloves for palaces, lip balm.", ko: "1월 평균 −1.9 °C, 공기가 건조해요. 실내에서 벗을 수 있게 겹쳐 입고, 궁궐엔 장갑, 립밤.", ja: "1月の平均は−1.9 °C、空気は乾燥。室内で脱げる重ね着、王宮には手袋、リップクリーム。", zh: "1月平均−1.9 °C，空气干燥。穿方便室内脱的多层衣服，逛古宫戴手套，带润唇膏。", tw: "1月平均−1.9 °C，空氣乾燥。穿方便室內脫的多層衣服，逛古宮戴手套，帶護唇膏。" },
-    links: [{ href: "seoul-in-winter/", label: { en: "Seoul in winter", ko: "겨울 서울", ja: "冬のソウル", zh: "冬天的首尔", tw: "冬天的首爾" } }]
+    links: [{ href: "seoul-in-winter/", label: { en: "Seoul in winter", ko: "겨울 서울", ja: "冬のソウル", zh: "冬天的首尔", tw: "冬天的首爾" } }, { href: "new-years-eve-seoul-bosingak-bell/", label: { en: "New Year's Eve bell", ko: "제야의 종", ja: "除夜の鐘", zh: "跨年敲钟", tw: "跨年敲鐘" } }, { href: "paying-in-korea/", label: { en: "Paying in Korea", ko: "돈 내기", ja: "支払い", zh: "怎么付钱", tw: "怎麼付錢" } }]
   }
 ];
 
