@@ -635,3 +635,12 @@ body.dark-body { background: #dae0e6; background-image: none; }
 .know-a:hover, .know-a:focus-visible { border-color: #0079d3; background: #eef5fd; }
 .know-i { font-size: 22px; flex: none; }
 @media (min-width: 700px) { .know-grid { grid-template-columns: repeat(4, 1fr); } .know-a { font-size: 13px; } }
+/* 12-29 태블릿 세로(700~959px): 가운데 좁은 띠(480px) 대신 넓게, 안내 칸 2개는 나란히 (유진님: 폰·태블릿·PC 모두) */
+@media (min-width: 700px) and (max-width: 959px) {
+  #app { max-width: 760px; }
+  .hf-side { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: stretch; }
+  .hf-side .hf-card { margin-bottom: 12px; }
+  .hf-media img, .page-hero img, .s2-hero img, .ask-hero img { height: 280px; }
+  .shell > .hf-side { display: none; }
+}
+body:has(.hf) { background: #dae0e6; background-image: none; }
