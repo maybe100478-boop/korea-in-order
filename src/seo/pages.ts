@@ -4,6 +4,7 @@
 // 언어: 영어(주소 그대로)와 일본어(ja/ 아래 같은 구조). 서로 hreflang 으로 짝지어 구글이 언어별로 보여 주게.
 // 수익: 검색으로 들어온 여행자 → 앱 · 제휴 카드(숙소 등)로 이어진다.
 import { AREAS, naverUrl, type Area } from "../data/areas";
+import { MENU, MENU_SRC } from "../data/menu-words";
 import { ALT_DAYS, DAYS, planIds, type Day } from "../data/course";
 import { STAYS, STAY_CHECKED, stayHref } from "../data/stay";
 import { CHECKED, DEPART_TABLE, GIMPO, PALACE, SEOUL_SKY, GUARD, usd, won } from "../data/facts";
@@ -237,6 +238,7 @@ function guidePage(L: PL): Page {
 <h2>${X(L, "Where to sleep", "どこに泊まる", "住哪里")}</h2><ul class="links"><li><a href="../where-to-stay-seoul-first-time/">${X(L, "Myeongdong, and these three hotels", "明洞、この3つのホテル", "明洞，这三家酒店")}</a></li></ul>
 <h2>${X(L, "Coming in winter?", "冬に行くなら", "冬天去？")}</h2><ul class="links"><li><a href="../seoul-in-winter/">${X(L, "Seoul in winter: how cold, what to pack", "冬のソウル：寒さと持ち物", "冬天的首尔：有多冷、带什么")}</a></li><li><a href="../new-years-eve-seoul-bosingak-bell/">${X(L, "New Year's Eve: Bosingak bell, last trains at 2 a.m.", "大晦日：普信閣の鐘、終電は午前2時", "跨年：普信阁敲钟，末班车凌晨2点")}</a></li><li><a href="../gimpo-airport-to-seoul/">${X(L, "Landing at Gimpo (GMP) instead of Incheon?", "仁川ではなく金浦（GMP）に着くなら", "到的是金浦（GMP）不是仁川？")}</a></li><li><a href="../korean-restaurant-call-bell/">${X(L, "Calling the staff in a restaurant: the bell and jeogiyo", "食堂で店員さんを呼ぶ：ボタンと「チョギヨ」", "在餐厅叫服务员：呼叫铃和「저기요」")}</a></li><li><a href="../lunar-new-year-seoul-2027/">${X(L, "Lunar New Year 2027 (Feb 6–9): what is open", "2027年の旧正月（2月6〜9日）：開いているもの", "2027年春节（2月6日至9日）：什么开门")}</a></li></ul>
 <h2>${X(L, "K-pop, dramas and films", "K-POP・ドラマ・映画", "K-pop、韩剧和电影")}</h2><ul class="links"><li><a href="../kpop-demon-hunters-seoul-locations/">${X(L, "KPop Demon Hunters in Seoul: 9 real places", "KPop Demon Huntersのソウル：本物の場所9か所", "《KPop猎魔女团》首尔9个真实地点")}</a></li><li><a href="../k-drama-filming-locations-seoul/">${X(L, "K-drama filming locations: Itaewon Class, Vincenzo, Our Beloved Summer", "韓国ドラマのロケ地：梨泰院クラス・ヴィンチェンツォ・その年、私たちは", "韩剧取景地：《梨泰院Class》《黑道律师文森佐》《那年，我们的夏天》")}</a></li><li><a href="../kpop-agency-buildings-seoul/">${X(L, "K-pop agency buildings: HYBE, SM, YG, JYP", "K-POP事務所の建物：HYBE・SM・YG・JYP", "K-pop经纪公司大楼：HYBE、SM、YG、JYP")}</a></li></ul>
+<h2>${X(L, "Food", "食事", "吃饭")}</h2><ul class="links"><li><a href="../korean-menu-names/">${X(L, "Reading a Korean menu: 55 dishes", "韓国のメニューを読む：55品", "看懂韩国菜单：55道菜")}</a></li></ul>
 <h2>${X(L, "Money", "お金", "钱")}</h2><ul class="links"><li><a href="../paying-in-korea/">${X(L, "Paying in Korea: cards, T-money, Climate Card, cash", "韓国での支払い：カード・T-money・気候同行カード・現金", "在韩国付钱：信用卡、T-money、气候同行卡、现金")}</a></li></ul>
 <h2>${X(L, "Going home", "帰国の日", "回国那天")}</h2><ul class="links"><li><a href="../korea-tax-refund/">${X(L, "Tax refund: at the store or at the airport", "免税：お店か空港で", "退税：在店里或机场")}</a></li><li><a href="../seoul-to-incheon-airport/">${X(L, "When to leave Seoul for Incheon Airport", "ソウルから仁川空港へ何時に出るか", "从首尔几点出发去仁川机场")}</a></li><li><a href="../incheon-airport-transit-tour/">${X(L, "Just a layover? Incheon Airport transit tour", "乗り継ぎだけ？仁川空港トランジットツアー", "只是转机？仁川机场转机旅游")}</a></li></ul>
 <a class="btn wide" href="${up(pre(L) + key)}#/${L}">${X(L, "Open Korea in Order →", "Korea in Orderを開く →", "打开Korea in Order →")}</a>`);
@@ -352,6 +354,25 @@ function winterPage(L: PL): Page {
 <h2>${X(L, "When it is too cold, swap the day", "寒すぎる日は、その日を入れ替え", "太冷的时候，换一天的行程")}</h2>
 <p>${X(L, "Our 7-day plan has a swap plan for days 2 to 5. A good cold-day pick:", "7日間プランの2〜5日目には入れ替えプランがあります。寒い日のおすすめ：", "7天行程的第2到第5天都有替换方案。冷天推荐：")}</p>
 <ul class="links"><li><a href="../seoul-itinerary/day-4/swap/">${X(L, "Starfield Library, Bongeunsa and COEX: an easy bad-weather day", "ピョルマダン図書館・奉恩寺・COEX：天気が悪くても大丈夫な日", "星空图书馆、奉恩寺和COEX：天气不好也没关系的一天")}</a></li><li><a href="../seoul-itinerary/">${X(L, "7-day Seoul itinerary", "ソウル7日間プラン", "首尔7日游")}</a></li></ul>`);
+}
+
+/** 메뉴판 읽기 (12-29): 이름·로마자·영어/일본어/중국어는 한식진흥원 「한식메뉴 외국어표기법」 그대로 (MENU_SRC) */
+function menuPage(L: PL): Page {
+  const key = "korean-menu-names/";
+  const CAT: [string, [string, string, string]][] = [["stew", ["Stews (jjigae)", "チゲ（鍋・シチュー）", "汤锅（찌개）"]], ["soup", ["Soups and porridge", "スープ・粥", "汤和粥"]], ["rice", ["Rice dishes", "ご飯もの", "饭类"]], ["noodle", ["Noodles", "麺類", "面类"]], ["main", ["Grilled, braised and stir-fried", "焼き物・煮物・炒め物", "烤、炖、炒"]], ["snack", ["Street food, pancakes and sides", "屋台グルメ・チヂミ・おかず", "小吃、煎饼和小菜"]], ["sweet", ["Desserts and drinks", "デザート・飲み物", "甜点和饮料"]]];
+  const nm = (r: typeof MENU[number]) => esc(L === "ja" ? r.ja : L === "zh" ? r.zh : L === "tw" ? r.tw : r.en);
+  const sections = CAT.map(([c, t]) => { const rows = MENU.filter(r => r.c === c); if (!rows.length) return "";
+    return `<h2>${X(L, t[0], t[1], t[2])}</h2><dl class="rows">${rows.map(r => `<div class="row"><dt><span lang="ko" style="font-size:1.25em">${esc(r.ko)}</span> · ${esc(r.rom)}</dt><dd>${nm(r)}</dd></div>`).join("")}</dl>`; }).join("\n");
+  return page(L, key,
+    X(L, "Korean menu names in English: 55 dishes, official translations", "韓国料理メニューの日本語名：55品（公式表記）", "韩国菜单中文名：55道菜（官方译名）"),
+    X(L, "Match the Korean letters on the menu: kimchi jjigae, bibimbap, samgyeopsal, naengmyeon and more, with the official English names from the Korean Food Promotion Institute.", "メニューのハングルと見比べるだけ：キムチチゲ、ビビンバ、サムギョプサル、冷麺など。韓食振興院の公式表記。", "对照菜单上的韩文就行：泡菜汤、拌饭、五花肉、冷面等，采用韩食振兴院的官方译名。"),
+    `${crumb(L, "../")}
+<h1>${X(L, "Reading a Korean menu", "韓国のメニューを読む", "看懂韩国菜单")}</h1>
+<p class="lead">${X(L, "Many small restaurants have a Korean-only menu on the wall. Find the same Korean letters below and you know what you are ordering.", "小さな食堂では、壁に韓国語だけのメニューが多いです。下の同じハングルを探せば、何を頼むか分かります。", "很多小餐馆墙上只有韩文菜单。在下面找到相同的韩文，就知道点的是什么了。")}</p>
+<p class="fine">${X(L, "Tip: the last word often tells you the type — 찌개 (jjigae) is a stew, 탕/국 (tang/guk) a soup, 밥 (bap) rice, 구이 (gui) grilled, 볶음 (bokkeum) stir-fried.", "ヒント：最後の言葉で種類が分かります — 찌개（チゲ）は鍋、탕/국（タン/クク）はスープ、밥（パプ）はご飯、구이（クイ）は焼き物、볶음（ポックム）は炒め物。", "小窍门：最后一个词表示种类 — 찌개是汤锅，탕/국是汤，밥是饭，구이是烤，볶음是炒。")}</p>
+${sections}
+<p class="fine">${X(L, "Source:", "出典：", "来源：")} <a href="${MENU_SRC}" target="_blank" rel="noopener">${X(L, "Korean Food Promotion Institute, Korean menu foreign-language guide (checked 2026-12-29)", "韓食振興院「韓国料理メニュー外国語表記」（2026-12-29確認）", "韩食振兴院《韩餐菜单外语标记》（2026-12-29确认）")}</a></p>
+<ul class="links"><li><a href="../korean-restaurant-call-bell/">${X(L, "Calling the staff: the bell and jeogiyo", "店員さんを呼ぶ：ボタンと「チョギヨ」", "叫服务员：呼叫铃和「저기요」")}</a></li><li><a href="../paying-in-korea/">${X(L, "Paying in Korea", "韓国での支払い", "在韩国付钱")}</a></li></ul>`);
 }
 
 /** 한국에서 돈 내기 (12-29): 한국관광공사 영문(화폐·교통카드·택시·공항 환전) + 티머니 외국인 안내 + 서울시 기후동행카드 단기권 FAQ 만. 키오스크·해외 ATM 은 공식 글이 없어 안 씀 */
@@ -712,7 +733,7 @@ function guardPage(L: PL): Page {
 }
 
 export function seoPages(): Page[] {
-  return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), shortTripPage(L, 5), shortTripPage(L, 3), stayPage(L), winterPage(L), nyePage(L), payPage(L), lunarNewYearPage(L), callBellPage(L), taxRefundPage(L), kpdhPage(L), kdramaPage(L), kpopAgencyPage(L), transitTourPage(L), palacesPage(L), seoulSkyPage(L), guardPage(L), gimpoPage(L), ...DAYS.map(d => dayPage(L, d)), ...Object.keys(ALT_DAYS).map(n => altDayPage(L, Number(n))), departPage(L)]);
+  return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), shortTripPage(L, 5), shortTripPage(L, 3), stayPage(L), winterPage(L), nyePage(L), payPage(L), menuPage(L), lunarNewYearPage(L), callBellPage(L), taxRefundPage(L), kpdhPage(L), kdramaPage(L), kpopAgencyPage(L), transitTourPage(L), palacesPage(L), seoulSkyPage(L), guardPage(L), gimpoPage(L), ...DAYS.map(d => dayPage(L, d)), ...Object.keys(ALT_DAYS).map(n => altDayPage(L, Number(n))), departPage(L)]);
 }
 
 const CSS = `.snav,.sbox{display:none}@media(min-width:1240px){.shell{display:grid;grid-template-columns:230px minmax(0,1fr) 312px;gap:24px;max-width:1290px;margin:0 auto;padding:20px 24px 40px;align-items:start}.shell main{margin:0;max-width:none}.snav,.sbox{display:block;position:sticky;top:72px}.snav{background:#fff;border:1px solid #ccc;border-radius:6px;padding:8px}.snav a{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:8px;color:#1c1c1c;text-decoration:none;font-size:14.5px}.snav a:hover{background:#f2f4f5}.snav .h{margin:14px 12px 4px;font-size:11px;font-weight:700;letter-spacing:.08em;color:#878a8c;text-transform:uppercase;border-top:1px solid #edeff1;padding-top:12px}.snav i{width:10px;height:10px;border-radius:50%;background:#0079d3;flex:none}.card{background:#fff;border:1px solid #ccc;border-radius:6px;overflow:hidden;margin-bottom:12px}.card .ch{background:#1f3a8a;color:#fff;font-weight:700;font-size:14px;padding:9px 12px}.card p,.card ol{margin:10px 12px;font-size:14px;line-height:1.5}.card ol{padding-left:30px}.card .b{display:block;margin:8px 12px;text-align:center;background:#0079d3;color:#fff;border-radius:20px;padding:10px;font-weight:700;text-decoration:none}.card .b.o{background:#fff;color:#0079d3;border:1px solid #0079d3}}
