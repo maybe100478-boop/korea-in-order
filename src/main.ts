@@ -9,7 +9,7 @@ import { codeOf, dowNames, enabledLangs, htmlLang, INTRO_IMAGE, pick, pickList, 
 import { hotelHref, HOTEL, offer } from "./data/affiliates";
 import { creditOf, spotImg, spotsFor, type Spot } from "./data/spots";
 import { STAY_AREA, STAY_CHECKED, STAY_PARTNER, STAYS, stayHref } from "./data/stay";
-import { guidePre, HOME_CARDS, HOME_TEXT, L5of } from "./data/home";
+import { guidePre, HOME_CARDS, HOME_TEXT, L5of, nowEvent } from "./data/home";
 import { browserStore, makeMemory, todayStr } from "./memory";
 import { dowOfDate, tripStatus } from "./trip";
 import { parse, sideOf, toHash, type Route } from "./routes";
@@ -155,7 +155,9 @@ function seoulNow(L: Lang): HTMLElement {
   tick(); setInterval(tick, 30000);
   fetch("https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.978&current=temperature_2m&timezone=Asia%2FSeoul")
     .then(r => r.json()).then(j => { const c = Math.round(j?.current?.temperature_2m); if (Number.isFinite(c)) { temp.textContent = " · " + c + "°C"; src.removeAttribute("hidden"); if (c <= 5) tip.removeAttribute("hidden"); } }).catch(() => {});
-  return h("p", { class: "seoul-now" }, "🕒 " + tx(NOW_TXT.now) + " ", time, temp, " ", src, " ", tip);
+  const ev = nowEvent(new Date());
+  return h("div", { class: "seoul-now" }, h("p", {}, "🕒 " + tx(NOW_TXT.now) + " ", time, temp, " ", src, " ", tip),
+    ev ? h("a", { class: "sn-ev", href: guidePre(L) + ev.href }, ev.icon + " " + tx(ev.text) + " →") : null);
 }
 
 function siteNav(L: Lang, active: string): HTMLElement {

@@ -169,3 +169,13 @@ describe("촬영지 설명 (공식 출처만)", () => {
     }
   });
 });
+
+import { NOW_EVENTS, nowEvent } from "../src/data/home";
+describe("첫 화면 「지금 알아 둘 일」", () => {
+  it("서울 날짜에 맞춰 바뀌고, 다 지나면 사라진다", () => {
+    expect(nowEvent(new Date("2026-12-31T23:59:00+09:00"))?.icon).toBe("🔔");
+    expect(nowEvent(new Date("2027-01-01T01:00:00+09:00"))?.icon).toBe("🧧");
+    expect(nowEvent(new Date("2027-02-10T00:00:00+09:00"))).toBeNull();
+    for (const e of NOW_EVENTS) for (const l of ["en", "ko", "ja", "zh", "tw"]) expect(e.text[l]).toBeTruthy();
+  });
+});

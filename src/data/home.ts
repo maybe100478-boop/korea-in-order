@@ -114,3 +114,13 @@ export const HOME_TEXT: Record<"title" | "sub" | "plan" | "ask" | "rules" | "r1"
   who2: { en: "We check fares, opening days and transport details against official sources such as the Korea Tourism Organization, government agencies and each place's own website, and we note the date we checked. Things can change, so please check again before you go.", ko: "요금, 여는 날, 교통 정보는 한국관광공사, 정부 기관, 각 시설 홈페이지 같은 공식 자료로 확인하고 확인한 날짜를 적어요. 바뀔 수 있으니 가기 전에 한 번 더 확인해 주세요.", ja: "料金・開館日・交通の情報は、韓国観光公社、政府機関、各施設の公式サイトなどの公式資料で確認し、確認日を書いています。変わることがあるので、行く前にもう一度確認してください。", zh: "票价、开放日和交通信息，我们以韩国观光公社、政府机构、各景点官网等官方资料核对，并注明核对日期。信息可能会变，出发前请再确认一次。", tw: "票價、開放日和交通資訊，我們以韓國觀光公社、政府機構、各景點官網等官方資料核對，並註明核對日期。資訊可能會變，出發前請再確認一次。" },
   who3: { en: "Some booking links are affiliate links: we may earn a small commission, at no extra cost to you. We're independent and not affiliated with the Korean government or the Korea Tourism Organization.", ko: "일부 예약 링크는 제휴 링크라서 저희가 작은 수수료를 받을 수 있지만, 내시는 가격은 같아요. 개인이 운영하는 사이트로, 정부나 한국관광공사와는 관계가 없어요.", ja: "一部の予約リンクはアフィリエイトリンクで、私たちに少額の手数料が入ることがあります（料金は同じです）。個人が運営するサイトで、韓国政府や韓国観光公社とは関係ありません。", zh: "部分预订链接是推广链接，我们可能会得到少量佣金，您支付的价格不变。本站由个人运营，与韩国政府和韩国观光公社没有关系。", tw: "部分預訂連結是推廣連結，我們可能會得到少量佣金，您支付的價格不變。本站由個人營運，與韓國政府和韓國觀光公社沒有關係。" }
 };
+
+/** 12-30 매일 개선 (참고: VisitSeoul 의 「Seoul Now」 — 쓰임새만): 첫 화면 위쪽 「지금 알아 둘 일」 한 줄.
+ * 날짜가 지나면 저절로 다음 것으로, 다 지나면 사라진다. 우리 안내 페이지에서 공식 확인한 사실만 넣는다. until = 서울 시각 */
+export const NOW_EVENTS: { until: string; href: string; icon: string; text: Record<string, string> }[] = [
+  { until: "2027-01-01T00:30:00+09:00", href: "new-years-eve-seoul-bosingak-bell/", icon: "🔔", text: {
+    en: "Dec 31: Bosingak bell at midnight, subway runs late", ko: "12/31 자정 보신각 제야의 종, 지하철 연장", ja: "12/31 深夜0時 普信閣の鐘・地下鉄は延長", zh: "12/31 午夜普信阁敲钟，地铁延长运行", tw: "12/31 午夜普信閣敲鐘，地鐵延長運行" } },
+  { until: "2027-02-10T00:00:00+09:00", href: "lunar-new-year-seoul-2027/", icon: "🧧", text: {
+    en: "Feb 6–9: Lunar New Year, some small places close", ko: "2/6~9 설 연휴, 작은 가게는 쉬는 곳이 있어요", ja: "2/6〜9 旧正月の連休・小さな店は休みも", zh: "2/6–9 春节假期，一些小店休息", tw: "2/6–9 春節假期，一些小店休息" } }
+];
+export const nowEvent = (at: Date) => NOW_EVENTS.find(e => at.getTime() < Date.parse(e.until)) ?? null;
