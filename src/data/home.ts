@@ -120,6 +120,8 @@ export const HOME_TEXT: Record<"title" | "sub" | "plan" | "ask" | "rules" | "r1"
 export const NOW_EVENTS: { until: string; href: string; icon: string; text: Record<string, string> }[] = [
   { until: "2027-01-01T00:30:00+09:00", href: "new-years-eve-seoul-bosingak-bell/", icon: "🔔", text: {
     en: "Dec 31: Bosingak bell at midnight, subway runs late", ko: "12/31 자정 보신각 제야의 종, 지하철 연장", ja: "12/31 深夜0時 普信閣の鐘・地下鉄は延長", zh: "12/31 午夜普信阁敲钟，地铁延长运行", tw: "12/31 午夜普信閣敲鐘，地鐵延長運行" } },
+  { until: "2027-01-25T00:00:00+09:00", href: "korea-grand-sale-2027/", icon: "🛍️", text: {
+    en: "Until Feb 13: Korea Grand Sale, discounts for visitors", ko: "2/13까지 코리아그랜드세일, 외국인 할인", ja: "2/13まで コリアグランドセール、旅行者向け割引", zh: "2/13前 韩国购物季，外国游客优惠", tw: "2/13前 韓國購物季，外國遊客優惠" } },
   { until: "2027-02-10T00:00:00+09:00", href: "lunar-new-year-seoul-2027/", icon: "🧧", text: {
     en: "Feb 6–9: Lunar New Year, some small places close", ko: "2/6~9 설 연휴, 작은 가게는 쉬는 곳이 있어요", ja: "2/6〜9 旧正月の連休・小さな店は休みも", zh: "2/6–9 春节假期，一些小店休息", tw: "2/6–9 春節假期，一些小店休息" } }
 ];

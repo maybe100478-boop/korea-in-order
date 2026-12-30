@@ -242,7 +242,7 @@ function guidePage(L: PL): Page {
 <h2>${X(L, "Apps", "アプリ", "应用")}</h2><ul class="links"><li><a href="../naver-map-without-korean-number/">${X(L, "NAVER Map in English, and booking without a Korean number", "NAVERマップの使い方と、韓国の番号なしでの予約", "NAVER地图怎么用，没有韩国手机号怎么预订")}</a></li></ul>
 <h2>${X(L, "Beyond Seoul", "ソウルの外へ", "首尔以外")}</h2><ul class="links"><li><a href="../ktx-from-seoul-busan-gyeongju/">${X(L, "Busan, Gyeongju, Jeonju by KTX: times, stations, booking", "釜山・慶州・全州へKTXで：時間・駅・予約", "坐KTX去釜山、庆州、全州：时间、车站、订票")}</a></li></ul>
 <h2>${X(L, "Food", "食事", "吃饭")}</h2><ul class="links"><li><a href="../korean-menu-names/">${X(L, "Reading a Korean menu: 55 dishes", "韓国のメニューを読む：55品", "看懂韩国菜单：55道菜")}</a></li></ul>
-<h2>${X(L, "Money", "お金", "钱")}</h2><ul class="links"><li><a href="../paying-in-korea/">${X(L, "Paying in Korea: cards, T-money, Climate Card, cash", "韓国での支払い：カード・T-money・気候同行カード・現金", "在韩国付钱：信用卡、T-money、气候同行卡、现金")}</a></li></ul>
+<h2>${X(L, "Money", "お金", "钱")}</h2><ul class="links"><li><a href="../korea-grand-sale-2027/">${X(L, "Korea Grand Sale 2027: visitor discounts until Feb 13", "コリアグランドセール2027：2月13日まで旅行者割引", "2027韩国购物季：2月13日前外国游客优惠")}</a></li><li><a href="../paying-in-korea/">${X(L, "Paying in Korea: cards, T-money, Climate Card, cash", "韓国での支払い：カード・T-money・気候同行カード・現金", "在韩国付钱：信用卡、T-money、气候同行卡、现金")}</a></li></ul>
 <h2>${X(L, "Going home", "帰国の日", "回国那天")}</h2><ul class="links"><li><a href="../korea-tax-refund/">${X(L, "Tax refund: at the store or at the airport", "免税：お店か空港で", "退税：在店里或机场")}</a></li><li><a href="../seoul-to-incheon-airport/">${X(L, "When to leave Seoul for Incheon Airport", "ソウルから仁川空港へ何時に出るか", "从首尔几点出发去仁川机场")}</a></li><li><a href="../incheon-airport-transit-tour/">${X(L, "Just a layover? Incheon Airport transit tour", "乗り継ぎだけ？仁川空港トランジットツアー", "只是转机？仁川机场转机旅游")}</a></li></ul>
 <a class="btn wide" href="${up(pre(L) + key)}#/${L}">${X(L, "Open Korea in Order →", "Korea in Orderを開く →", "打开Korea in Order →")}</a>`);
 }
@@ -550,6 +550,34 @@ function nyePage(L: PL): Page {
 <ul class="links"><li><a href="../seoul-itinerary/">${X(L, "7-day Seoul itinerary", "ソウル7日間プラン", "首尔7日游")}</a></li><li><a href="../lunar-new-year-seoul-2027/">${X(L, "Lunar New Year 2027 in Seoul", "2027年 旧正月のソウル", "2027年首尔的春节")}</a></li></ul>`);
 }
 
+/** 🛍 2027 코리아그랜드세일: VISITKOREA 공식 글(2026-12-22)과 정부 매체 Korea.net(2026-12-23)만, 2026-12-30 확인. 행사가 끝나면(2/13) 「끝났어요」로 고치기 */
+function grandSalePage(L: PL): Page {
+  const key = "korea-grand-sale-2027/";
+  const KTO = "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=1660229", KNET = "https://www.korea.net/NewsFocus/FoodTravel/view?articleId=305165", SITE_KGS = "https://en.koreagrandsale.co.kr/";
+  return page(L, key,
+    X(L, "Korea Grand Sale 2027 (until Feb 13): what foreign visitors get and where", "コリアグランドセール2027（2月13日まで）：外国人が受けられる割引と場所", "2027韩国购物季（Korea Grand Sale，至2月13日）：外国游客有什么优惠、在哪里领"),
+    X(L, "Dec 23, 2026 to Feb 13, 2027. Discounts for international visitors on shopping, hotels, flights and tours. Welcome Center in Myeongdong, 11:00-20:00, and in Busan.", "2026年12月23日〜2027年2月13日。外国人旅行者向けの買い物・ホテル・航空券・体験の割引。明洞のウェルカムセンターは11:00〜20:00、釜山にもあります。", "2026年12月23日至2027年2月13日。面向外国游客的购物、酒店、机票和体验优惠。明洞欢迎中心11:00–20:00，釜山也有。"),
+    `${crumb(L, "../")}
+<h1>${X(L, "Korea Grand Sale 2027", "コリアグランドセール2027", "2027韩国购物季（Korea Grand Sale）")}</h1>
+<p class="lead">${X(L, "In Korea before February 13? There is a national sale just for international visitors. Do these three things in order.", "2月13日までに韓国に行くなら、外国人旅行者だけの全国セールがあります。次の3つを順番に。", "2月13日之前来韩国？有一个专为外国游客办的全国优惠活动。按顺序做这三件事。")}</p>
+<h2>${X(L, "In order", "順番に", "按顺序来")}</h2>
+<ol class="steps">
+<li><span class="n">1</span><div><b>${X(L, "Before you fly: look at the official list", "出発前：公式サイトで割引を見る", "出发前：先看官方优惠清单")}</b><p><a href="${SITE_KGS}" target="_blank" rel="noopener">koreagrandsale.co.kr</a> ${X(L, "is in English, Japanese and Chinese. Flights, hotels, department stores, duty-free shops, food and tours each have their own offers and rules.", "は日本語でも見られます。航空券・ホテル・百貨店・免税店・グルメ・体験ごとに、割引と条件が違います。", "有中文页面。机票、酒店、百货店、免税店、美食和体验，各有各的优惠和条件。")}</p></div></li>
+<li><span class="n">2</span><div><b>${X(L, "In Seoul: stop at the Myeongdong Welcome Center", "ソウルで：明洞のウェルカムセンターへ", "到首尔：去明洞欢迎中心")}</b><p>${X(L, "First-floor lobby of NOON Square, 11:00–20:00, through February 13. Staff give out discount coupons and travel information in several languages.", "NOON Square（ヌーンスクエア）1階ロビー、11:00〜20:00、2月13日まで。割引クーポンと多言語の観光案内がもらえます。", "NOON Square一楼大厅，11:00–20:00，到2月13日。可以领优惠券，也有多语种旅游咨询。")}</p></div></li>
+<li><span class="n">3</span><div><b>${X(L, "When you shop: keep every receipt", "買い物のあと：レシートを捨てない", "购物后：收好小票")}</b><p>${X(L, "The Welcome Centers run receipt events with souvenirs, and you need receipts for a tax refund too.", "ウェルカムセンターではレシートでおみやげがもらえるイベントがあります。免税の手続きにもレシートが必要です。", "欢迎中心有凭小票领纪念品的活动，办退税也需要小票。")} <a href="../korea-tax-refund/">${X(L, "How the tax refund works", "免税のしくみ", "退税怎么办")} →</a></p></div></li>
+</ol>
+<h2>${X(L, "Dates and places", "日程と場所", "日期和地点")}</h2>
+<dl class="rows">
+<div class="row"><dt>${X(L, "Dec 23, 2026 – Feb 13, 2027 (53 days)", "2026年12月23日〜2027年2月13日（53日間）", "2026年12月23日至2027年2月13日（53天）")}</dt><dd>${X(L, "Nationwide, for international visitors. About 1,800 companies take part.", "全国で開催、外国人旅行者が対象。約1,800社が参加。", "全国举办，面向外国游客，约1,800家企业参加。")}</dd></div>
+<div class="row"><dt>${X(L, "Busan Welcome Center", "釜山ウェルカムセンター", "釜山欢迎中心")}</dt><dd>${X(L, "Nampo Station, in front of Exit 7 (Gwangbok-ro Fountain Square), 12:00–20:00, through February 13.", "南浦駅7番出口前（光復路噴水広場）、12:00〜20:00、2月13日まで。", "南浦站7号出口前（光复路喷泉广场），12:00–20:00，到2月13日。")}</dd></div>
+<div class="row"><dt>${X(L, "Going around the country until January 24", "1月24日までは全国を回ります", "1月24日前还会巡回各地")}</dt><dd>${X(L, "A travelling Welcome Center visits Myeongdong, Sinchon, Seomyeon (Busan), Daejeon, Jeonju, Hwacheon and Gyeongju. Check the official site for the day.", "移動ウェルカムセンターが明洞・新村・西面（釜山）・大田・全州・華川・慶州を回ります。日にちは公式サイトで。", "流动欢迎中心会去明洞、新村、西面（釜山）、大田、全州、华川和庆州。具体日期看官网。")}</dd></div>
+</dl>
+<p class="box">${X(L, "Big numbers like \"up to 97% off flights\" are the maximum, not the usual price cut. Compare the final price, with bags and fees, before you book.", "「航空券 最大97%割引」のような数字はあくまで最大値です。荷物代や手数料を入れた最終価格を比べてから予約しましょう。", "“机票最高优惠97%”这类数字只是上限。预订前请比较含行李和手续费的最终价格。")}</p>
+${offerBox(L, "card")}
+<p class="fine">${X(L, "Sources:", "出典：", "来源：")} <a href="${KTO}" target="_blank" rel="noopener">${X(L, "Korea Tourism Organization (VISITKOREA)", "韓国観光公社（VISITKOREA）", "韩国观光公社（VISITKOREA）")}</a> · <a href="${KNET}" target="_blank" rel="noopener">Korea.net</a>. ${X(L, "Checked 2026-12-30. Offers can end early; we are not part of the event.", "2026-12-30確認。割引は早く終わることがあります。当サイトはイベントの主催者ではありません。", "2026-12-30确认。优惠可能提前结束；本站与主办方无关。")}</p>
+<ul class="links"><li><a href="../korea-tax-refund/">${X(L, "Tax refund: at the store or at the airport", "免税：お店か空港で", "退税：在店里或机场")}</a></li><li><a href="../paying-in-korea/">${X(L, "Paying in Korea: cards, cash, T-money", "韓国での支払い：カード・現金・T-money", "在韩国付钱：银行卡、现金、T-money")}</a></li><li><a href="../lunar-new-year-seoul-2027/">${X(L, "Lunar New Year 2027 in Seoul", "2027年 旧正月のソウル", "2027年首尔的春节")}</a></li></ul>`);
+}
+
 /** 설 연휴 2027: 날짜는 한국천문연구원 「2027년 월력요항」(우주항공청 발표), 궁 개방은 2026년 설 실제 사례만 (2027년 발표 전이라 「발표 확인」으로) */
 function lunarNewYearPage(L: PL): Page {
   const key = "lunar-new-year-seoul-2027/";
@@ -789,9 +817,11 @@ function palacesPage(L: PL): Page {
 <h2>${X(L, "Changdeokgung", "昌徳宮", "昌德宫")}</h2><ul class="links"><li>${X(L, "Adult", "大人", "成人")} ${$(P.changdeokgung.fee)} · ${X(L, "Secret Garden extra", "後苑は別料金", "后苑另收")} ${$(P.changdeokgung.gardenFee)}</li><li>${X(L, "Closed", "休館", "休息")}: ${day(P.changdeokgung.closed)}</li><li>${X(L, "November–January: 09:00–17:30, last entry", "11〜1月：09:00〜17:30、最終入場", "11月至1月：09:00–17:30，最后入场")} ${P.changdeokgung.lastEntryWinter}</li></ul>
 <h2>${X(L, "Deoksugung", "徳寿宮", "德寿宫")}</h2><ul class="links"><li>${X(L, "Adult", "大人", "成人")} ${$(P.deoksugung.fee)}</li><li>${X(L, "Closed", "休館", "休息")}: ${day(P.deoksugung.closed)}</li><li>${P.deoksugung.hours} — ${X(L, "open in the evening, nice after dinner", "夜も開いていて、夕食後にも", "晚上也开，晚饭后也可以去")}</li></ul>
 ${offerBox(L, "hanbok")}
+<h2>${X(L, "New from January 1, 2027: buy online, enter with a QR code", "2027年1月1日から：ネットで買ってQRコードで入場", "2027年1月1日起：网上买票，扫码入场")}</h2>
+<p>${X(L, "The official ticket site for the palaces and royal tombs opens on January 1:", "王宮と王陵の公式チケットサイトが1月1日に始まります：", "古宫和王陵的官方购票网站1月1日开通：")} <a href="https://ticket.khs.go.kr" target="_blank" rel="noopener">ticket.khs.go.kr</a>. ${X(L, "Pick a date, pay, and show the QR code on your phone at the gate instead of queuing at the ticket booth. You can still buy at the booth.", "日にちを選んで払えば、窓口に並ばず、スマホのQRコードで入れます。窓口でも買えます。", "选好日期付款后，不用在售票处排队，用手机二维码入场。现场售票处也能买。")}</p>
 <h2>${X(L, "Which palace on which day?", "どの日にどの王宮？", "哪天去哪座宫？")}</h2>
 <ul class="links"><li>${X(L, "Monday: Gyeongbokgung", "月曜：景福宮", "周一：景福宫")}</li><li>${X(L, "Tuesday: Changdeokgung or Deoksugung", "火曜：昌徳宮か徳寿宮", "周二：昌德宫或德寿宫")}</li><li>${X(L, "Other days: Gyeongbokgung in the morning, then Bukchon", "ほかの日：午前に景福宮、そのあと北村", "其他日子：上午景福宫，然后北村")}</li></ul>
-<p class="fine">${X(L, "Gyeongbokgung and Deoksugung checked 2026-12-17, Changdeokgung 2026-12-22 (Royal Palaces and Tombs Center). Holiday rules can differ: see our Lunar New Year 2027 page.", "景福宮・徳寿宮は2026-12-17、昌徳宮は2026-12-22に確認（宮陵遺跡本部）。祝日は別ルールのことも：2027年旧正月のページへ。", "景福宫、德寿宫于2026-12-17确认，昌德宫于2026-12-22确认（宫陵遗迹本部）。节假日可能不同：见2027年春节页面。")}</p>
+<p class="fine">${X(L, "Gyeongbokgung and Deoksugung checked 2026-12-17, Changdeokgung 2026-12-22 (Royal Palaces and Tombs Center); online tickets 2026-12-30 (<a href=\"https://www.korea.net/NewsFocus/FoodTravel/view?articleId=305422\" target=\"_blank\" rel=\"noopener\">Korea.net</a>). Holiday rules can differ: see our Lunar New Year 2027 page.", "景福宮・徳寿宮は2026-12-17、昌徳宮は2026-12-22に確認（宮陵遺跡本部）。ネット購入は2026-12-30に確認（<a href=\"https://www.korea.net/NewsFocus/FoodTravel/view?articleId=305422\" target=\"_blank\" rel=\"noopener\">Korea.net</a>）。祝日は別ルールのことも：2027年旧正月のページへ。", "景福宫、德寿宫于2026-12-17确认，昌德宫于2026-12-22确认（宫陵遗迹本部）；网上购票信息于2026-12-30确认（<a href=\"https://www.korea.net/NewsFocus/FoodTravel/view?articleId=305422\" target=\"_blank\" rel=\"noopener\">Korea.net</a>）。节假日可能不同：见2027年春节页面。")}</p>
 <ul class="links"><li><a href="../seoul-itinerary/day-2/">${X(L, "Day 2: Old Seoul (palace morning)", "2日目：古いソウル（午前は王宮）", "第2天：老首尔（上午古宫）")}</a></li><li><a href="../gyeongbokgung-royal-guard-changing-ceremony/">${X(L, "Royal guard ceremony at the gate (free)", "正門の守門将交代儀式（無料）", "正门守门将换岗仪式（免费）")}</a></li><li><a href="../lunar-new-year-seoul-2027/">${X(L, "Lunar New Year 2027: what is open", "2027年の旧正月：開いているもの", "2027年春节：什么开门")}</a></li><li><a href="../kpop-demon-hunters-seoul-locations/">${X(L, "Gyeongbokgung in KPop Demon Hunters", "KPop Demon Huntersの景福宮", "《KPop猎魔女团》里的景福宫")}</a></li></ul>`);
 }
 
@@ -832,7 +862,7 @@ function guardPage(L: PL): Page {
 }
 
 export function seoPages(): Page[] {
-  return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), shortTripPage(L, 5), shortTripPage(L, 3), stayPage(L), winterPage(L), nyePage(L), payPage(L), menuPage(L), trainsPage(L), naverPage(L), lunarNewYearPage(L), callBellPage(L), taxRefundPage(L), kpdhPage(L), kdramaPage(L), kpopAgencyPage(L), transitTourPage(L), palacesPage(L), seoulSkyPage(L), guardPage(L), gimpoPage(L), ...DAYS.map(d => dayPage(L, d)), ...Object.keys(ALT_DAYS).map(n => altDayPage(L, Number(n))), departPage(L)]);
+  return PAGE_LANGS.flatMap(L => [guidePage(L), faqPage(L), beforePage(L), firstStepsPage(L), ...AREAS.map(a => airportPage(L, a)), itineraryPage(L), shortTripPage(L, 5), shortTripPage(L, 3), stayPage(L), winterPage(L), nyePage(L), grandSalePage(L), payPage(L), menuPage(L), trainsPage(L), naverPage(L), lunarNewYearPage(L), callBellPage(L), taxRefundPage(L), kpdhPage(L), kdramaPage(L), kpopAgencyPage(L), transitTourPage(L), palacesPage(L), seoulSkyPage(L), guardPage(L), gimpoPage(L), ...DAYS.map(d => dayPage(L, d)), ...Object.keys(ALT_DAYS).map(n => altDayPage(L, Number(n))), departPage(L)]);
 }
 
 const CSS = `.snav .ic{flex:none;color:#4d646b;margin-right:0}.snav a:hover .ic{color:#0064b0}.snav,.sbox{display:none}@media(min-width:1240px){.shell{display:grid;grid-template-columns:230px minmax(0,1fr) 312px;gap:24px;max-width:1290px;margin:0 auto;padding:20px 24px 40px;align-items:start}.shell main{margin:0;max-width:none}.snav,.sbox{display:block;position:sticky;top:72px}.snav{background:#fff;border:1px solid #ccc;border-radius:6px;padding:8px}.snav a{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:8px;color:#1c1c1c;text-decoration:none;font-size:14.5px}.snav a:hover{background:#f2f4f5}.snav .h{margin:14px 12px 4px;font-size:11px;font-weight:700;letter-spacing:.08em;color:#64676a;text-transform:uppercase;border-top:1px solid #edeff1;padding-top:12px}.snav i{width:10px;height:10px;border-radius:50%;background:#0064b0;flex:none}.card{background:#fff;border:1px solid #ccc;border-radius:6px;overflow:hidden;margin-bottom:12px}.card .ch{background:#1f3a8a;color:#fff;font-weight:700;font-size:14px;padding:9px 12px}.card p,.card ol{margin:10px 12px;font-size:14px;line-height:1.5}.card ol{padding-left:30px}.card .b{display:block;margin:8px 12px;text-align:center;background:#0064b0;color:#fff;border-radius:20px;padding:10px;font-weight:700;text-decoration:none}.card .b.o{background:#fff;color:#0064b0;border:1px solid #0064b0}}
@@ -862,6 +892,7 @@ a{color:var(--accent)}h1{font-size:27px;line-height:1.25;margin:8px 0 6px}h2{fon
 /** 12-26 유진님: 서브 화면에도 사진 — 페이지마다 맞는 자유 라이선스 사진 1장 (spot-credits.json 출처 표기) */
 const HERO_BY_DAY: Record<string, string> = { "1": "myeongdong", "2": "gyeongbokgung", "3": "seongsu", "4": "hongdae", "5": "hwaseong", "6": "cheonggyecheon", "7": "airport" };
 function heroOf(key: string): string {
+  if (key.includes("grand-sale")) return "myeongdong"; // 웰컴센터가 있는 명동
   const d = key.match(/seoul-itinerary\/day-(\d+)/); if (d) return HERO_BY_DAY[d[1]] ?? "gyeongbokgung";
   const rules: [RegExp, string][] = [[/airport|gimpo|transit/, "airport"], [/before-you-fly|first-time-korea-faq/, "namsan"], [/palaces/, "deoksugung"], [/guard/, "guard"], [/winter|lunar/, "bukchon"], [/kpop|k-drama/, "hongdae"], [/where-to-stay|first-day/, "myeongdong"], [/call-bell|menu-names/, "gwangjang"], [/new-years-eve/, "cheonggyecheon"], [/ktx/, "hwaseong"], [/naver-map/, "seongsu"], [/paying/, "myeongdong"], [/tax-refund/, "myeongdong"], [/lotte|sky/, "banpo"], [/3-days|5-days/, "hwaseong"]];
   for (const [re, id] of rules) if (re.test(key)) return id;
