@@ -888,11 +888,11 @@ export function renderPage(p: Page): string {
 <meta name="description" content="${esc(p.description)}">
 <link rel="canonical" href="${url}">${alt}
 <meta property="og:type" content="article"><meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.description)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}og.jpg"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff"><link rel="icon" href="${root}logo-tri-tab.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="${root}logo-tri2-tab.svg" type="image/svg+xml">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>${FAQ_LD.has(p.path) ? `<script type="application/ld+json">${JSON.stringify(FAQ_LD.get(p.path)).replace(/</g, "\\u003c")}</script>` : ""}
 <style>${CSS}</style>
 </head><body>
-<header class="topbar"><a class="top" href="${root}${p.lang === "en" ? "" : "?l=" + p.lang}"><img class="logo-mark" src="${root}logo-tri.svg" alt="" width="32" height="32">KOREA IN ORDER</a><div class="tr">${other}<a class="plan" href="${root}#/${p.lang}">${PLAN_TXT[p.lang]}</a></div></header>
+<header class="topbar"><a class="top" href="${root}${p.lang === "en" ? "" : "?l=" + p.lang}"><img class="logo-mark" src="${root}logo-tri2.svg" alt="" width="32" height="32">KOREA IN ORDER</a><div class="tr">${other}<a class="plan" href="${root}#/${p.lang}">${PLAN_TXT[p.lang]}</a></div></header>
 <div class="promise">${PROMISE[p.lang]}</div>
 <div class="shell">${sideNav(root, p.lang)}<main>
 ${heroFig(root, heroOf(p.key))}
