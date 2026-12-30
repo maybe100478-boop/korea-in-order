@@ -12,7 +12,7 @@
 <script data-goatcounter="https://koreainorder.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <style>
 /* 지도·동선 시안 (12-24, 클로드) — 여행 길이 + 도착·출국 공항 + 고른 도시 → 지도에 칠하고 동선 선, 도시별 박 수(+/−). 이동 시간은 공식 확인 뒤에 넣음 */
-:root{ --bg:#dae0e6; --card:#fff; --line:#ccd2d8; --ink:#1c1c1c; --soft:#576f76; --accent:#0079d3; --pick:#ff8717; --red:#cd2e3a; }
+:root{ --bg:#dae0e6; --card:#fff; --line:#ccd2d8; --ink:#1c1c1c; --soft:#4d646b; --accent:#0064b0; --pick:#ff8717; --red:#cd2e3a; }
 *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
 html,body{ margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,-apple-system,"Noto Sans KR",sans-serif; }
 .wrap{ max-width:560px; margin:0 auto; padding:16px 16px 60px; }
@@ -275,9 +275,9 @@ input[type=number]{ width:110px; background:#fff; color:var(--ink); border:1px s
       c.fillStyle = cs.getPropertyValue('--ink') || '#1c1c1c'; c.font = '800 54px system-ui, sans-serif'; c.fillText(t.plan(st.days), 60, 100);
       c.drawImage(img, W * 0.1, 140, W * 0.8, mapH);
       var y = 140 + mapH + 70;
-      lines.forEach(function(l){ c.font = l[0] === 'c' ? '700 38px system-ui, sans-serif' : '400 28px system-ui, sans-serif'; c.fillStyle = l[0] === 'c' ? (cs.getPropertyValue('--ink') || '#1c1c1c') : (cs.getPropertyValue('--soft') || '#576f76');
+      lines.forEach(function(l){ c.font = l[0] === 'c' ? '700 38px system-ui, sans-serif' : '400 28px system-ui, sans-serif'; c.fillStyle = l[0] === 'c' ? (cs.getPropertyValue('--ink') || '#1c1c1c') : (cs.getPropertyValue('--soft') || '#4d646b');
         var s = l[1]; while (c.measureText(s).width > W - 120 && s.length > 4) s = s.slice(0, -2); if (s !== l[1]) s += '…'; c.fillText(s, 60, y); y += 52; });
-      c.fillStyle = cs.getPropertyValue('--accent') || '#0079d3'; c.font = '700 30px system-ui, sans-serif'; c.fillText('koreainorder.com/plan-route', 60, H - 50);
+      c.fillStyle = cs.getPropertyValue('--accent') || '#0064b0'; c.font = '700 30px system-ui, sans-serif'; c.fillText('koreainorder.com/plan-route', 60, H - 50);
       cv.toBlob(function(bl){ var file = new File([bl], 'korea-route.png', { type: 'image/png' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file] }).catch(function(){});
         else { var u = URL.createObjectURL(bl), ln = document.createElement('a'); ln.href = u; ln.download = 'korea-route.png'; document.body.appendChild(ln); ln.click(); ln.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 3000); } }, 'image/png');
