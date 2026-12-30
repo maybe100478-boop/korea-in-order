@@ -179,3 +179,10 @@ describe("첫 화면 「지금 알아 둘 일」", () => {
     for (const e of NOW_EVENTS) for (const l of ["en", "ko", "ja", "zh", "tw"]) expect(e.text[l]).toBeTruthy();
   });
 });
+
+describe("선 아이콘 (12-30)", () => {
+  it("모든 아이콘이 같은 틀로 그려진다", async () => {
+    const { ICON_NAMES, iconSvg } = await import("../src/icons");
+    for (const n of ICON_NAMES) { expect(iconSvg(n)).toMatch(/^<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"/); expect(iconSvg(n)).toMatch(/<(path|rect|circle) /); }
+  });
+});

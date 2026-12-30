@@ -649,3 +649,9 @@ body:has(.hf) { background: #dae0e6; background-image: none; }
 @media (max-width: 420px) { .logo-mark { width: 28px; height: 28px; } }
 .hf-logo { font-weight: 700; }
 .seoul-now p{margin:0}.seoul-now .sn-ev{display:inline-block;margin-top:9px;padding:8px 13px;border-radius:10px;background:#fff4d6;border:1px solid #f0d590;color:#5c4200;font-weight:700;font-size:14px;line-height:1.35;text-decoration:none}.seoul-now .sn-ev:hover{background:#ffecb8}
+/* 12-30: 메뉴 이모지 → 같은 굵기 선 아이콘 (icons.ts) */
+.ic-w { display: inline-flex; vertical-align: -.22em; margin-right: 6px; flex: none; }
+.ic { width: 1.25em; height: 1.25em; display: block; }
+.hf-nav-a .ic-w { margin-right: 0; font-size: 16px; color: #4d646b; }
+.hf-nav-a.on .ic-w, .hf-nav-a:hover .ic-w { color: #0064b0; }
+.know-i .ic-w { margin: 0; color: #0064b0; font-size: 21px; }

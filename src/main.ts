@@ -13,6 +13,7 @@ import { guidePre, HOME_CARDS, HOME_TEXT, L5of, nowEvent } from "./data/home";
 import { browserStore, makeMemory, todayStr } from "./memory";
 import { dowOfDate, tripStatus } from "./trip";
 import { parse, sideOf, toHash, type Route } from "./routes";
+import { iconSvg, type IconName } from "./icons";
 
 const mem = makeMemory(browserStore());
 const app = document.getElementById("app")!;
@@ -108,10 +109,10 @@ function homeFeed(L: Lang, choose: (id: Lang) => void): HTMLElement {
   const go = (id: string) => () => { document.getElementById("q-" + id)?.scrollIntoView({ behavior: "smooth", block: "start" }); countEvent("chip-" + id, "Home topic chip"); };
   const chip = (label: string, onClick: () => void) => { const b = h("button", { type: "button", class: "hf-chip" }, label); b.addEventListener("click", onClick); return b; };
   const chips = h("nav", { class: "hf-chips", "aria-label": tx(NAV_TXT.topics) },
-    link(toHash({ screen: "course", lang: L, days: 7 }), "hf-chip on", "📅 " + tx(NAV_TXT.week)),
+    link(toHash({ screen: "course", lang: L, days: 7 }), "hf-chip on", ic("week"), tx(NAV_TXT.week)),
     ...HOME_CARDS.map(c => chip(tx(c.flair), go(c.id))),
-    link(pre + "korea-tax-refund/", "hf-chip", "🧾 " + tx(TAX_TXT)),
-    link(`#/${L}/ask`, "hf-chip", "💬 " + tx(HOME_TEXT.ask)));
+    link(pre + "korea-tax-refund/", "hf-chip", ic("receipt"), tx(TAX_TXT)),
+    link(`#/${L}/ask`, "hf-chip", ic("chat"), tx(HOME_TEXT.ask)));
   const topPlan = h("button", { type: "button", class: "hf-top-btn" }, tx(HOME_TEXT.plan));
   topPlan.addEventListener("click", () => choose(L));
   return h("main", { class: "hf", id: "top" },
@@ -123,27 +124,29 @@ function homeFeed(L: Lang, choose: (id: Lang) => void): HTMLElement {
       siteSide(L, plan),
       h("div", { class: "hf-feed" }, cards[0], knowCard(L), ...cards.slice(1),
         h("section", { class: "hf-card", id: "about" }, h("div", { class: "hf-h" }, tx(HOME_TEXT.who)), h("p", {}, tx(HOME_TEXT.who1)), h("p", {}, tx(HOME_TEXT.who2)), h("p", {}, tx(HOME_TEXT.who3))),
-        h("p", { class: "fine" }, "📖 ", ...([["guide/", "Guides"], ["ja/guide/", "日本語"], ["zh/guide/", "简体"], ["tw/guide/", "繁體"]] as const).flatMap(([href, label], i) => [i ? " · " : "", h("a", { href }, label)])),
+        h("p", { class: "fine" }, ...([["guide/", "Guides"], ["ja/guide/", "日本語"], ["zh/guide/", "简体"], ["tw/guide/", "繁體"]] as const).flatMap(([href, label], i) => [i ? " · " : "", h("a", { href }, label)])),
         h("p", { class: "fine" }, t(L, "s1.fares_note")))));
 }
 
 /** 12-26 유진님: 「메인 화면 말고 다른 페이지에 가도 좌우 레이아웃이 따라왔으면」 — 왼쪽 메뉴·오른쪽 안내 칸을 모든 화면에서 같이 쓴다 (PC 1240px 이상에서만 보임) */
 /** 12-29 매일 개선 (참고: Lonely Planet 나라 페이지의 「Things to know · Money · Get connected」 묶음 — 구조만): 흩어진 생활 안내를 첫 화면 한 칸에 타일로 */
+/** 선 아이콘 하나 (icons.ts) */
+function ic(n: IconName): HTMLElement { const e = h("span", { class: "ic-w", "aria-hidden": "true" }); e.innerHTML = iconSvg(n); return e; }
 const KNOW_TXT = { en: "Things to know", ko: "알아 둘 것", ja: "知っておくこと", zh: "须知", tw: "須知" };
-const KNOW: [string, string, Record<string, string>][] = [
-  ["before-you-fly-korea/", "🛂", { en: "Before you fly", ko: "출발 전 준비", ja: "出発前の準備", zh: "出发前准备", tw: "出發前準備" }],
-  ["paying-in-korea/", "💳", { en: "Paying", ko: "돈 내기", ja: "支払い", zh: "付钱", tw: "付錢" }],
-  ["naver-map-without-korean-number/", "🗺️", { en: "NAVER Map, booking", ko: "네이버 지도·예약", ja: "NAVERマップ・予約", zh: "NAVER地图·预订", tw: "NAVER地圖·預訂" }],
-  ["ktx-from-seoul-busan-gyeongju/", "🚄", { en: "KTX to Busan", ko: "KTX로 지방 가기", ja: "KTXで地方へ", zh: "坐KTX去釜山", tw: "搭KTX去釜山" }],
-  ["korean-menu-names/", "🍜", { en: "Reading a menu", ko: "메뉴판 읽기", ja: "メニューを読む", zh: "看懂菜单", tw: "看懂菜單" }],
-  ["korean-restaurant-call-bell/", "🔔", { en: "Calling the staff", ko: "직원 부르기", ja: "店員を呼ぶ", zh: "叫服务员", tw: "叫服務員" }],
-  ["korea-tax-refund/", "🧾", { en: "Tax refund", ko: "세금 환급", ja: "免税", zh: "退税", tw: "退稅" }],
-  ["first-time-korea-faq/", "❓", { en: "First-timer FAQ", ko: "처음 질문 모음", ja: "初めての質問集", zh: "第一次常见问题", tw: "第一次常見問題" }]
+const KNOW: [string, IconName, Record<string, string>][] = [
+  ["before-you-fly-korea/", "passport", { en: "Before you fly", ko: "출발 전 준비", ja: "出発前の準備", zh: "出发前准备", tw: "出發前準備" }],
+  ["paying-in-korea/", "card", { en: "Paying", ko: "돈 내기", ja: "支払い", zh: "付钱", tw: "付錢" }],
+  ["naver-map-without-korean-number/", "map", { en: "NAVER Map, booking", ko: "네이버 지도·예약", ja: "NAVERマップ・予約", zh: "NAVER地图·预订", tw: "NAVER地圖·預訂" }],
+  ["ktx-from-seoul-busan-gyeongju/", "train", { en: "KTX to Busan", ko: "KTX로 지방 가기", ja: "KTXで地方へ", zh: "坐KTX去釜山", tw: "搭KTX去釜山" }],
+  ["korean-menu-names/", "bowl", { en: "Reading a menu", ko: "메뉴판 읽기", ja: "メニューを読む", zh: "看懂菜单", tw: "看懂菜單" }],
+  ["korean-restaurant-call-bell/", "bell", { en: "Calling the staff", ko: "직원 부르기", ja: "店員を呼ぶ", zh: "叫服务员", tw: "叫服務員" }],
+  ["korea-tax-refund/", "receipt", { en: "Tax refund", ko: "세금 환급", ja: "免税", zh: "退税", tw: "退稅" }],
+  ["first-time-korea-faq/", "help", { en: "First-timer FAQ", ko: "처음 질문 모음", ja: "初めての質問集", zh: "第一次常见问题", tw: "第一次常見問題" }]
 ];
 function knowCard(L: Lang): HTMLElement {
   const k = L5of(L), pre = guidePre(L), tx = (o: Record<string, string>) => o[k] ?? o.en;
-  return h("section", { class: "hf-card know", id: "know" }, h("div", { class: "hf-h" }, "🧳 " + tx(KNOW_TXT)),
-    h("div", { class: "know-grid" }, ...KNOW.map(([href, ic, label]) => h("a", { class: "know-a", href: pre + href }, h("span", { class: "know-i", "aria-hidden": "true" }, ic), h("span", {}, tx(label))))));
+  return h("section", { class: "hf-card know", id: "know" }, h("div", { class: "hf-h" }, ic("bag"), tx(KNOW_TXT)),
+    h("div", { class: "know-grid" }, ...KNOW.map(([href, icon, label]) => h("a", { class: "know-a", href: pre + href }, h("span", { class: "know-i" }, ic(icon)), h("span", {}, tx(label))))));
 }
 const TAX_TXT = { en: "Tax refund", ko: "세금 환급", ja: "免税", zh: "退税", tw: "退稅" };
 /** 12-28 매일 개선 (참고: VisitSeoul 머리말의 현재 기온): 첫 화면에 「지금 서울 — 시각 · 기온」. 기온은 Open-Meteo(무료, CC BY 4.0) — 못 받으면 시각만 */
@@ -156,7 +159,7 @@ function seoulNow(L: Lang): HTMLElement {
   fetch("https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.978&current=temperature_2m&timezone=Asia%2FSeoul")
     .then(r => r.json()).then(j => { const c = Math.round(j?.current?.temperature_2m); if (Number.isFinite(c)) { temp.textContent = " · " + c + "°C"; src.removeAttribute("hidden"); if (c <= 5) tip.removeAttribute("hidden"); } }).catch(() => {});
   const ev = nowEvent(new Date());
-  return h("div", { class: "seoul-now" }, h("p", {}, "🕒 " + tx(NOW_TXT.now) + " ", time, temp, " ", src, " ", tip),
+  return h("div", { class: "seoul-now" }, h("p", {}, ic("clock"), tx(NOW_TXT.now) + " ", time, temp, " ", src, " ", tip),
     ev ? h("a", { class: "sn-ev", href: guidePre(L) + ev.href }, ev.icon + " " + tx(ev.text) + " →") : null);
 }
 
@@ -165,23 +168,23 @@ function siteNav(L: Lang, active: string): HTMLElement {
   const a = (id: string, href: string, ...kids: Child[]) => h("a", { class: id === active ? "hf-nav-a on" : "hf-nav-a", href }, ...kids);
   const topicHref = (href: string) => href.startsWith("/") ? href + (k === "en" ? "" : "?l=" + k) : pre + href;
   return h("nav", { class: "hf-nav", "aria-label": "Menu" },
-    a("home", "#/", "🏠 ", tx(NAV_TXT.home)),
-    a("plan", toHash({ screen: "split", lang: L }), "🗓️ ", tx(NAV_TXT.plan)),
-    a("course", toHash({ screen: "course", lang: L, days: 7 }), "📅 ", tx(NAV_TXT.week)),
-    a("airport", toHash({ screen: "airport", lang: L }), "✈️ ", tx(NAV_TXT.airport)),
-    a("ask", `#/${L}/ask`, "💬 ", tx(HOME_TEXT.ask)),
-    a("book", `#/${L}/book`, "🙋 ", tx(BOOK_TXT.title)),
+    a("home", "#/", ic("home"), tx(NAV_TXT.home)),
+    a("plan", toHash({ screen: "split", lang: L }), ic("plan"), tx(NAV_TXT.plan)),
+    a("course", toHash({ screen: "course", lang: L, days: 7 }), ic("week"), tx(NAV_TXT.week)),
+    a("airport", toHash({ screen: "airport", lang: L }), ic("plane"), tx(NAV_TXT.airport)),
+    a("ask", `#/${L}/ask`, ic("chat"), tx(HOME_TEXT.ask)),
+    a("book", `#/${L}/book`, ic("hand"), tx(BOOK_TXT.title)),
     h("div", { class: "hf-nav-h" }, tx(NAV_TXT.topics)),
     ...HOME_CARDS.map(c => a("t-" + c.id, topicHref(c.links[0].href), h("i", { class: `hf-dot f-${c.id}` }), tx(c.flair))),
     h("div", { class: "hf-nav-h" }, tx(NAV_TXT.guides)),
-    ...([["guide/", "📖 Guides (EN)"], ["ja/guide/", "📖 日本語ガイド"], ["zh/guide/", "📖 简体指南"], ["tw/guide/", "📖 繁體指南"]] as const).map(([href, label]) => h("a", { class: "hf-nav-a", href }, label)));
+    ...([["guide/", "Guides (EN)"], ["ja/guide/", "日本語ガイド"], ["zh/guide/", "简体指南"], ["tw/guide/", "繁體指南"]] as const).map(([href, label]) => h("a", { class: "hf-nav-a", href }, ic("book"), label)));
 }
 function siteSide(L: Lang, planBtn?: HTMLElement): HTMLElement {
   const k = L5of(L), tx = (o: Record<string, string>) => o[k] ?? o.en;
   const plan = planBtn ?? link(toHash({ screen: "split", lang: L }), "hf-btn", tx(HOME_TEXT.plan) + " →");
   return h("aside", { class: "hf-side" },
     h("div", { class: "hf-card" }, h("div", { class: "hf-h" }, tx(HOME_TEXT.about)), h("p", {}, tx(HOME_TEXT.aboutBody)), plan, h("a", { class: "hf-btn o", href: `#/${L}/ask` }, tx(HOME_TEXT.ask))),
-    h("div", { class: "hf-card book-side" }, h("div", { class: "hf-h" }, "🙋 " + tx(BOOK_TXT.title)), h("p", {}, tx(BOOK_TXT.side)), h("a", { class: "hf-btn", href: `#/${L}/book` }, tx(BOOK_TXT.cta) + " →")),
+    h("div", { class: "hf-card book-side" }, h("div", { class: "hf-h" }, ic("hand"), tx(BOOK_TXT.title)), h("p", {}, tx(BOOK_TXT.side)), h("a", { class: "hf-btn", href: `#/${L}/book` }, tx(BOOK_TXT.cta) + " →")),
     h("div", { class: "hf-card rules" }, h("div", { class: "hf-h" }, tx(HOME_TEXT.rules)), h("ol", {}, h("li", {}, tx(HOME_TEXT.r1)), h("li", {}, tx(HOME_TEXT.r2)), h("li", {}, tx(HOME_TEXT.r3)), h("li", {}, tx(HOME_TEXT.r4)))));
 }
 
@@ -242,7 +245,7 @@ function askPage(lang: Lang): HTMLElement {
   return h("main", { class: "hf ask" },
     h("div", { class: "ask-wrap" },
       h("figure", { class: "hf-media ask-hero" }, h("img", { src: spotImg("bukchon"), alt: "", loading: "eager" })),
-      h("section", { class: "hf-card ask-card" }, h("div", { class: "hf-h" }, "💬 " + tx(ASK_TXT.title)), h("p", {}, tx(ASK_TXT.intro)), form, done)));
+      h("section", { class: "hf-card ask-card" }, h("div", { class: "hf-h" }, ic("chat"), tx(ASK_TXT.title)), h("p", {}, tx(ASK_TXT.intro)), form, done)));
 }
 
 /** 12-26 유진님: 서브 화면에도 사진 — 화면 맨 위 사진 1장 (자유 라이선스, 출처 표기) */
@@ -308,7 +311,7 @@ function bookPage(lang: Lang): HTMLElement {
   });
   return h("main", { class: "hf ask" }, h("div", { class: "ask-wrap" },
     h("figure", { class: "hf-media ask-hero" }, h("img", { src: spotImg("seongsu"), alt: "", loading: "eager" })),
-    h("section", { class: "hf-card ask-card" }, h("div", { class: "hf-h" }, "🙋 " + tx(BOOK_TXT.title)), h("p", {}, tx(BOOK_TXT.intro)), form, done)));
+    h("section", { class: "hf-card ask-card" }, h("div", { class: "hf-h" }, ic("hand"), tx(BOOK_TXT.title)), h("p", {}, tx(BOOK_TXT.intro)), form, done)));
 }
 
 /** 12-27: 「택시 기사님께 보여 주기」 — 누르면 화면 가득 크게 + 한글 복사(지도·택시 앱에 붙여넣기) */
