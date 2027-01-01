@@ -10,7 +10,7 @@ const R = (a, b) => { if (!h.includes(a)) throw new Error("못 찾음: " + a.sli
 R("<title>Korea in Order — Plan your route</title>", `<title>Plan your Korea route: which cities, in what order, how many nights — Korea in Order</title>
 <meta name="description" content="Pick the Korean cities you want (Seoul, Busan, Gyeongju, Jeju…). We draw the order on a map, split your nights and show what your budget means per day. Free.">
 <link rel="canonical" href="https://koreainorder.com/plan-route/">
-<link rel="icon" href="/logo-tri2-tab.svg">
+<link rel="icon" href="/logo-tri3-tab.svg">
 <meta name="theme-color" content="#dae0e6">
 <script>window.goatcounter = { no_onload: true };</script>
 <script data-goatcounter="https://koreainorder.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>`);
