@@ -66,6 +66,7 @@ export const zh: Partial<Record<Key, string>> = {
   "s4.land_date": "哪天到达？",
   "s4.land_hint": "填上日期，旅行期间每天会先为你打开当天的行程。",
   "s4.land_clear": "清除",
+  "s4.on_dates": "你旅行期间要注意",
   "home.before": "距离韩国之行还有{n}天",
   "home.before_one": "明天就出发去韩国了",
   "home.before_cta": "出发前要做的事 →",

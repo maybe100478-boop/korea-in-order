@@ -67,6 +67,7 @@ export const ja: Partial<Record<Key, string>> = {
   "s4.land_date": "いつ到着しますか？",
   "s4.land_hint": "日付を入れると、旅のあいだ毎日その日の予定を最初に開きます。",
   "s4.land_clear": "消す",
+  "s4.on_dates": "旅行の日程にかかること",
   "home.before": "韓国旅行まであと{n}日",
   "home.before_one": "明日から韓国旅行です",
   "home.before_cta": "出発前にやること →",

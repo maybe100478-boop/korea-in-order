@@ -11,7 +11,7 @@ import { creditOf, spotImg, spotsFor, type Spot } from "./data/spots";
 import { STAY_AREA, STAY_CHECKED, STAY_PARTNER, STAYS, stayHref } from "./data/stay";
 import { guidePre, HOME_CARDS, HOME_TEXT, L5of, nowEvent } from "./data/home";
 import { browserStore, makeMemory, todayStr } from "./memory";
-import { dowOfDate, tripStatus } from "./trip";
+import { dowOfDate, noticesFor, tripStatus } from "./trip";
 import { parse, sideOf, toHash, type Route } from "./routes";
 import { iconSvg, type IconName } from "./icons";
 
@@ -557,7 +557,23 @@ function landBox(lang: Lang, days: number): HTMLElement {
   return h("div", { class: "land-box" },
     h("p", { class: "label" }, t(lang, "s4.land_date")),
     h("div", { class: "land-row" }, input, cur ? clear : null),
-    h("p", { class: "hint left" }, t(lang, "s4.land_hint")));
+    h("p", { class: "hint left" }, t(lang, "s4.land_hint")),
+    tripNotes(lang, cur ? { land: cur.land, days } : null));
+}
+
+/** 도착일을 넣었으면 그 날짜에 걸리는 일 (설 연휴·세일·공사) */
+function tripNotes(lang: Lang, trip: { land: string; days: number } | null): HTMLElement | null {
+  const list = noticesFor(trip);
+  if (!list.length) return null;
+  const L = L5of(lang);
+  return h("div", { class: "trip-notes" },
+    h("p", { class: "label" }, t(lang, "s4.on_dates")),
+    h("ul", {}, ...list.map(n => {
+      if (!n.href) return h("li", {}, n.icon + " " + n.text[L]);
+      const a = h("a", { href: guidePre(lang) + n.href }, n.icon + " " + n.text[L] + " →");
+      a.addEventListener("click", () => countEvent("note-" + n.id, "날짜 안내"));
+      return h("li", {}, a);
+    })));
 }
 
 /** 첫 화면 맨 위: 출발 전이면 D-몇, 여행 중이면 「오늘 n일차」 */

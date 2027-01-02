@@ -61,6 +61,7 @@ export const tw: Partial<Record<Key, string>> = {
  "s4.land_date": "哪天到達？",
  "s4.land_hint": "填上日期，旅行期間每天會先為你開啟當天的行程。",
  "s4.land_clear": "清除",
+ "s4.on_dates": "你旅行期間要注意",
  "home.before": "距離韓國之行還有{n}天",
  "home.before_one": "明天就出發去韓國了",
  "home.before_cta": "出發前要做的事 →",

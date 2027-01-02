@@ -655,3 +655,8 @@ body:has(.hf) { background: #dae0e6; background-image: none; }
 .hf-nav-a .ic-w { margin-right: 0; font-size: 16px; color: #4d646b; }
 .hf-nav-a.on .ic-w, .hf-nav-a:hover .ic-w { color: #0064b0; }
 .know-i .ic-w { margin: 0; color: #0064b0; font-size: 21px; }
+/* 01-02 도착일에 걸리는 일 */
+.trip-notes { margin-top: 10px; padding: 10px 12px; border-radius: var(--r); border: 1px solid var(--line); background: var(--card); }
+.trip-notes ul { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.trip-notes li { line-height: 1.45; overflow-wrap: anywhere; }
+.trip-notes a { font-weight: 600; }
