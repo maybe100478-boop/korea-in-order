@@ -24,6 +24,7 @@ export const BUS = { fare: 17000, b6015: { firstT1: "05:44", lastT1: "23:19", fi
 export const NIGHT_BUS = { n6701T1: "23:50", n6703T1: "23:40" };
 
 export const PALACE = {
+  /** 경복궁 요금 공식 확인 2027-01-02 ticket.khs.go.kr: 외국인 만19~64세 ₩3,000(인상 없음), 만18세 이하·65세 이상·한복 무료, 온라인 예매는 6일 전 10:00부터·신용/체크카드만, 현장 구매 가능 */
   gyeongbokgung: { fee: 3000, lastEntryWinter: "16:00", closed: "Tue" },
   deoksugung: { fee: 1000, hours: "09:00–21:00", closed: "Mon" },
   haenggung: { fee: 2000, hours: "09:00–18:00" },
